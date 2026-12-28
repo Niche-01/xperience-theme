@@ -1,0 +1,185 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Find direct pain relief with massage therapy",
+        "subheading": "",
+        "text": "Let our healing hands make a positive impact on your pain. We offer in-house massage therapy for muscle pain, stress, injuries, and more.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "show_phone": true,
+        "asset": "sports-massage-therapist-doing-shoulder-massage.jpg",
+        "image_alt": "Massage therapist working on an athlete’s shoulder",
+        "focal": "50% 50%",
+        "slot": ""
+      }
+    },
+    "intro": {
+      "type": "media-text",
+      "blocks": {
+        "m_1": {
+          "type": "chip",
+          "settings": {
+            "title": "TMJ",
+            "icon": "dental",
+            "url": "/pages/tmj"
+          }
+        },
+        "m_2": {
+          "type": "chip",
+          "settings": {
+            "title": "Frozen Shoulder",
+            "icon": "stretching",
+            "url": ""
+          }
+        },
+        "m_3": {
+          "type": "chip",
+          "settings": {
+            "title": "Sciatica",
+            "icon": "walk",
+            "url": ""
+          }
+        },
+        "m_4": {
+          "type": "chip",
+          "settings": {
+            "title": "Tendonitis",
+            "icon": "bandage",
+            "url": "/pages/tendonitis-injury-clinic-calgary"
+          }
+        },
+        "m_5": {
+          "type": "chip",
+          "settings": {
+            "title": "Plantar Fasciitis",
+            "icon": "footsteps",
+            "url": ""
+          }
+        },
+        "m_6": {
+          "type": "chip",
+          "settings": {
+            "title": "Sports Injuries",
+            "icon": "run",
+            "url": "/pages/tendonitis-injury-clinic-calgary"
+          }
+        }
+      },
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4",
+        "m_5",
+        "m_6"
+      ],
+      "settings": {
+        "heading": "We'll Take Your Pain <em>By The Source</em> And Massage It Away",
+        "text": "<p>Sometimes the best way to tackle pain is to get right to the source of the problem. We apply our expertise in massage therapy to treat a range of common ailments causing discomfort, both mental and physical. The human touch can do others a world of good, especially when it comes to chronic pain treatment. Drift away into a world of relaxation while we press your discomfort away. Our therapists offer therapeutic, prenatal and deep tissue massage, myofascial release, cupping and RAPID neurofascial reset.</p>",
+        "list_heading": "We Treat:",
+        "button_label": "",
+        "button_url": "",
+        "asset": "",
+        "image_alt": "",
+        "media_position": "right",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": "ss-massage-intro-3d-01"
+      }
+    },
+    "closing": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Relief Your Body Deserves",
+        "text": "<p>The most comfort a person can have is a therapist understanding exactly where to treat your pain. The skills and knowledge behind our massage specialists are unparalleled. Enter a session with us, and feel your discomfort transform into long-lasting relief.</p><p>Our intricately designed massage therapy sessions adapt to patients’ individual needs. Guests can enjoy custom massages that will refresh and rejuvenate post-sports, after work or any time of day. Never let anything get in the way of your active lifestyle again – direct pain relief is a visit away.</p>",
+        "list_heading": "",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "tint": true,
+        "asset": "Calgary-massage.jpg",
+        "image_alt": "Relaxing massage treatment in the clinic",
+        "media_position": "left",
+        "max_width": 600,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": ""
+      }
+    },
+    "treatments": {
+      "type": "icon-grid",
+      "settings": {
+        "heading": "Massage <em>Treatments</em>",
+        "layout": "cards",
+        "columns": 3,
+        "align": "center",
+        "tint": false,
+        "mobile_slider": false,
+        "button_label": "BOOK A MASSAGE",
+        "button_url": "https://xperience.janeapp.com/#/discipline/3"
+      },
+      "blocks": {
+        "i_1": {
+          "type": "item",
+          "settings": {
+            "title": "Therapeutic Massage",
+            "text": "Deep tissue, pinpointed pressure or a relaxing touch, in 30, 45, 60 or 90 minutes. Choose 60 or 90 for full body; 30 suits a targeted injury area.",
+            "icon": "massage",
+            "url": ""
+          }
+        },
+        "i_2": {
+          "type": "item",
+          "settings": {
+            "title": "Pre-Natal Massage",
+            "text": "A 60-minute massage adapted to your pregnancy that targets common areas of discomfort. Not recommended during the first trimester.",
+            "icon": "baby-carriage",
+            "url": ""
+          }
+        },
+        "i_3": {
+          "type": "item",
+          "settings": {
+            "title": "RAPID Neurofascial Reset",
+            "text": "A hands-on, movement-based technique for acute and chronic pain that releases restricted joints, nerves, muscles and tendons. This is not a regular massage.",
+            "icon": "bolt",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "i_1",
+        "i_2",
+        "i_3"
+      ]
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "intro",
+    "treatments",
+    "closing",
+    "cta"
+  ]
+}

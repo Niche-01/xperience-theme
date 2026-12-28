@@ -1,0 +1,153 @@
+{%- comment -%}
+  Header: transparent over the hero, glass on scroll, hides on scroll down / shows on scroll up (motion.js).
+  Nav items are blocks (link | mega) so the client edits them in the theme editor.
+  Mega menu: self-drawing service icons + one image (Shutterstock slot).
+{%- endcomment -%}
+<header class="site-header{% if section.settings.transparent %} site-header--over{% endif %}" data-header>
+  <div class="site-header__bar container">
+    <a class="site-header__logo" href="{{ routes.root_url }}" aria-label="{{ settings.clinic_name | escape }}, home">
+      {% render 'logo', class: 'site-header__logo-img', eager: true %}
+    </a>
+
+    <nav class="nav" aria-label="{{ 'accessibility.main_navigation' | t }}">
+      <ul class="nav__list" role="list">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'link' -%}
+              <li class="nav__item" {{ block.shopify_attributes }}>
+                <a class="nav__link{% if request.path == block.settings.url %} is-current{% endif %}" href="{{ block.settings.url }}"{% if request.path == block.settings.url %} aria-current="page"{% endif %}>{{ block.settings.label }}</a>
+              </li>
+            {%- when 'mega' -%}
+              <li class="nav__item nav__item--mega" data-mega {{ block.shopify_attributes }}>
+                <button class="nav__link nav__trigger" type="button" aria-expanded="false" aria-controls="Mega-{{ block.id }}">
+                  {{ block.settings.label }} {% render 'icon', name: 'chevron-down', size: 16 %}
+                </button>
+                <div class="mega glass" id="Mega-{{ block.id }}" data-mega-panel hidden>
+                  <ul class="mega__links" role="list">
+                    {%- for i in (1..8) -%}
+                      {%- capture lk %}link_{{ i }}_label{% endcapture -%}
+                      {%- capture lu %}link_{{ i }}_url{% endcapture -%}
+                      {%- capture li %}link_{{ i }}_icon{% endcapture -%}
+                      {%- capture ld %}link_{{ i }}_text{% endcapture -%}
+                      {%- if block.settings[lk] != blank -%}
+                        <li>
+                          <a class="mega__link" href="{{ block.settings[lu] }}" data-icon-draw>
+                            <span class="icon-orb" style="--orb:46px">{% render 'icon', name: block.settings[li], size: 22 %}</span>
+                            <span class="mega__text"><span class="mega__title">{{ block.settings[lk] }}</span>{% if block.settings[ld] != blank %}<span class="mega__desc">{{ block.settings[ld] }}</span>{% endif %}</span>
+                          </a>
+                        </li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </ul>
+                  <a class="mega__feature" href="{{ block.settings.feature_url }}">
+                    <span class="mega__media media">
+                      {% render 'image', image: block.settings.image, asset: block.settings.fallback_asset, alt: block.settings.image_alt, sizes: '320px', slot: 'ss-menu-how-we-help-01' %}
+                    </span>
+                    <span class="mega__feature-text"><span class="t-h4">{{ block.settings.feature_title }}</span><span class="link-arrow">{{ block.settings.feature_link_label }} {% render 'icon', name: 'arrow-right', size: 16 %}</span></span>
+                  </a>
+                </div>
+              </li>
+          {%- endcase -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--primary btn--sm site-header__book" href="{{ settings.booking_url }}" target="_blank" rel="noopener" data-magnetic="0.25">{{ settings.booking_label }}</a>
+      <button class="icon-btn burger" type="button" aria-expanded="false" aria-controls="MobileMenu" data-menu-open aria-label="{{ 'accessibility.open_menu' | t }}" data-label-open="{{ 'accessibility.open_menu' | t }}" data-label-close="{{ 'accessibility.close_menu' | t }}">
+        <span class="burger__lines" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
+  </div>
+
+  {%- comment -%} Full-screen mobile menu {%- endcomment -%}
+  <div class="mobile-menu" id="MobileMenu" data-mobile-menu role="dialog" aria-modal="true" aria-label="{{ 'accessibility.mobile_navigation' | t }}" hidden>
+    {% render 'ambient-bg', variant: 'aurora particles', count: 14 %}
+    <div class="mobile-menu__top container">
+      <a class="site-header__logo" href="{{ routes.root_url }}">{% render 'logo', class: 'site-header__logo-img' %}</a>
+      <button class="close-btn" type="button" data-menu-close aria-label="{{ 'accessibility.close_menu' | t }}">{% render 'icon', name: 'x', size: 22 %}</button>
+    </div>
+    <nav class="mobile-menu__nav container" aria-label="{{ 'accessibility.mobile_navigation' | t }}">
+      <ul role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link' -%}
+            <li class="mobile-menu__item"><a class="mobile-menu__link" href="{{ block.settings.url }}">{{ block.settings.label }}</a></li>
+          {%- else -%}
+            <li class="mobile-menu__item">
+              <button class="mobile-menu__link mobile-menu__acc" type="button" aria-expanded="false" aria-controls="MobAcc-{{ block.id }}" data-accordion-trigger>
+                {{ block.settings.label }} {% render 'icon', name: 'plus', size: 22 %}
+              </button>
+              <div class="mobile-menu__panel" id="MobAcc-{{ block.id }}" data-accordion-panel hidden>
+                <ul role="list">
+                  {%- for i in (1..8) -%}
+                    {%- capture lk %}link_{{ i }}_label{% endcapture -%}{%- capture lu %}link_{{ i }}_url{% endcapture -%}{%- capture li %}link_{{ i }}_icon{% endcapture -%}
+                    {%- if block.settings[lk] != blank -%}
+                      <li><a href="{{ block.settings[lu] }}">{% render 'icon', name: block.settings[li], size: 20 %}{{ block.settings[lk] }}</a></li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </nav>
+    <div class="mobile-menu__foot container">
+      <a class="btn btn--primary btn--block" href="{{ settings.booking_url }}" target="_blank" rel="noopener">{{ settings.booking_label }}</a>
+      <a class="mobile-menu__phone" href="tel:{{ settings.phone_link }}">{% render 'icon', name: 'phone-call', size: 20 %}{{ settings.phone }}</a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "enabled_on": { "groups": ["header"] },
+  "max_blocks": 8,
+  "settings": [
+    { "type": "checkbox", "id": "transparent", "label": "Transparent over the first section", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "Link" },
+        { "type": "text", "id": "url", "label": "Link (e.g. /pages/contact)", "default": "/" }
+      ]
+    },
+    {
+      "type": "mega",
+      "name": "Mega menu",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "default": "How We Help" },
+        { "type": "header", "content": "Feature image" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Shutterstock slot ss-menu-how-we-help-01" },
+        { "type": "text", "id": "fallback_asset", "label": "Fallback image file (theme asset)", "default": "Adjustments.jpg" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Chiropractor adjusting a patient's spine at Xperience Life Chiropractic" },
+        { "type": "text", "id": "feature_title", "label": "Feature title", "default": "Treating Pain At The Source" },
+        { "type": "text", "id": "feature_link_label", "label": "Feature link label", "default": "Common Conditions" },
+        { "type": "text", "id": "feature_url", "label": "Feature link", "default": "/pages/conditions" },
+        { "type": "header", "content": "Link 1" },
+        { "type": "text", "id": "link_1_label", "label": "Label" }, { "type": "text", "id": "link_1_url", "label": "Link" }, { "type": "text", "id": "link_1_text", "label": "Short line" }, { "type": "text", "id": "link_1_icon", "label": "Icon name (Tabler)", "default": "bone" },
+        { "type": "header", "content": "Link 2" },
+        { "type": "text", "id": "link_2_label", "label": "Label" }, { "type": "text", "id": "link_2_url", "label": "Link" }, { "type": "text", "id": "link_2_text", "label": "Short line" }, { "type": "text", "id": "link_2_icon", "label": "Icon name (Tabler)", "default": "body-scan" },
+        { "type": "header", "content": "Link 3" },
+        { "type": "text", "id": "link_3_label", "label": "Label" }, { "type": "text", "id": "link_3_url", "label": "Link" }, { "type": "text", "id": "link_3_text", "label": "Short line" }, { "type": "text", "id": "link_3_icon", "label": "Icon name (Tabler)", "default": "brain" },
+        { "type": "header", "content": "Link 4" },
+        { "type": "text", "id": "link_4_label", "label": "Label" }, { "type": "text", "id": "link_4_url", "label": "Link" }, { "type": "text", "id": "link_4_text", "label": "Short line" }, { "type": "text", "id": "link_4_icon", "label": "Icon name (Tabler)", "default": "needle" },
+        { "type": "header", "content": "Link 5" },
+        { "type": "text", "id": "link_5_label", "label": "Label" }, { "type": "text", "id": "link_5_url", "label": "Link" }, { "type": "text", "id": "link_5_text", "label": "Short line" }, { "type": "text", "id": "link_5_icon", "label": "Icon name (Tabler)", "default": "massage" },
+        { "type": "header", "content": "Link 6" },
+        { "type": "text", "id": "link_6_label", "label": "Label" }, { "type": "text", "id": "link_6_url", "label": "Link" }, { "type": "text", "id": "link_6_text", "label": "Short line" }, { "type": "text", "id": "link_6_icon", "label": "Icon name (Tabler)", "default": "stretching" },
+        { "type": "header", "content": "Link 7" },
+        { "type": "text", "id": "link_7_label", "label": "Label" }, { "type": "text", "id": "link_7_url", "label": "Link" }, { "type": "text", "id": "link_7_text", "label": "Short line" }, { "type": "text", "id": "link_7_icon", "label": "Icon name (Tabler)", "default": "footsteps" },
+        { "type": "header", "content": "Link 8" },
+        { "type": "text", "id": "link_8_label", "label": "Label" }, { "type": "text", "id": "link_8_url", "label": "Link" }, { "type": "text", "id": "link_8_text", "label": "Short line" }, { "type": "text", "id": "link_8_icon", "label": "Icon name (Tabler)", "default": "walk" }
+      ]
+    }
+  ]
+}
+{% endschema %}

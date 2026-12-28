@@ -1,0 +1,114 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "services": {
+          "type": "links",
+          "settings": {
+            "title": "Services",
+            "label_1": "Chiropractic Care",
+            "url_1": "/pages/chiropractic-care",
+            "label_2": "Posture Correction Program",
+            "url_2": "/pages/posture-balance-therapy#virtual",
+            "label_3": "Acupuncture",
+            "url_3": "/pages/acupuncture-calgary",
+            "label_4": "Massage Therapy",
+            "url_4": "/pages/massage-therapy-se-calgary",
+            "label_5": "Osteopathy",
+            "url_5": "/pages/osteopathy",
+            "label_6": "Physiotherapy",
+            "url_6": "/pages/physiotherapy",
+            "label_7": "Foot Reflexology",
+            "url_7": "/pages/foot-reflexology"
+          }
+        },
+        "company": {
+          "type": "links",
+          "settings": {
+            "title": "Company",
+            "label_1": "Meet The Team",
+            "url_1": "/pages/our-team",
+            "label_2": "Book an Appointment",
+            "url_2": "https://xperience.janeapp.com/",
+            "label_3": "Contact Us",
+            "url_3": "/pages/contact",
+            "label_4": "Privacy Policy",
+            "url_4": "/pages/privacy-policy-terms-disclaimer"
+          }
+        },
+        "hours_service": {
+          "type": "hours",
+          "settings": {
+            "title": "Service Hours",
+            "monday": "9:00 am – 6:00 pm",
+            "tuesday": "7:30 am – 7:30 pm",
+            "wednesday": "10:00 am – 7:30 pm",
+            "thursday": "10:00 am – 6:00 pm",
+            "friday": "9:00 am – 6:00 pm",
+            "saturday": "9:00 am – 2:00 pm",
+            "sunday": "Closed"
+          }
+        },
+        "hours_chiro": {
+          "type": "hours",
+          "settings": {
+            "title": "Chiro Hours",
+            "monday": "9:00am – 5:30pm",
+            "tuesday": "7:30am – 7:15pm",
+            "wednesday": "11:30am – 7:30pm",
+            "thursday": "10:00am – 6:00pm",
+            "friday": "9:00am – 6:00pm",
+            "saturday": "10:00am - 2:00pm",
+            "sunday": "Closed"
+          }
+        },
+        "hours_massage": {
+          "type": "hours",
+          "settings": {
+            "title": "Massage Hours",
+            "monday": "10:00am – 7:00pm",
+            "tuesday": "10:00am – 7:00pm",
+            "wednesday": "10:00am – 7:00pm",
+            "thursday": "10:30am – 7:00pm",
+            "friday": "10:00am – 7:00pm",
+            "saturday": "10:00am - 5:00pm",
+            "sunday": "Closed"
+          }
+        },
+        "hours_acu": {
+          "type": "hours",
+          "settings": {
+            "title": "Acupuncture Hours",
+            "tuesday": "1:00pm – 7:00pm",
+            "thursday": "1:00pm – 7:00pm",
+            "saturday": "10:00am - 4:00pm"
+          }
+        }
+      },
+      "block_order": [
+        "services",
+        "company",
+        "hours_service",
+        "hours_chiro",
+        "hours_massage",
+        "hours_acu"
+      ],
+      "settings": {
+        "brand_line": "Get Back to Living Life to the Fullest!",
+        "contact_label": "Contact Us",
+        "contact_url": "/pages/contact",
+        "show_badge": true,
+        "show_map": true,
+        "site_name": "Xperience Life Chiropractic",
+        "credit_name": "Photon Motion Inc.",
+        "credit_url": "https://photonmotion.com"
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

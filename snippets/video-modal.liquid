@@ -1,0 +1,11 @@
+{%- comment -%}
+  Shared YouTube modal. Any element with data-video-open="<youtube id>" opens it; the iframe
+  (youtube-nocookie) is created on open and destroyed on close, so nothing loads until asked.
+{%- endcomment -%}
+<div class="overlay overlay--modal video-modal" id="VideoModal" data-video-modal aria-hidden="true">
+  <div class="overlay__scrim" data-video-close></div>
+  <div class="modal video-modal__card" role="dialog" aria-modal="true" aria-label="{{ 'accessibility.video_player' | t }}" tabindex="-1" style="--modal-w: 1040px">
+    <button class="close-btn video-modal__close" type="button" data-video-close aria-label="{{ 'accessibility.close_dialog' | t }}">{% render 'icon', name: 'x', size: 20 %}</button>
+    <div class="ratio video-modal__frame" style="--ratio: 16 / 9" data-video-frame></div>
+  </div>
+</div>

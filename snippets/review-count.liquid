@@ -1,0 +1,14 @@
+{%- comment -%}
+  Number of 5-star Google reviews, rounded down to the nearest 10 so the "+" stays true.
+  Uses the live count from the Google reviews sync (shop metafield xperience.google_reviews, written by
+  dev/sync-google-reviews.mjs) and falls back to Theme settings > "Number of 5-star Google reviews".
+  Usage: {% render 'review-count' %}
+{%- endcomment -%}
+{%- liquid
+  assign n = settings.review_count
+  assign live = shop.metafields.xperience.google_reviews.value.five_star | default: 0 | divided_by: 10 | times: 10
+  if live >= 10
+    assign n = live
+  endif
+  echo n
+-%}

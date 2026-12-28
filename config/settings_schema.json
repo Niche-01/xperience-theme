@@ -1,0 +1,402 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Xperience Aligned",
+    "theme_version": "1.0.0",
+    "theme_author": "Photon Motion Inc",
+    "theme_documentation_url": "https://www.xperiencechiropractic.ca/",
+    "theme_support_url": "https://www.xperiencechiropractic.ca/contact/"
+  },
+  {
+    "name": "Brand colors",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Colors sampled from the logo. White dominates every screen; sky and lime are accents only (glows, lines, particles, gradients). Change these to re-skin the theme for another clinic."
+      },
+      {
+        "type": "color",
+        "id": "c_white",
+        "label": "Background (white)",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "c_ivory",
+        "label": "Soft panel (ivory)",
+        "default": "#FAFBF8"
+      },
+      {
+        "type": "color",
+        "id": "c_sky",
+        "label": "Accent 1 (sky)",
+        "info": "Never used as text: 2.4:1 on white.",
+        "default": "#48B4DD"
+      },
+      {
+        "type": "color",
+        "id": "c_lime",
+        "label": "Accent 2 (lime)",
+        "info": "Never used as text: 2.0:1 on white.",
+        "default": "#8DC63F"
+      },
+      {
+        "type": "color",
+        "id": "c_sky_ink",
+        "label": "Link text (accessible sky)",
+        "info": "Must stay at 4.5:1 or more on white.",
+        "default": "#1A7AA3"
+      },
+      {
+        "type": "color",
+        "id": "c_charcoal",
+        "label": "Body text",
+        "default": "#5F6164"
+      },
+      {
+        "type": "color",
+        "id": "c_ink",
+        "label": "Headings",
+        "default": "#2B2E31"
+      },
+      {
+        "type": "color",
+        "id": "c_sky_tint",
+        "label": "Sky wash",
+        "default": "#E8F6FC"
+      },
+      {
+        "type": "color",
+        "id": "c_lime_tint",
+        "label": "Lime wash",
+        "default": "#F1F8E7"
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "select",
+        "id": "font_source",
+        "label": "Font source",
+        "default": "self",
+        "options": [
+          {
+            "value": "self",
+            "label": "Bundled (Cormorant Garamond + Manrope)"
+          },
+          {
+            "value": "shopify",
+            "label": "Shopify font library (pickers below)"
+          }
+        ]
+      },
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading font (library)",
+        "default": "playfair_display_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body font (library)",
+        "default": "assistant_n4"
+      },
+      {
+        "type": "range",
+        "id": "type_scale",
+        "label": "Heading scale",
+        "min": 80,
+        "max": 120,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Logo and identity",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo image",
+        "info": "Leave empty to use the bundled Xperience logo."
+      },
+      {
+        "type": "range",
+        "id": "logo_width",
+        "label": "Logo width",
+        "min": 120,
+        "max": 280,
+        "step": 4,
+        "unit": "px",
+        "default": 188
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32 x 32px PNG. Leave empty to use the bundled X mark."
+      },
+      {
+        "type": "image_picker",
+        "id": "share_image",
+        "label": "Social share image (Open Graph)"
+      },
+      {
+        "type": "text",
+        "id": "brand_line",
+        "label": "Short brand line",
+        "default": "Get Back to Living Life to the Fullest!"
+      }
+    ]
+  },
+  {
+    "name": "Clinic details",
+    "settings": [
+      {
+        "type": "text",
+        "id": "clinic_name",
+        "label": "Clinic name",
+        "default": "Xperience Life Chiropractic"
+      },
+      {
+        "type": "text",
+        "id": "phone",
+        "label": "Phone (display)",
+        "default": "(403) 879-2499"
+      },
+      {
+        "type": "text",
+        "id": "phone_link",
+        "label": "Phone (tel link)",
+        "default": "403-879-2499"
+      },
+      {
+        "type": "text",
+        "id": "fax",
+        "label": "Fax",
+        "default": "403-538-6946"
+      },
+      {
+        "type": "text",
+        "id": "address",
+        "label": "Address",
+        "default": "40 Sunpark Plaza SE Suite #304, Calgary, AB T2X 3X7"
+      },
+      {
+        "type": "text",
+        "id": "maps_url",
+        "label": "Google Maps link",
+        "default": "https://www.google.com/maps/place/40+Sunpark+Plaza+SE+Suite+%23304,+Calgary,+AB+T2X+3X7/@50.9019759,-114.059343,17z/data=!3m1!4b1!4m5!3m4!1s0x53717679e0955555:0x2bceba95457e5fdf!8m2!3d50.9019759!4d-114.0571543"
+      },
+      {
+        "type": "text",
+        "id": "maps_embed",
+        "label": "Google Maps embed URL",
+        "default": "https://maps.google.com/maps?q=Xperience%20Life%20Chiropractic%2040%20Sunpark%20Plaza%20SE%20Suite%20%23304%2C%20Calgary%2C%20AB%20T2X%203X7&t=m&z=14&output=embed&iwloc=near"
+      },
+      {
+        "type": "text",
+        "id": "geo_lat",
+        "label": "Latitude",
+        "default": "50.9019759"
+      },
+      {
+        "type": "text",
+        "id": "geo_lng",
+        "label": "Longitude",
+        "default": "-114.0571543"
+      },
+      {
+        "type": "text",
+        "id": "booking_url",
+        "label": "Booking (Jane) link",
+        "default": "https://xperience.janeapp.com/"
+      },
+      {
+        "type": "text",
+        "id": "booking_label",
+        "label": "Header booking button",
+        "default": "BOOK ONLINE"
+      },
+      {
+        "type": "text",
+        "id": "book_label",
+        "label": "Section booking button",
+        "default": "BOOK AN APPOINTMENT"
+      },
+      {
+        "type": "text",
+        "id": "posture_url",
+        "label": "Posture program link",
+        "default": "https://www.yourpostureprogram.com/"
+      }
+    ]
+  },
+  {
+    "name": "Reviews and badges",
+    "settings": [
+      {
+        "type": "number",
+        "id": "review_count",
+        "label": "Number of 5-star Google reviews (used everywhere the count appears)",
+        "info": "Fallback only: once the Google reviews sync has run, the live count is used (rounded down to the nearest 10). Round down here too, e.g. 463 reviews → 460.",
+        "default": 450
+      },
+      {
+        "type": "text",
+        "id": "google_reviews_url",
+        "label": "Google reviews link",
+        "default": "https://www.google.com/search?q=xperience+life+chiropractic&sxsrf=ALeKk01zAyHLdXDiT7lkODU-qRFqYBAmzg%3A1628215473344&source=hp&ei=sZgMYY_UEpjK-gS9vZTAAw&iflsig=AINFCbYAAAAAYQymwZDE0m9fxwItPxDDqTN57IaRr3vr&gs_ssp=eJwFwUsKgCAQAFDaRjdo46a1mp_JjtAtzBlTkBKJ8Pi9N0784jKlhB_KIoZ9Ed0okGDBIZFT4OIu-oagBZ7WrqS1j-aYe6WW6Q7ESo7EQsrtqc2HN4cf3vgZvg&oq=xperience+&gs_lcp=Cgdnd3Mtd2l6EAMYAjIECCMQJzIECCMQJzILCC4QgAQQxwEQrwEyBQgAEIAEMgUIABCABDIFCAAQgAQyCwguEIAEEMcBEK8BMgsILhCABBDHARCvATILCC4QgAQQxwEQrwEyCwguEIAEEMcBEK8BOgUIABCRAjoLCAAQgAQQsQMQgwE6CAguEIAEELEDOggIABCABBCxAzoFCC4QgARQ7wRYghZg3CZoAHAAeACAAYEBiAHcB5IBAzYuNJgBAKABAQ&sclient=gws-wiz#lrd=0x53717679dee9379f:0x8d740db662e44af5,1,,,"
+      },
+      {
+        "type": "text",
+        "id": "lumino_url",
+        "label": "Sun Life Lumino profile (Top Rated badge)",
+        "default": "https://providersearch.sunlife.ca/en/health-care-provider-profile/chiropractor/xperience-life-chiropractic/brett-hill-535431-722548/"
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook",
+        "default": "https://www.facebook.com/XperienceLifeChiropractic"
+      },
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram",
+        "default": "https://www.instagram.com/xperiencelifechiro/"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok",
+        "default": "https://www.tiktok.com/@xperiencelifechiro"
+      },
+      {
+        "type": "text",
+        "id": "social_linkedin",
+        "label": "LinkedIn",
+        "default": "https://ca.linkedin.com/company/xperience-life-chiropractic"
+      }
+    ]
+  },
+  {
+    "name": "Motion",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Visitors who ask their device for reduced motion always get a still, fully readable site, whatever is set here."
+      },
+      {
+        "type": "checkbox",
+        "id": "smooth_scroll",
+        "label": "Smooth scrolling (Lenis)",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "custom_cursor",
+        "label": "Accent cursor ring (desktop)",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "preloader",
+        "label": "Logo preloader (once per visit)",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "page_transitions",
+        "label": "Page transition curtain",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "spine_progress",
+        "label": "Spine-shaped scroll progress line",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "film_grain",
+        "label": "Subtle film grain",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "particle_density",
+        "label": "Particle density",
+        "min": 0,
+        "max": 40,
+        "step": 2,
+        "default": 22
+      }
+    ]
+  },
+  {
+    "name": "Posture popup",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "popup_enabled",
+        "label": "Show posture assessment popup",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "popup_delay",
+        "label": "Show after",
+        "min": 5,
+        "max": 60,
+        "step": 5,
+        "unit": "s",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "popup_scroll",
+        "label": "Or after scrolling",
+        "min": 20,
+        "max": 90,
+        "step": 10,
+        "unit": "%",
+        "default": 50
+      },
+      {
+        "type": "text",
+        "id": "popup_heading",
+        "label": "Heading",
+        "default": "How good is your posture?"
+      },
+      {
+        "type": "text",
+        "id": "popup_text",
+        "label": "Text",
+        "default": "Get assessed today from the comfort of your home."
+      },
+      {
+        "type": "text",
+        "id": "popup_button",
+        "label": "Button label",
+        "default": "Get My Free Assessment"
+      },
+      {
+        "type": "text",
+        "id": "popup_url",
+        "label": "Button link",
+        "default": "https://www.yourpostureprogram.com/the-posture-you-ve-always-wanted"
+      }
+    ]
+  }
+]

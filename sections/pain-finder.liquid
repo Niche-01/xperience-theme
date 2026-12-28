@@ -1,0 +1,101 @@
+{%- comment -%}
+  "Pinpoint your pain. Discover the cause." Reusable on Home, Chiropractic Care, Posture Program.
+  The old site's layered spine images (default + mouseover-1..5) with hover / tap slices on every
+  screen size. Zone tabs work everywhere (click, tap, arrow keys). Conditions are blocks.
+{%- endcomment -%}
+{{ 'section-pain-finder.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign zones = '1,2,3,4,5' | split: ','
+-%}
+<section class="section finder" aria-labelledby="Finder-{{ section.id }}" id="pinpoint">
+  {% render 'ambient-bg', variant: 'aurora particles', count: 16 %}
+  <div class="container">
+    <header class="section__head center">
+      <h2 class="t-h2" id="Finder-{{ section.id }}" data-split>{{ s.heading }}</h2>
+      <p class="t-lead finder__hint" data-reveal="align">
+        <span class="finder__hint--fine">{{ s.instruction }}</span>
+        <span class="finder__hint--touch">{{ s.instruction_touch }}</span>
+      </p>
+    </header>
+
+    <div class="finder__ui" data-zones data-zones-hover data-zone-initial="{{ s.initial_zone }}">
+      <div class="finder__stage" data-reveal="fade">
+        <div class="finder__2d">
+          {%- comment -%} AVIF layers with WebP fallback, 800 / 1200 / 1699px (dev/build-finder-images.mjs, audit PERF-07) {%- endcomment -%}
+          {%- assign fsz = '(min-width: 1280px) 1200px, 94vw' -%}
+          <picture class="finder__pic">
+            <source type="image/avif" srcset="{{ 'default-unselected-800.avif' | asset_url }} 800w, {{ 'default-unselected-1200.avif' | asset_url }} 1200w, {{ 'default-unselected.avif' | asset_url }} 1699w" sizes="{{ fsz }}">
+            <img class="finder__img finder__img--base" src="{{ 'default-unselected.webp' | asset_url }}" srcset="{{ 'default-unselected-800.webp' | asset_url }} 800w, {{ 'default-unselected-1200.webp' | asset_url }} 1200w, {{ 'default-unselected.webp' | asset_url }} 1699w" sizes="{{ fsz }}" width="1699" height="406" alt="{{ s.image_alt | escape }}" loading="lazy" decoding="async">
+          </picture>
+          {%- for z in zones -%}
+            {%- capture img %}mouseover-{{ z }}{% endcapture -%}
+            <picture class="finder__pic">
+              <source type="image/avif" srcset="{{ img | append: '-800.avif' | asset_url }} 800w, {{ img | append: '-1200.avif' | asset_url }} 1200w, {{ img | append: '.avif' | asset_url }} 1699w" sizes="{{ fsz }}">
+              <img class="finder__img finder__img--zone" data-zone-img="{{ z }}" src="{{ img | append: '.webp' | asset_url }}" srcset="{{ img | append: '-800.webp' | asset_url }} 800w, {{ img | append: '-1200.webp' | asset_url }} 1200w, {{ img | append: '.webp' | asset_url }} 1699w" sizes="{{ fsz }}" width="1699" height="406" alt="" loading="lazy" decoding="async" aria-hidden="true">
+            </picture>
+          {%- endfor -%}
+          <div class="finder__slices" aria-hidden="true">
+            {%- for z in zones -%}<button type="button" class="finder__slice" data-zone="{{ z }}" tabindex="-1"><span class="finder__ring"></span></button>{%- endfor -%}
+          </div>
+        </div>
+      </div>
+
+      <div class="finder__tabs" role="group" aria-label="{{ 'spine.select_zone' | t }}">
+        {%- for z in zones -%}
+          {%- capture lbl %}zone_{{ z }}_label{% endcapture -%}
+          <button type="button" class="finder__tab" data-zone="{{ z }}" aria-pressed="false" aria-controls="FinderPanel-{{ section.id }}-{{ z }}">
+            <span class="finder__num">{{ z }}</span>{{ s[lbl] | default: 'Zone' }}
+          </button>
+        {%- endfor -%}
+      </div>
+
+      <div class="finder__panels" aria-live="polite">
+        {%- for z in zones -%}
+          <ul class="finder__panel" role="list" id="FinderPanel-{{ section.id }}-{{ z }}" data-zone-panel="{{ z }}"{% unless z == s.initial_zone %} hidden{% endunless %}>
+            {%- for block in section.blocks -%}
+              {%- assign bz = block.settings.zone | append: '' -%}
+              {%- if bz == z -%}
+                <li class="condition glass" {{ block.shopify_attributes }}>
+                  <h3 class="t-h4">{{ block.settings.title }}</h3>
+                  <p>{{ block.settings.text }}</p>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Pain finder (spine)",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Pinpoint your pain. Discover the cause." },
+    { "type": "text", "id": "instruction", "label": "Instruction (mouse)", "default": "Hover over the spine to see common conditions" },
+    { "type": "text", "id": "instruction_touch", "label": "Instruction (touch)", "default": "Tap a zone on the spine to see common conditions" },
+    { "type": "select", "id": "initial_zone", "label": "Zone shown first", "default": "2", "options": [ { "value": "1", "label": "1" }, { "value": "2", "label": "2" }, { "value": "3", "label": "3" }, { "value": "4", "label": "4" }, { "value": "5", "label": "5" } ] },
+    { "type": "text", "id": "image_alt", "label": "Spine image alt text", "default": "Illustration of the human spine lying on its side, divided into five zones from the pelvis to the skull" },
+    { "type": "text", "id": "zone_1_label", "label": "Zone 1 label", "default": "Zone 1" },
+    { "type": "text", "id": "zone_2_label", "label": "Zone 2 label", "default": "Zone 2" },
+    { "type": "text", "id": "zone_3_label", "label": "Zone 3 label", "default": "Zone 3" },
+    { "type": "text", "id": "zone_4_label", "label": "Zone 4 label", "default": "Zone 4" },
+    { "type": "text", "id": "zone_5_label", "label": "Zone 5 label", "default": "Zone 5" }
+  ],
+  "blocks": [
+    {
+      "type": "condition",
+      "name": "Condition",
+      "settings": [
+        { "type": "select", "id": "zone", "label": "Zone", "default": "1", "options": [ { "value": "1", "label": "Zone 1 (pelvis, hips)" }, { "value": "2", "label": "Zone 2 (lower back)" }, { "value": "3", "label": "Zone 3 (mid back)" }, { "value": "4", "label": "Zone 4 (neck)" }, { "value": "5", "label": "Zone 5 (head, upper neck)" } ] },
+        { "type": "text", "id": "title", "label": "Condition", "default": "Condition" },
+        { "type": "textarea", "id": "text", "label": "Description" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Pain finder (spine)" }]
+}
+{% endschema %}

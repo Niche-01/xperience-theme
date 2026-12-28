@@ -1,0 +1,93 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Move Better, Get Back to What You Love",
+        "subheading": "",
+        "text": "Physiotherapy restores and maintains your mobility, function and physical wellbeing, and gets you involved in your own recovery.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "https://xperience.janeapp.com/#/staff_member/43",
+        "show_phone": true,
+        "asset": "physical-therapist-68.jpg",
+        "image_alt": "Physiotherapist assessing a patient’s knee",
+        "focal": "50% 50%",
+        "slot": ""
+      }
+    },
+    "intro": {
+      "type": "media-text",
+      "settings": {
+        "heading": "<em>Understanding</em> Physiotherapy",
+        "text": "<p>Physiotherapy restores and maintains patients’ mobility, function and physical wellbeing. Through physical rehabilitation, injury prevention and fitness health, it gets you involved in your own physical recovery. Sessions combine manual therapy, dry needling and an exercise plan made for your goals.</p>",
+        "list_heading": "We Treat:",
+        "button_label": "",
+        "button_url": "",
+        "asset": "",
+        "image_alt": "",
+        "media_position": "right",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": ""
+      },
+      "blocks": {
+        "m_1": { "type": "chip", "settings": { "title": "Back & Neck Pain", "icon": "body-scan", "url": "/pages/neck-body-pain-clinic-calgary" } },
+        "m_2": { "type": "chip", "settings": { "title": "Headaches", "icon": "brain", "url": "/pages/headache-and-migraine" } },
+        "m_3": { "type": "chip", "settings": { "title": "Sports Injuries", "icon": "run", "url": "/pages/tendonitis-injury-clinic-calgary" } },
+        "m_4": { "type": "chip", "settings": { "title": "Car Accident Recovery", "icon": "bandage", "url": "" } },
+        "m_5": { "type": "chip", "settings": { "title": "Concussion", "icon": "first-aid-kit", "url": "/pages/concussion-therapy" } },
+        "m_6": { "type": "chip", "settings": { "title": "Stroke & Facial Paralysis", "icon": "activity-heartbeat", "url": "" } }
+      },
+      "block_order": ["m_1", "m_2", "m_3", "m_4", "m_5", "m_6"]
+    },
+    "treatments": {
+      "type": "icon-grid",
+      "settings": {
+        "heading": "Physiotherapy <em>Treatments</em>",
+        "layout": "cards",
+        "columns": 3,
+        "align": "center",
+        "tint": false,
+        "mobile_slider": false,
+        "button_label": "BOOK WITH PAOLA",
+        "button_url": "https://xperience.janeapp.com/#/staff_member/43"
+      },
+      "blocks": {
+        "i_1": { "type": "item", "settings": { "title": "New Patient Exam", "text": "Physiotherapy exam and first treatment for new clients looking to evaluate and rehabilitate using physical therapy.", "icon": "stethoscope", "url": "" } },
+        "i_2": { "type": "item", "settings": { "title": "Physiotherapy Treatment", "text": "Ongoing physiotherapy treatments for clients who have already had their initial exam.", "icon": "stretching", "url": "" } },
+        "i_3": { "type": "item", "settings": { "title": "IMS / Dry Needling", "text": "Uses longer needles for deeper penetration to stimulate and release tight muscles. This is not acupuncture.", "icon": "needle", "url": "" } }
+      },
+      "block_order": ["i_1", "i_2", "i_3"]
+    },
+    "closing": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Meet Your Physiotherapist",
+        "text": "<p>Paola is a registered physiotherapist with experience in both orthopedic and neurological rehab, including clinical work at Mexico’s National Institute of Neurology. Whether you’re dealing with back or neck pain, headaches, a sports injury, or recovering from a car accident, concussion, facial paralysis or stroke, she’s here to help you move better. Paola speaks English and Spanish.</p>",
+        "list_heading": "",
+        "button_label": "BOOK WITH PAOLA",
+        "button_url": "https://xperience.janeapp.com/#/staff_member/43",
+        "tint": true,
+        "asset": "",
+        "image_alt": "",
+        "media_position": "left",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": ""
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": ""
+      }
+    }
+  },
+  "order": ["hero", "intro", "treatments", "closing", "cta"]
+}

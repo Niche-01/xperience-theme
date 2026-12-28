@@ -1,0 +1,65 @@
+{%- comment -%}
+  Moving background layer. Every section renders one (brief §5: every section has a moving background).
+  Params:
+    variant: space-separated list of: aurora | particles | lines | shapes | wave   (default: aurora)
+    count:   particle count (default from settings.particle_density; motion.js halves it on mobile)
+    tone:    'sky' | 'lime' | 'mix' (default mix) for particles/lines
+  CSS-only loops (transform/opacity). motion.js pauses them off-screen (.is-offscreen).
+{%- endcomment -%}
+{%- liquid
+  assign v = variant | default: 'aurora'
+  assign n = count | default: settings.particle_density | default: 20
+  assign t = tone | default: 'mix'
+-%}
+<div class="ambient{% if v contains 'aurora' %} ambient--aurora{% endif %}{% if v contains 'lines' %} ambient--lines{% endif %}{% if v contains 'wave' %} ambient--wave{% endif %}" data-ambient aria-hidden="true">
+  {%- if v contains 'aurora' -%}
+    <span class="ambient__blob ambient__blob--sky"></span>
+    <span class="ambient__blob ambient__blob--lime"></span>
+    <span class="ambient__blob ambient__blob--tint"></span>
+  {%- endif -%}
+
+  {%- if v contains 'lines' -%}
+    <svg viewBox="0 0 1200 600" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="al-{{ section.id }}" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stop-color="var(--c-lime)" stop-opacity="0"/>
+          <stop offset=".5" stop-color="var(--c-sky)" stop-opacity=".5"/>
+          <stop offset="1" stop-color="var(--c-lime)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <path pathLength="1" stroke="url(#al-{{ section.id }})" d="M-20 420 C 200 300, 380 520, 600 380 S 980 240, 1220 360"/>
+      <path pathLength="1" stroke="url(#al-{{ section.id }})" d="M-20 220 C 240 120, 420 320, 640 200 S 1000 80, 1220 180"/>
+      <path pathLength="1" stroke="url(#al-{{ section.id }})" d="M-20 520 C 260 460, 520 600, 760 500 S 1060 420, 1220 480"/>
+    </svg>
+  {%- endif -%}
+
+  {%- if v contains 'shapes' -%}
+    <span class="ambient__shape" style="width:220px;height:220px;top:8%;left:-60px;--d:16s;--fx:30px;--fy:-24px;" data-parallax="-0.12"></span>
+    <span class="ambient__shape ambient__shape--disc" style="width:90px;height:38px;top:62%;right:6%;--d:12s;--fr:-8deg;" data-parallax="0.18"></span>
+    <span class="ambient__shape" style="width:120px;height:120px;bottom:6%;left:38%;--d:19s;--fx:-24px;--fy:20px;" data-parallax="0.08"></span>
+    <span class="ambient__shape ambient__shape--disc" style="width:60px;height:26px;top:22%;right:28%;--d:14s;--fr:12deg;" data-parallax="-0.2"></span>
+  {%- endif -%}
+
+  {%- if v contains 'particles' and n > 0 -%}
+    {%- for i in (1..n) -%}
+      {%- liquid
+        assign x = i | times: 37 | modulo: 100
+        assign d = i | times: 7 | modulo: 11 | plus: 13
+        assign dl = i | times: 17 | modulo: 160 | divided_by: 10.0
+        assign sz = i | modulo: 5 | plus: 3
+        assign dx = i | times: 13 | modulo: 60 | minus: 30
+        assign odd = i | modulo: 2
+        if t == 'sky'
+          assign pc = '--c-sky-rgb'
+        elsif t == 'lime'
+          assign pc = '--c-lime-rgb'
+        elsif odd == 0
+          assign pc = '--c-lime-rgb'
+        else
+          assign pc = '--c-sky-rgb'
+        endif
+      -%}
+      <i class="ambient__p" data-p="{{ i }}" style="--x:{{ x }}%;--d:{{ d }}s;--dl:-{{ dl }}s;--sz:{{ sz }}px;--dx:{{ dx }}px;--pc:var({{ pc }});"></i>
+    {%- endfor -%}
+  {%- endif -%}
+</div>

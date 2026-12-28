@@ -1,0 +1,6 @@
+{%- comment -%} Site logo: uploaded logo setting, or the bundled Xperience logo. Params: class, eager {%- endcomment -%}
+{%- if settings.logo -%}
+  {{ settings.logo | image_url: width: 600 | image_tag: class: class, alt: shop.name, width: settings.logo_width, widths: '200, 400, 600', loading: 'eager', fetchpriority: 'high' }}
+{%- else -%}
+  <img class="{{ class }}" src="{{ 'Xperience-logo.png' | asset_url }}" alt="{{ settings.clinic_name | escape }}" width="300" height="60" {% if eager %}fetchpriority="high"{% else %}loading="lazy"{% endif %}>
+{%- endif -%}

@@ -1,0 +1,163 @@
+{
+  "sections": {
+    "team": {
+      "type": "team-grid",
+      "blocks": {
+        "m_1": {
+          "type": "member",
+          "settings": {
+            "name": "Dr. Brett Hill",
+            "role": "Chiropractor",
+            "asset": "Brett2.png",
+            "intro": "Hi, I’m Dr. Brett Hill and I’m excited to bring new and innovative chiropractic care to the Calgary and Okotoks communities.",
+            "bio": "<p>I received my Bachelor of Science in Kinesiology at the University of Calgary, and my Doctor of Chiropractic from Parker University in Dallas, Texas. I have a special interest in Posture, Headaches & Neurology. I am trained in specific programs which are key to improving my patient’s health and helped develop an effective approach to care to get lasting results. I enjoy keeping a healthy lifestyle and staying active with sports like basketball and squash, hiking, mountain biking and fly fishing. My goal as your chiropractor is to empower you and your family to live life to the fullest. I look forward to meeting you!</p>",
+            "book_url": "https://xperience.janeapp.com/#/staff_member/1/bio"
+          }
+        },
+        "m_2": {
+          "type": "member",
+          "settings": {
+            "name": "Dr. Morgan Pearman",
+            "role": "Chiropractor",
+            "asset": "Morgan.png",
+            "intro": "I look forward to meeting you and helping you achieve your goals!",
+            "bio": "<p>Hi, I’m Dr. Morgan Pearman and I graduated from the University of Western States with a Bachelors of Science in Human Biology, as well as a Doctorate of Chiropractic. My focused interests are in low back pain, sciatica and clinical neurology.I am a strong advocate of leading a healthy lifestyle. I believe that taking care of one’s physical and mental well-being is essential for overall happiness and success. For activities, I enjoy working out in the gym, hiking, motocross and training in Brazilian Jiu Jitsu.</p>",
+            "book_url": "https://xperience.janeapp.com/#/staff_member/23/bio"
+          }
+        },
+        "m_3": {
+          "type": "member",
+          "settings": {
+            "name": "Denise",
+            "role": "Office Manager",
+            "asset": "Denisenew.png",
+            "intro": "Hello, I'm Denise",
+            "bio": "<p>Coming Soon…</p>",
+            "book_url": ""
+          }
+        },
+        "m_4": {
+          "type": "member",
+          "settings": {
+            "name": "Juana Arturo",
+            "role": "Office Assistant",
+            "asset": "Juana.png",
+            "intro": "My name is Juana Arturo, and I'm thrilled to introduce myself as the newest office/chiropractic assistant here at Xperience Life.",
+            "bio": "<p>My name is Juana Arturo, and I’m thrilled to introduce myself as the newest office/chiropractic assistant here at Xperience Life. Originally hailing from Bogota, Colombia, I’ve had the pleasure of calling Canada home for the past decade.</p>",
+            "book_url": ""
+          }
+        },
+        "m_5": {
+          "type": "member",
+          "settings": {
+            "name": "Tatiana Voropanova",
+            "role": "Massage Therapist",
+            "asset": "TatianaNEW.png",
+            "intro": "Hello! My name is Tatiana. I am a 3800-hour RMT graduate from an international massage school.",
+            "bio": "<p>After years of teaching at university level, I decided to focus all of my talents in the wellness industry, specifically massage therapy. I specialize in Therapeutic, Advanced Upper & Lower back, Trigger Point Therapy, Prenatal, Hot Stone, Advanced Cranial and Swedish Massage. My goal is to use the appropriate therapeutic massage style, according to my client’s preference and specific needs. I look forward to meeting you!</p>",
+            "book_url": "https://xperience.janeapp.com/#/staff_member/6/bio"
+          }
+        },
+        "m_6": {
+          "type": "member",
+          "settings": {
+            "name": "Alberto",
+            "role": "Massage Therapy",
+            "asset": "Alberto.png",
+            "intro": "Your comfort and health are my priorities. Book your appointment today, and let’s work together to help you feel your best!",
+            "bio": "<p>Hi, I’m Alberto, a certified massage therapist with over 10 years of experience in helping clients achieve relaxation and overall well being. I specialize in treating conditions like TMJ, frozen shoulder, plantar fasciitis, tendinitis, shoulder impingement, sciatica, and more. I also assist clients with pre- and post-surgery recovery, including knee or hip replacements, nerve impingement, MVA-related injuries, and sports injuries.</p><p>Additionally, I am certified in foot reflexology, offering holistic care to improve your health and balance. Using a clinical approach, I tailor each session to your unique needs. Whether you’re seeking pain relief, stress reduction, or improved mobility, I’m here to support your journey to wellness. Your comfort and health are my priorities. Book your appointment today, and let’s work together to help you feel your best!</p>",
+            "book_url": "https://xperience.janeapp.com/locations/xperience-life-chiropractic/book#/staff_member/37"
+          }
+        },
+        "m_7": {
+          "type": "member",
+          "settings": {
+            "name": "Tatiana Savciuc",
+            "role": "Acupuncturist",
+            "asset": "Tatiana2.png",
+            "intro": "Hi, I’m Dr. Tatiana. I am passionate about natural treatments and taking a holistic approach to restore health and wellbeing.",
+            "bio": "<p>My education allows me to combine the knowledge of Western medicine with the wisdom of Chinese medicine as I’m medically trained with a holistic focus. Prior to completing the 3-year program at the Alberta College of Acupuncture and Traditional Medicine, I graduated with a Medical Doctor degree and took 3 years of residency in Acupuncture, Homeopathy, and Herbs in the Republic of Moldova.</p><p>I help people who suffer from back and neck pain, muscle and joint issues, headaches and migraines, menstrual pain and irregular periods, anxiety, stress disorders and hormonal imbalances. Our bodies have an innate ability to heal themselves. As your acupuncturist, with the help of tiny needles and 13 years of experience, I will guide you back to your true health path and your innate ability to heal so that you can live your very best life. I look forward to working with you and helping you discover the benefits of gentle acupuncture treatments!</p>",
+            "book_url": "https://xperience.janeapp.com/#/staff_member/22"
+          }
+        },
+        "m_8": {
+          "type": "member",
+          "settings": {
+            "name": "Kexin (Tracy) Zhao M.OMSc",
+            "role": "Osteopathy",
+            "asset": "new-hire-Tracy-photo.jpg",
+            "intro": "Kexin (Tracy)'s goal is to support the body's natural ability to self-heal.",
+            "bio": "<p>Kexin (Tracy)’s goal is to support the body’s natural ability to self-heal by adjusting and aligning its structures to a functional state, enabling the body to embark on its healing journey.</p>",
+            "book_url": "https://xperience.janeapp.com/"
+          }
+        },
+        "m_9": {
+          "type": "member",
+          "settings": {
+            "name": "Karen Vito",
+            "role": "Massage Therapist",
+            "asset": "Karen.png",
+            "intro": "Karen is enthusiastic about ongoing education in holistic treatments and is dedicated to sharing her knowledge to support others on their wellness journey.",
+            "bio": "<p>Karen is a dedicated Registered Massage Therapist with certifications in relaxation, therapeutic, sports massage, myofascial cupping, and RAPID neurofascial reset (Upper and Lower Body). Her commitment to holistic care led her to pursue additional training, culminating in her designation as a Manual Osteopath in March 2022. During her studies, she acquired expertise in craniosacral therapy and visceral manipulation techniques. Karen's primary objective is to empower individuals on their path to optimal health by providing personalized treatment plans aimed at facilitating the body's natural healing processes. Inspired by her own recovery journey aided by manual therapy practitioners, Karen recognized the transformative potential of modalities such as massage and manual osteopathy. Eager to expand her expertise, she recently completed Neurokinetic Therapy Level 1 and attained certification as a Holistic Nutrition Consultant. Karen is enthusiastic about ongoing education in holistic treatments and is dedicated to sharing her knowledge to support others on their wellness journey. She looks forward to collaborating with you to achieve your health goals.</p>",
+            "book_url": "https://xperience.janeapp.com/"
+          }
+        },
+        "m_11": {
+          "type": "member",
+          "settings": {
+            "name": "Hannah Presber",
+            "role": "Massage Therapist",
+            "asset": "Hannah.png",
+            "intro": "Are you stressed out or in pain? Let me help you! I am a registered Massage Therapist with 3000 hours.",
+            "bio": "<p>Hi, I’m Hannah. I am a registered Massage Therapist with 3000 hours and specialize in Kinetic Massage and TMJ Massage. I also provide Therapeutic, Deep Tissue, Relaxation Massage, Trigger Point Therapy, Hot Stone Massage, and Cupping. I enjoy assessing and communicating with clients to determine the best needs for their massage.</p><p>Using a range of techniques from Swedish relaxation to Orthopaedic I work for you to feel your best so you can be your best. Don’t let pain or stress hold you back, have a massage instead. I am excited to work with you and hope to see you soon!</p>",
+            "book_url": "https://xperience.janeapp.com/#/staff_member/4"
+          }
+        },
+        "m_12": {
+          "type": "member",
+          "settings": {
+            "name": "Paola Rodriguez",
+            "role": "Physiotherapist",
+            "asset": "Paola.png",
+            "intro": "I’m Paola, a registered physiotherapist with experience in both orthopedic and neurological rehab.",
+            "bio": "<p>Whether you’re dealing with back or neck pain, headaches, a sports injury, or recovering from a car accident, concussion, facial paralysis or stroke, I’m here to help you move better and get back to what you love.</p><p>I’m Paola, a registered physiotherapist with experience in both orthopedic and neurological rehab, including clinical work at Mexico’s National Institute of Neurology. My sessions combine manual therapy, dry needling, and an exercise plan made for your goals. I speak English and Spanish.</p>",
+            "book_url": "https://xperience.janeapp.com/#/staff_member/43"
+          }
+        }
+      },
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4",
+        "m_5",
+        "m_6",
+        "m_11",
+        "m_7",
+        "m_8",
+        "m_12",
+        "m_9"
+      ],
+      "settings": {
+        "heading": "Meet The Team",
+        "as_h1": true,
+        "bg_asset": "",
+        "bg_slot": "ss-team-bg-01"
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": "ss-cta-team-01"
+      }
+    }
+  },
+  "order": [
+    "team",
+    "cta"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "inline_privacy": true,
+        "show_policy_links": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,0 +1,55 @@
+{%- comment -%}
+  Photo marquee: a slow, endless strip of photos (e.g. stills from the Posture Program video).
+  Uses motion.js [data-marquee] (slows on hover, stops on focus, pauses off screen). The list is
+  rendered twice for a seamless loop; the copy is hidden from screen readers. Reduced motion:
+  a static, horizontally scrollable row.
+{%- endcomment -%}
+{{ 'section-photo-marquee.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section pmarq" {% if s.heading != blank %}aria-labelledby="Pmarq-{{ section.id }}"{% else %}aria-label="{{ s.label | escape }}"{% endif %}>
+  {%- if s.heading != blank -%}
+    <div class="container">
+      {%- capture hid -%}Pmarq-{{ section.id }}{%- endcapture -%}
+      {% render 'section-head', heading: s.heading, text: s.text, id: hid, align: 'center' %}
+    </div>
+  {%- endif -%}
+  <div class="marquee pmarq__marquee" data-marquee data-speed="{{ s.speed }}">
+    <div class="marquee__track pmarq__track" data-marquee-track>
+      {%- for copy in (1..2) -%}
+        <ul class="pmarq__list" role="list"{% if copy == 2 %} aria-hidden="true"{% endif %}>
+          {%- for block in section.blocks -%}
+            <li class="pmarq__item" {% if copy == 1 %}{{ block.shopify_attributes }}{% endif %}>
+              {%- if copy == 1 -%}{%- assign a = block.settings.alt -%}{%- else -%}{%- assign a = '' -%}{%- endif -%}
+              {% render 'image', image: block.settings.image, asset: block.settings.asset, alt: a, sizes: '440px' %}
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Photo marquee",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading (optional)" },
+    { "type": "textarea", "id": "text", "label": "Intro (optional)" },
+    { "type": "text", "id": "label", "label": "Strip label (screen readers, when there is no heading)", "default": "Photos from the clinic" },
+    { "type": "range", "id": "speed", "label": "Loop duration", "min": 20, "max": 120, "step": 5, "unit": "s", "default": 60 }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "asset", "label": "Fallback image file (theme asset)" },
+        { "type": "text", "id": "alt", "label": "Alt text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Photo marquee" }]
+}
+{% endschema %}

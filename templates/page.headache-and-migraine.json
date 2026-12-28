@@ -1,0 +1,186 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Don’t Let Headaches Or Migraines Interfere With Your Life.",
+        "subheading": "",
+        "text": "We’ll find the most effective solution so you can enjoy your life – headache and migraine-free.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "show_phone": true,
+        "asset": "migraine-headache2.jpg",
+        "image_alt": "Man and woman breathing deeply with eyes closed in soft morning light",
+        "focal": "70% 40%",
+        "slot": ""
+      }
+    },
+    "root": {
+      "type": "media-text",
+      "blocks": {
+        "m_1": {
+          "type": "chip",
+          "settings": {
+            "title": "Headaches",
+            "icon": "brain",
+            "url": ""
+          }
+        },
+        "m_2": {
+          "type": "chip",
+          "settings": {
+            "title": "Migraines",
+            "icon": "bolt",
+            "url": ""
+          }
+        },
+        "m_3": {
+          "type": "chip",
+          "settings": {
+            "title": "Concussions",
+            "icon": "first-aid-kit",
+            "url": "/pages/concussion-therapy"
+          }
+        },
+        "m_4": {
+          "type": "chip",
+          "settings": {
+            "title": "Vertigo",
+            "icon": "rotate-360",
+            "url": ""
+          }
+        },
+        "m_5": {
+          "type": "chip",
+          "settings": {
+            "title": "TMJ",
+            "icon": "dental",
+            "url": "/pages/tmj"
+          }
+        }
+      },
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4",
+        "m_5"
+      ],
+      "settings": {
+        "heading": "We'll Find <em>The Root</em> of Your Headache or Migraine",
+        "text": "<p>Nothing is more debilitating than chronic pain in your head. We understand what a burden a headache and migraine can be on your daily routines. Let us get to the root of your pain and begin treating your ailment.</p>",
+        "list_heading": "We Treat:",
+        "button_label": "",
+        "button_url": "",
+        "asset": "",
+        "image_alt": "",
+        "media_position": "right",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": "ss-headache-intro-3d-01"
+      }
+    },
+    "head": {
+      "type": "hotspot-map",
+      "blocks": {
+        "z_1": {
+          "type": "zone",
+          "settings": {
+            "title": "Forehead",
+            "conditions": "",
+            "text": "Forehead pain usually roots in weak eye muscles and sensitivity to light and smell. We’ll calm your sensitivity levels and reduce the stress caused by these anomalies.",
+            "x": 13,
+            "y": 42,
+            "overlay_asset": "headache-slides-1.png"
+          }
+        },
+        "z_2": {
+          "type": "zone",
+          "settings": {
+            "title": "Across the Top",
+            "conditions": "",
+            "text": "Do you feel a headache like a painful band wrapped across the top of your head? Stress and neck misalignments are the root cause of the discomfort. Our relaxing muscle therapy and adjustments can help with these headaches.",
+            "x": 49,
+            "y": 15,
+            "overlay_asset": "headache-slides-2.png"
+          }
+        },
+        "z_3": {
+          "type": "zone",
+          "settings": {
+            "title": "The Sides of the Head",
+            "conditions": "",
+            "text": "Headaches positioned in the sides of your head are usually from jaw clenching, caused by stress or sensory overload. Our treatments will help relieve the stress that causes these repercussions.",
+            "x": 42,
+            "y": 66,
+            "overlay_asset": "headache-slides-3.png"
+          }
+        },
+        "z_4": {
+          "type": "zone",
+          "settings": {
+            "title": "Back of the Head",
+            "conditions": "",
+            "text": "Misalignments of the cervical spine tend to cause immense pain in the back of the head. Our expert posture correctional therapy can give you the relief you seek.",
+            "x": 86,
+            "y": 58,
+            "overlay_asset": "headache-slides-4.png"
+          }
+        }
+      },
+      "block_order": [
+        "z_1",
+        "z_2",
+        "z_3",
+        "z_4"
+      ],
+      "settings": {
+        "heading": "Where is your headache?",
+        "text": "",
+        "instruction": "Mouse over the model to discover more",
+        "instruction_touch": "Tap the model to discover more",
+        "tabs_label": "Choose where your headache is",
+        "initial_zone": "1",
+        "media_position": "right",
+        "asset": "headache-slides-default.png",
+        "image_alt": "Side view of the human brain with the four common headache areas marked",
+        "ratio_w": 700,
+        "ratio_h": 550
+      }
+    },
+    "clinic": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Enter a Headache and Migraine Clinic That Delivers Results",
+        "text": "<p>Patients should have peace of mind that they are in good hands if they have headaches and migraines. No one should have to leave a clinic with the same head pain as when they entered. Dr. Hill and his friendly, knowledgeable team assure you that our expertise and practical experience will find solutions for your headaches and migraines.</p>",
+        "list_heading": "",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "tint": true,
+        "asset": "headache-home.jpg",
+        "image_alt": "Woman pressing her temples during a headache, pain shown across her forehead",
+        "media_position": "left",
+        "max_width": 510,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "root",
+    "head",
+    "clinic"
+  ]
+}

@@ -1,0 +1,804 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "hero-spine",
+      "blocks": {
+        "p_1": {
+          "type": "photo",
+          "settings": {
+            "asset": "xperience-patient-mountain-lake.png",
+            "alt": "Smiling man in a bright yellow jacket on a calm mountain lake"
+          }
+        },
+        "p_2": {
+          "type": "photo",
+          "settings": {
+            "asset": "xperience-patients-alpine-hike.png",
+            "alt": "Two hikers taking a selfie above an alpine lake in the Rockies"
+          }
+        },
+        "p_3": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_ChiropracticIMG_0009.png",
+            "alt": "Hiker with an orange backpack scrambling up a steep rock face"
+          }
+        },
+        "p_4": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_ChiropracticIMG_0886.png",
+            "alt": "Family celebrating a graduation outdoors with flowers"
+          }
+        },
+        "p_5": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_ChiropracticIMG_1596.png",
+            "alt": "Two people standing at the base of a tall waterfall"
+          }
+        },
+        "p_6": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_ChiropracticIMG_3766.png",
+            "alt": "Woman raising her arms at sunrise above the clouds"
+          }
+        },
+        "p_7": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_ChiropracticIMG_4807.png",
+            "alt": "Group of friends at a running event finish area"
+          }
+        },
+        "p_8": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_ChiropracticIMG_5336.png",
+            "alt": "Man standing beside a quad bike on sand dunes"
+          }
+        },
+        "p_9": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_ChiropracticIMG_5490.png",
+            "alt": "Hiker on a scree slope below forested mountains"
+          }
+        },
+        "p_10": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_ChiropracticIMG_7542.png",
+            "alt": "Four mountain bikers with their bikes at a trailhead"
+          }
+        }
+      },
+      "block_order": [
+        "p_10",
+        "p_3",
+        "p_6",
+        "p_2",
+        "p_1",
+        "p_5",
+        "p_7",
+        "p_9",
+        "p_8",
+        "p_4"
+      ],
+      "settings": {
+        "heading": "Get Back to <em>Living Life</em> to the Fullest!",
+        "text": "At Xperience Life Chiropractic, we help you move without pain so you can truly experience life, whether that’s chasing a personal best, hitting the trail, or just getting through your day pain-free.",
+        "subtext": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "reviews_label": "five-star Google reviews",
+        "badge_label": "Sun Life Top Rated",
+        "photos_label": "Patients of Xperience Life Chiropractic living active lives"
+      }
+    },
+    "heal": {
+      "type": "services-heal",
+      "blocks": {
+        "s_1": {
+          "type": "item",
+          "settings": {
+            "title": "Posture Correction",
+            "url": "/pages/posture-balance-therapy#virtual",
+            "icon": "body-scan"
+          }
+        },
+        "s_2": {
+          "type": "item",
+          "settings": {
+            "title": "Concussion Therapy",
+            "url": "/pages/concussion-therapy",
+            "icon": "brain"
+          }
+        },
+        "s_3": {
+          "type": "item",
+          "settings": {
+            "title": "TMJ",
+            "url": "/pages/tmj",
+            "icon": "dental"
+          }
+        },
+        "s_4": {
+          "type": "item",
+          "settings": {
+            "title": "Headache & Migraine Relief",
+            "url": "/pages/headache-and-migraine",
+            "icon": "activity-heartbeat"
+          }
+        },
+        "s_5": {
+          "type": "item",
+          "settings": {
+            "title": "Massage Therapy",
+            "url": "/pages/massage-therapy-se-calgary",
+            "icon": "massage"
+          }
+        },
+        "s_6": {
+          "type": "item",
+          "settings": {
+            "title": "Acupuncture",
+            "url": "/pages/acupuncture-calgary",
+            "icon": "needle"
+          }
+        },
+        "s_7": {
+          "type": "item",
+          "settings": {
+            "title": "Osteopathy",
+            "url": "/pages/osteopathy",
+            "icon": "stretching"
+          }
+        },
+        "s_8": {
+          "type": "item",
+          "settings": {
+            "title": "Physiotherapy",
+            "url": "/pages/physiotherapy",
+            "icon": "walk"
+          }
+        }
+      },
+      "block_order": [
+        "s_1",
+        "s_2",
+        "s_3",
+        "s_4",
+        "s_5",
+        "s_6",
+        "s_7",
+        "s_8"
+      ],
+      "settings": {
+        "heading": "How We Help You Heal",
+        "text": "From headaches to hip pain, posture to performance, our team treats it all, trusted by hundreds of satisfied patients.",
+        "button_label": "BOOK AN APPOINTMENT"
+      }
+    },
+    "cards": {
+      "type": "service-cards",
+      "blocks": {
+        "k_1": {
+          "type": "card",
+          "settings": {
+            "title": "Chiropractic",
+            "bullets": "Chiropractic adjustments\nPosture-based rehab exercises\nMovement retraining\nEducation to prevent recurrence",
+            "url": "/pages/chiropractic-care",
+            "icon": "bone",
+            "asset": "Adjustments.jpg",
+            "alt": "Chiropractor performing a hands-on spinal adjustment",
+            "slot": "ss-home-card-chiro-01",
+            "link_label": "Learn more"
+          }
+        },
+        "k_2": {
+          "type": "card",
+          "settings": {
+            "title": "Acupuncture",
+            "bullets": "Modulates pain signals\nSupports nervous system regulation\nPromotes relaxation and recovery",
+            "url": "/pages/acupuncture-calgary",
+            "icon": "needle",
+            "asset": "GettyImages-855137918.jpg",
+            "alt": "Acupuncture needles placed along a patient’s back",
+            "slot": "ss-home-card-acu-01",
+            "link_label": "Learn more"
+          }
+        },
+        "k_3": {
+          "type": "card",
+          "settings": {
+            "title": "Massage",
+            "bullets": "Reduces muscle tension\nImproves circulation\nSupports recovery and mobility",
+            "url": "/pages/massage-therapy-se-calgary",
+            "icon": "massage",
+            "asset": "Massage.jpg",
+            "alt": "Massage therapist working on a patient’s shoulders",
+            "slot": "ss-home-card-massage-01",
+            "link_label": "Learn more"
+          }
+        },
+        "k_4": {
+          "type": "card",
+          "settings": {
+            "title": "Osteopathy",
+            "bullets": "Improves tissue and joint mobility\nAddresses movement restrictions\nSupports whole-body function",
+            "url": "/pages/osteopathy",
+            "icon": "stretching",
+            "asset": "osteopathy-treatment-for-a-child.jpg",
+            "alt": "Osteopath gently treating a child",
+            "slot": "ss-home-card-osteo-01",
+            "link_label": "Learn more"
+          }
+        }
+      },
+      "block_order": [
+        "k_1",
+        "k_2",
+        "k_3",
+        "k_4"
+      ],
+      "settings": {
+        "joined": true,
+        "label": "Our core therapies",
+        "hidden_heading": "Chiropractic, Acupuncture, Massage and Osteopathy",
+        "button_label": ""
+      }
+    },
+    "finder": {
+      "type": "pain-finder",
+      "blocks": {
+        "c_1": {
+          "type": "condition",
+          "settings": {
+            "zone": "1",
+            "title": "Hip Pain",
+            "text": "We help the body strengthen the posture system and move in a more functional manner to alleviate stress in the hips and change the poor postural patterns."
+          }
+        },
+        "c_2": {
+          "type": "condition",
+          "settings": {
+            "zone": "1",
+            "title": "IT band syndrome",
+            "text": "We treat this by aligning the pelvis and releasing the overactive muscles associated with the IT band and strengthening the stabilizing muscles."
+          }
+        },
+        "c_3": {
+          "type": "condition",
+          "settings": {
+            "zone": "1",
+            "title": "Tilted Pelvis",
+            "text": "We help the body strengthen by aligning the body with it’s centre of gravity."
+          }
+        },
+        "c_4": {
+          "type": "condition",
+          "settings": {
+            "zone": "1",
+            "title": "Coccyx pain",
+            "text": "We help align this bone with adjustments and strengthen the pelvic floor muscles to support this area and ensure proper recovery."
+          }
+        },
+        "c_5": {
+          "type": "condition",
+          "settings": {
+            "zone": "2",
+            "title": "Sciatica",
+            "text": "Commonly from improper sitting, sitting with legs crossed or an injury during exercise or heavy lifting."
+          }
+        },
+        "c_6": {
+          "type": "condition",
+          "settings": {
+            "zone": "2",
+            "title": "Anterior Pelvic Tilt",
+            "text": "From sitting with your hips forward, uneven weight distribution over both hips. Also from driving with poor posture."
+          }
+        },
+        "c_7": {
+          "type": "condition",
+          "settings": {
+            "zone": "2",
+            "title": "Lower Back Pain",
+            "text": "A chronic problem that can come and go over years. It can be from sitting with hips forward, uneven weight distribution, sitting slouched, typing on a computer, heavy lifting and driving."
+          }
+        },
+        "c_8": {
+          "type": "condition",
+          "settings": {
+            "zone": "3",
+            "title": "Hyperkyphosis",
+            "text": "From sitting or driving with poor posture, we correct this by adjusting and strengthening the posture system through exercises, taping, and posture clothing."
+          }
+        },
+        "c_9": {
+          "type": "condition",
+          "settings": {
+            "zone": "3",
+            "title": "Shortness of Breath",
+            "text": "By strengthening posture patterns and learning to control proper breathing muscles, the body can effectively breathe with greater lung capacity."
+          }
+        },
+        "c_10": {
+          "type": "condition",
+          "settings": {
+            "zone": "3",
+            "title": "Thoracic Outlet Syndrome",
+            "text": "When we lose postural tone we tighten chest and neck muscles that pinch nerves, resulting in numbness, tingling, and pain."
+          }
+        },
+        "c_11": {
+          "type": "condition",
+          "settings": {
+            "zone": "3",
+            "title": "Digestive Dysfunction",
+            "text": "Problems to the nerves as they exit this area of the spine can result in digestive problems such as acid reflux and GERD."
+          }
+        },
+        "c_12": {
+          "type": "condition",
+          "settings": {
+            "zone": "4",
+            "title": "Neck pain",
+            "text": "We look for the cause and address the functional impairments associated with the pain."
+          }
+        },
+        "c_14": {
+          "type": "condition",
+          "settings": {
+            "zone": "4",
+            "title": "Whiplash",
+            "text": "From motor vehicle accidents or sporting injuries, we work on the muscle and fascial layers to heal properly and get rid of scar tissue."
+          }
+        },
+        "c_15": {
+          "type": "condition",
+          "settings": {
+            "zone": "4",
+            "title": "Tech Neck",
+            "text": "Symptoms include headache, neck pain, tingling in arms, neck and shoulder muscle tightness, and fatigue. All can be corrected."
+          }
+        },
+        "c_16": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Headaches & Migraines",
+            "text": "Occipital headaches and tension headaches stem from poor postural patterns or injuries."
+          }
+        },
+        "c_17": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Vertigo & Dizziness",
+            "text": "Can be affected by dysfunction of the cervical spine."
+          }
+        },
+        "c_18": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Ear Pressure",
+            "text": "By aligning the skull and top two vertebraes the body is able to drain the ear canals."
+          }
+        },
+        "c_19": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Jaw Pain",
+            "text": "Releasing the jaw muscles that are tight or in spasm we teach ways to relax the body."
+          }
+        },
+        "c_20": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Concussion",
+            "text": "Is trauma to the head such as whiplash from car or sport accident that we treat by decreasing stress on the brain and nervous system."
+          }
+        }
+      },
+      "block_order": [
+        "c_1",
+        "c_2",
+        "c_3",
+        "c_4",
+        "c_5",
+        "c_6",
+        "c_7",
+        "c_8",
+        "c_9",
+        "c_10",
+        "c_11",
+        "c_12",
+        "c_14",
+        "c_15",
+        "c_16",
+        "c_17",
+        "c_18",
+        "c_19",
+        "c_20"
+      ],
+      "settings": {
+        "heading": "Pinpoint your pain. Discover the cause.",
+        "instruction": "Hover over the spine to see common conditions",
+        "instruction_touch": "Tap a zone on the spine to see common conditions",
+        "initial_zone": "2",
+        "zone_1_label": "Hips & pelvis",
+        "zone_2_label": "Lower back",
+        "zone_3_label": "Mid back",
+        "zone_4_label": "Neck",
+        "zone_5_label": "Head & upper neck"
+      }
+    },
+    "values": {
+      "type": "values-line",
+      "blocks": {
+        "v_1": {
+          "type": "value",
+          "settings": {
+            "asset": "posture-balance.png",
+            "title": "Holistic Healing Solutions",
+            "text": "We offer treatments that stimulate and bolster the nervous system. Trust our expert team to rejuvenate your health and function through good posture."
+          }
+        },
+        "v_2": {
+          "type": "value",
+          "settings": {
+            "asset": "brain-therapy.png",
+            "title": "We Help Your Body To Heal Itself",
+            "text": "Our services offer your body the empowerment it needs to self-heal and maintain better well-being for the future."
+          }
+        },
+        "v_3": {
+          "type": "value",
+          "settings": {
+            "asset": "stress-therapy.png",
+            "title": "Custom Care For Your Unique Needs",
+            "text": "There is no one-size-fits-all treatment when it comes to holistic healing. Our professionals will provide examinations and customize care plans that align with your unique needs."
+          }
+        },
+        "v_4": {
+          "type": "value",
+          "settings": {
+            "asset": "target.png",
+            "title": "Get To The Root Cause Of Pain",
+            "text": "Our commitment to better health runs deep within the mantra of XperienceLife. We make sure we get to the root cause of your pain and provide solutions that work."
+          }
+        }
+      },
+      "block_order": [
+        "v_1",
+        "v_2",
+        "v_3",
+        "v_4"
+      ],
+      "settings": {
+        "heading": "We Work Towards <em>Better Health Care</em> For Everyone"
+      }
+    },
+    "podcasts": {
+      "type": "podcasts",
+      "blocks": {
+        "e_1": {
+          "type": "episode",
+          "settings": {
+            "title": "Fix Your Posture, Fix Your Brain",
+            "url": "https://podcasts.apple.com/ca/podcast/fix-your-posture-fix-your-brain/id1805454345?i=1000730385792",
+            "text": "Dr. Brett Hill joins Dr. Brad to reveal why \"shoulders back\" isn't real posture, and what actually is. They dig into how forward-head posture starves your brain of oxygen, shrinks breathing capacity, and hijacks stress response, plus the neuroplasticity behind fixing it.Learn the developmental blueprint, tummy time to standing, that rebuilds postural tone from the head down for lifelong brain health."
+          }
+        },
+        "e_2": {
+          "type": "episode",
+          "settings": {
+            "title": "Unlocking Longevity Through Posture and the Nervous System",
+            "url": "https://podcasts.apple.com/ca/podcast/episode-036-dr-brett-hill-unlocking-longevity-through/id1799848050?i=1000722489883",
+            "text": "Dr. Brett Hill joins the 1% BTTR Podcast to explain why pain is usually the last warning sign, not the first, and how posture quietly drives brain function, energy, and long-term resilience. They cover the hidden link between stress, inflammation, and aging, plus a simple 3-step checklist to start improving posture today. A must-listen for anyone ready to move from reactive to proactive health."
+          }
+        },
+        "e_3": {
+          "type": "episode",
+          "settings": {
+            "title": "Posture, Performance & Pain: Why Alignment Matters More Than You Think",
+            "url": "https://podcasts.apple.com/de/podcast/posture-performance-pain-why-alignment-matters-more/id1787905627?i=1000723795088",
+            "text": "Dr. Brett Hill joins Victor and Adele to unpack the hidden link between posture, brain health, and endurance performance. Whether you're a runner, triathlete, or desk-bound most of the day, poor posture may be draining your energy and slowing recovery. Dr. Hill shares science-backed insights and daily practices to breathe better, move smarter, and perform at your best."
+          }
+        },
+        "e_4": {
+          "type": "episode",
+          "settings": {
+            "title": "111 Posture, Technology Management, & Brain Function",
+            "url": "https://podcasts.apple.com/ca/podcast/111-posture-technology-management-brain-function-with/id1590957531?i=1000717274796",
+            "text": "This podcast dives into chiropractic neurology with Dr. Brett Hill, exploring his work supporting people through vertigo and how small daily choices shape the nervous system and mental health. We cover Tech Neck, the body's sometimes counterproductive adaptations, and the gut-brain connection."
+          }
+        },
+        "e_5": {
+          "type": "episode",
+          "settings": {
+            "title": "The Posture-Profit Connection: Optimizing Brain & Body",
+            "url": "https://podcasts.apple.com/us/podcast/the-posture-profit-connection-optimizing-brain-body/id1561931188?i=1000740364061",
+            "text": "Think posture is just about looks? Think again. In this podcast, Dr. Brett Hill reveals how posture is wired directly to brain function, energy, and focus, and ultimately, business performance. We bust movement myths, share desk exercises for instant relief, and explore how mindset shapes physicality. Brett offers a powerful client story and actionable advice for leaders ready to upgrade their operating system from the neck down."
+          }
+        }
+      },
+      "block_order": [
+        "e_1",
+        "e_2",
+        "e_3",
+        "e_4",
+        "e_5"
+      ],
+      "settings": {
+        "heading": "Featured <em>Podcasts</em>",
+        "listen_label": "Listen Now »"
+      }
+    },
+    "reviews": {
+      "type": "reviews-marquee",
+      "blocks": {
+        "r_1": {
+          "type": "review",
+          "settings": {
+            "quote": "Dr. Hill and Dr. Morgan are fantastic! They always take great care of my boyfriend and I.",
+            "name": "Elaine M."
+          }
+        },
+        "r_2": {
+          "type": "review",
+          "settings": {
+            "quote": "Excellent treatment options. Very satisfied with Chiropractic, RMT and Osteopath services. Great customer service with flexible appointments.",
+            "name": "Nadeem S."
+          }
+        },
+        "r_3": {
+          "type": "review",
+          "settings": {
+            "quote": "What a great experience Dr Hill is diligent, consistent, and so knowledgeable. He is able to diagnose and very quickly fix any issues I have.",
+            "name": "Mallorie M."
+          }
+        },
+        "r_4": {
+          "type": "review",
+          "settings": {
+            "quote": "Dr. Pearman literally changed my world.",
+            "name": "Shane M."
+          }
+        },
+        "r_5": {
+          "type": "review",
+          "settings": {
+            "quote": "Best Chiropractor I’ve ever been to. Dr. Hill has helped remove all the back pain I used to struggle with.",
+            "name": "Marnus G."
+          }
+        },
+        "r_6": {
+          "type": "review",
+          "settings": {
+            "quote": "XperienceLife has excellent chiropractic care, massage services, and more. Has helped my neck and shoulder pain a ton!",
+            "name": "Sherry V."
+          }
+        },
+        "r_7": {
+          "type": "review",
+          "settings": {
+            "quote": "Alberto and Morgan have been helping me with my frozen shoulder and I find both of them very helpful and working hard about to relieve me of the pain.",
+            "name": "Atikilt T."
+          }
+        },
+        "r_8": {
+          "type": "review",
+          "settings": {
+            "quote": "I had a massage with Alberto, and it was the best massage I have ever received.",
+            "name": "Olesea V."
+          }
+        },
+        "r_9": {
+          "type": "review",
+          "settings": {
+            "quote": "Xperience Life Chiropractic is an excellent facility to support all your rehabilitative needs. Caring, knowledgeable and Xperienced!",
+            "name": "Chris H."
+          }
+        },
+        "r_10": {
+          "type": "review",
+          "settings": {
+            "quote": "Dr. Brett Hill is the best chiropractor I've ever had!",
+            "name": "Edward W."
+          }
+        },
+        "r_11": {
+          "type": "review",
+          "settings": {
+            "quote": "Dr. Hill is amazing with his knowledge and skill! Such a refreshing experience!",
+            "name": "Jared P."
+          }
+        },
+        "r_12": {
+          "type": "review",
+          "settings": {
+            "quote": "My husband and I both see Dr. Hill and he has helped us so much with our problems. Highly recommend!",
+            "name": "Karen D."
+          }
+        }
+      },
+      "block_order": [
+        "r_1",
+        "r_2",
+        "r_3",
+        "r_4",
+        "r_5",
+        "r_6",
+        "r_7",
+        "r_8",
+        "r_9",
+        "r_10",
+        "r_11",
+        "r_12"
+      ],
+      "settings": {
+        "before": "",
+        "after": "Five-Star Google Reviews",
+        "speed": 70
+      }
+    },
+    "comments": {
+      "type": "testimonials",
+      "blocks": {
+        "t_1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Dr. Hill and Dr. Morgan are fantastic! They always take great care of my boyfriend and I. They take their time to work out the issue and how to fix it! Would recommend !",
+            "name": "Elaine M.",
+            "role": "Google review"
+          }
+        },
+        "t_2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Excellent treatment options. Very satisfied with Chiropractic, RMT and Osteopath services. Great customer service with flexible appointments. Highly recommend.",
+            "name": "Nadeem S.",
+            "role": "Google review"
+          }
+        },
+        "t_3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "What a great experience Dr Hill is diligent, consistent, and so knowledgeable. He is able to diagnose and very quickly fix any issues I have. No one has ever been able to fix me this quickly from issues during pregnancy, post pregnancy, and any other stage of life. The front reception desk has always been so supportive and welcoming.",
+            "name": "Mallorie M.",
+            "role": "Google review"
+          }
+        },
+        "t_4": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Dr. Pearman literally changed my world. Feeling better has been a Decade long battle for me and hunch involved over a dozen different Dr’s and practitioners in different fields, and this man fixed me up in a matter of 3 months. I think the biggest reason He was able to do so is because he actually listened to me with genuine care When I told him about all the symptoms I’ve been having.",
+            "name": "Shane M.",
+            "role": "Google review"
+          }
+        },
+        "t_5": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Best Chiropractor I’ve ever been to. Dr. Hill has helped remove all the back pain I used to struggle with. He’s also helped improve my posture, mobility and just ability to do daily activities freely! Would recommend anyone curious about Chiropractic to come see Dr. Hill and Dr. Pearman! They’re both phenomenal!",
+            "name": "Marnus G.",
+            "role": "Google review"
+          }
+        },
+        "t_6": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "XperienceLife has excellent chiropractic care, massage services, and more. Has helped my neck and shoulder pain a ton! The desk staff are excellent too and they have even started to direct bill insurance.",
+            "name": "Sherry V.",
+            "role": "Google review"
+          }
+        },
+        "t_7": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Alberto and Morgan have been helping me with my frozen shoulder and I find both of them very helpful and working hard about to relieve me of the pain. I would highly recommend them.",
+            "name": "Atikilt T.",
+            "role": "Google review"
+          }
+        },
+        "t_8": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I had a massage with Alberto, and it was the best massage I have ever received. He took the time to listen carefully to all of my concerns and tailored the treatment to address each area of discomfort. His attention to detail and professionalism made for an exceptional experience. I highly recommend his services.",
+            "name": "Olesea V.",
+            "role": "Google review"
+          }
+        },
+        "t_9": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Xperience Life Chiropractic is an excellent facility to support all your rehabilitative needs. Caring, knowledgeable and Xperienced! Be it massage, physiotherapy or Chiropractic, your healing path is well underway.",
+            "name": "Chris H.",
+            "role": "Google review"
+          }
+        },
+        "t_10": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Dr. Brett Hill is the best chiropractor I've ever had!",
+            "name": "Edward W.",
+            "role": "Google review"
+          }
+        },
+        "t_11": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Dr. Hill is amazing with his knowledge and skill! Such a refreshing experience!",
+            "name": "Jared P.",
+            "role": "Google review"
+          }
+        },
+        "t_12": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "My husband and I both see Dr. Hill and he has helped us so much with our problems. Highly recommend!",
+            "name": "Karen D.",
+            "role": "Google review"
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3",
+        "t_4",
+        "t_5",
+        "t_6",
+        "t_7",
+        "t_8",
+        "t_9",
+        "t_10",
+        "t_11",
+        "t_12"
+      ],
+      "settings": {
+        "layout": "spotlight",
+        "heading": "Real People. Real Results.",
+        "text": "Hear from patients who got back to doing what they love.",
+        "interval": 8,
+        "source": "google"
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": "ss-cta-wellness-01"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "heal",
+    "cards",
+    "finder",
+    "values",
+    "podcasts",
+    "reviews",
+    "comments",
+    "cta"
+  ]
+}

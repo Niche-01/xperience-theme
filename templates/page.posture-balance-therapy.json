@@ -1,0 +1,461 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Posture Program",
+        "subheading": "Get to the <em>Root</em> of Your Pain",
+        "text": "Poor posture doesn’t just affect how you stand, it affects how you move, work, and feel every single day. Our Posture Program is built to correct the cause, not just manage the symptoms, so you can get back to an active life without pain holding you back.",
+        "button_label": "Book a Free Consultation",
+        "button_url": "https://www.yourpostureprogram.com",
+        "show_phone": false,
+        "asset": "posture-video-poster.jpg",
+        "image_alt": "",
+        "focal": "50% 50%",
+        "slot": "",
+        "video_asset": "Xperience-Edit-with-End-Frame-720.mp4",
+        "video_label": "Play the Xperience Life Posture Program video"
+      }
+    },
+    "importance": {
+      "type": "posture-scrub",
+      "settings": {
+        "heading": "The Importance of Proper Posture",
+        "text": "<p>Posture is the foundation everything else is built on: how you move, how you feel, and how much pain you carry through your day. When your alignment is off, your body compensates, and that compensation shows up as tight shoulders, aching backs, and headaches that don’t resolve on their own.</p><p>Dr. Hill created our Posture Program after seeing how many patients were treated for symptoms while the real cause, their posture, went unaddressed. Correcting it doesn’t just relieve pain now, it protects your ability to stay active for years to come.</p>"
+      }
+    },
+    "stills": {
+      "type": "photo-marquee",
+      "blocks": {
+        "s_1": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_Chiropractic_Posture_Program_Screenshot-2026-08-11-at-1.13.40-PM.png",
+            "alt": "Dr. Hill guiding a patient through a posture exercise"
+          }
+        },
+        "s_2": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_Chiropractic_Posture_Program_Screenshot-2026-08-11-at-1.14.06-PM.png",
+            "alt": "Chiropractor gently supporting a patient’s head during treatment"
+          }
+        },
+        "s_3": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_Chiropractic_Posture_Program_Screenshot-2026-08-11-at-1.14.37-PM.png",
+            "alt": "Posture assessment in the clinic"
+          }
+        },
+        "s_4": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_Chiropractic_Posture_Program_Screenshot-2026-08-11-at-1.15.07-PM.png",
+            "alt": "Patient working through a guided posture exercise"
+          }
+        },
+        "s_5": {
+          "type": "photo",
+          "settings": {
+            "asset": "Xperience_Life_Chiropractic_Posture_Program_Screenshot-2026-08-11-at-1.15.27-PM.png",
+            "alt": "Hands-on posture coaching at Xperience Life Chiropractic"
+          }
+        }
+      },
+      "block_order": [
+        "s_1",
+        "s_2",
+        "s_3",
+        "s_4",
+        "s_5"
+      ],
+      "settings": {
+        "label": "Stills from the Xperience Life Posture Program video",
+        "speed": 70
+      }
+    },
+    "ready": {
+      "type": "media-text",
+      "blocks": {
+        "m_1": {
+          "type": "chip",
+          "settings": {
+            "title": "In-person or 1-on-1 virtual appointments",
+            "icon": "video",
+            "url": ""
+          }
+        },
+        "m_2": {
+          "type": "chip",
+          "settings": {
+            "title": "Train at our clinic, or from home or your office",
+            "icon": "home-heart",
+            "url": ""
+          }
+        },
+        "m_3": {
+          "type": "chip",
+          "settings": {
+            "title": "Photo and video analysis of your posture and movement",
+            "icon": "body-scan",
+            "url": ""
+          }
+        },
+        "m_4": {
+          "type": "chip",
+          "settings": {
+            "title": "Weekly exercise videos through our app",
+            "icon": "device-mobile",
+            "url": ""
+          }
+        },
+        "m_5": {
+          "type": "chip",
+          "settings": {
+            "title": "An individualized program built for lasting results",
+            "icon": "target",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4",
+        "m_5"
+      ],
+      "settings": {
+        "heading": "Ready to <em>Move Without Pain?</em>",
+        "text": "<p>Your body was built to move freely. Let’s get you back there, in person or online.</p>",
+        "list_heading": "What's Included:",
+        "button_label": "Book a Free Consultation",
+        "button_url": "https://www.yourpostureprogram.com",
+        "ratio": "2 / 1",
+        "asset": "Xperience-Life-Posture-Program.png",
+        "image_alt": "Dr. Hill explaining posture alignment to a patient in front of a mirror",
+        "media_position": "left",
+        "max_width": 620,
+        "focal": "44% 0%",
+        "slot": "",
+        "tint": true,
+        "zoom": 110
+      }
+    },
+    "stories": {
+      "type": "testimonials",
+      "blocks": {
+        "t_1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I came to Xperience Life Chiropractic when I was suffering from a persistent stiff neck. I was nervous as I had never had chiropractic treatment before, but Brett and his team were very friendly and calming and the adjustments were quick and painless. I ended up doing the posture program and with the exercises and frequent adjustments I am happy to say my posture has greatly improved and my back and neck feel better than ever!",
+            "name": "Sandra H.",
+            "role": "Registered Nurse",
+            "asset": ""
+          }
+        },
+        "t_2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I just completed the posture program at Xperience Life Chiropractic, I found the exercises provided and the staging of the exercises over the 8 weeks was very helpful for me being able to improve my posture and reduce back pain. It was very interesting to see what I could achieve at the beginning of the program and what was possible at the end. I feel that I made great progress and became a healthier person as a result. I would recommend this to anyone who works at a computer for long hours on a daily basis. You will see improvement in posture, muscle control and feel stronger.",
+            "name": "Philip F.",
+            "role": "CEO",
+            "asset": "Philip-Forster-Oct-12-2022.jpg"
+          }
+        },
+        "t_3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I have been to other chiropractic clinics for my back pain and neck shoulder pain but did not have much improvement. Until I found Dr. Hill at Xperience. From the very first visit to every single treatment, I can feel significant pain relief. My long term pain is gone! Dr. Hill gave me a thorough full body posture assessment on my first visit, and identified my problems. And tailored a treatment plan just for me! In addition to that, Dr. Hill has this amazing exercise plan to enhance my results. I am creating a good habit to do these exercises on a daily basis. Once the routine is created, I am constantly doing self-correction on my standing, sitting posture at home and at the office now. Thank you, Dr. Hill.",
+            "name": "Jinghui L.",
+            "role": "",
+            "asset": ""
+          }
+        },
+        "t_4": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I was having trouble with my lower back and hips over the Christmas holidays. By the New Year, my neck was also so stiff I couldn't look up. I wasn't able to go to the gym for several weeks and it was difficult to work. Dr. Hill assessed me and adjusted me in all three areas giving me immediate relief. He designed a 8 session program of adjustments and exercises to strengthen these areas and I'm learning to hold a better posture with great results. I highly recommend Dr. Hill, and his Office Manager Denise is lovely and welcoming. Thank you so much!",
+            "name": "Claire J.",
+            "role": "Stay At Home Mom",
+            "asset": ""
+          }
+        },
+        "t_5": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Dr. Hill’s virtual posture program was easy to complete and fit into my days - I am confident that the changes and improvement I experienced will pay me dividends in terms of maintaining better physical health and freedom from future pains. Learning how to activate my muscles differently, how to move in more efficient ways, and to carry myself better really came through in this program. It worked so well virtually and can offer benefit to many. I’m so glad I was able to participate in this program - I highly recommend it. I did not have an awareness of where and how my posture needed improving - it is worth looking into to see how much better you can make it.",
+            "name": "James F.",
+            "role": "Financial Mortgage Broker",
+            "asset": ""
+          }
+        },
+        "t_6": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "I'm an ophthalmic surgeon and spend long days at the operating microscope, which left me with back and neck strain. I'm also very active, mountain biking, skiing, hiking and working in the yard, so I needed a real fix. As I progressed through this posture program with Dr. Hill and his assistant Lauren, my strain eased. I now feel great at the end of surgery days and have more energy for my outdoor pursuits. I can easily identify the muscle groups I need to fire to control my posture, and I catch myself using them throughout the day. Lauren was a great coach. It amazed me how her small pointers on a Zoom call could sharpen the exercises from my own office or home. I'd recommend this program to anyone, active or working toward it.",
+            "name": "Mike S.",
+            "role": "Ophthalmologist (Eye Surgeon)",
+            "asset": ""
+          }
+        },
+        "t_7": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Dr Hill & his assistant were great throughout the virtual posture program. They were able to adjust the exercises to accommodate my physical limitations and were able to determine if I was doing them properly based on my feedback from the PhysiApp. The video calls were quick but effective which made them easy to fit in my schedule. Shortly after starting the program I noticed myself becoming more aware of my posture during my day to day activities. Neck, shoulder and back pain at work wasn’t unusual for me.. in fact, it was progressively getting worse. Since completing the program I have noticed a significant decrease in pain in those three areas. Well worth the money, time and effort.",
+            "name": "Kenzie C.",
+            "role": "Dental Hygienist",
+            "asset": ""
+          }
+        },
+        "t_8": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "The posture program offered by Dr. Hill was fantastic. I have suffered from low back pain for the last 5 years, and over the course of the program it decreased regularly. When I keep up with the exercise program he provided me, my back pain is gone and I am able to enjoy being more active. His methods have taught me to be more aware of my posture and how to ensure my posture is correct (I thought I knew before but I realized I didn't!). Thanks Dr. Hill for once again helping me get rid of pain I had been living with for a long time!!",
+            "name": "Brett T.",
+            "role": "Accountant",
+            "asset": ""
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3",
+        "t_4",
+        "t_5",
+        "t_6",
+        "t_7",
+        "t_8"
+      ],
+      "settings": {
+        "layout": "spotlight",
+        "heading": "Real People. Real Results.",
+        "text": "Hear from patients who got back to doing what they love.",
+        "interval": 9
+      }
+    },
+    "finder": {
+      "type": "pain-finder",
+      "blocks": {
+        "c_1": {
+          "type": "condition",
+          "settings": {
+            "zone": "1",
+            "title": "Hip Pain",
+            "text": "We help the body strengthen the posture system and move in a more functional manner to alleviate stress in the hips and change the poor postural patterns."
+          }
+        },
+        "c_2": {
+          "type": "condition",
+          "settings": {
+            "zone": "1",
+            "title": "IT band syndrome",
+            "text": "We treat this by aligning the pelvis and releasing the overactive muscles associated with the IT band and strengthening the stabilizing muscles."
+          }
+        },
+        "c_3": {
+          "type": "condition",
+          "settings": {
+            "zone": "1",
+            "title": "Tilted Pelvis",
+            "text": "We help the body strengthen by aligning the body with it’s centre of gravity."
+          }
+        },
+        "c_4": {
+          "type": "condition",
+          "settings": {
+            "zone": "1",
+            "title": "Coccyx pain",
+            "text": "We help align this bone with adjustments and strengthen the pelvic floor muscles to support this area and ensure proper recovery."
+          }
+        },
+        "c_5": {
+          "type": "condition",
+          "settings": {
+            "zone": "2",
+            "title": "Sciatica",
+            "text": "Commonly from improper sitting, sitting with legs crossed or an injury during exercise or heavy lifting."
+          }
+        },
+        "c_6": {
+          "type": "condition",
+          "settings": {
+            "zone": "2",
+            "title": "Anterior Pelvic Tilt",
+            "text": "From sitting with your hips forward, uneven weight distribution over both hips. Also from driving with poor posture."
+          }
+        },
+        "c_7": {
+          "type": "condition",
+          "settings": {
+            "zone": "2",
+            "title": "Lower Back Pain",
+            "text": "A chronic problem that can come and go over years. It can be from sitting with hips forward, uneven weight distribution, sitting slouched, typing on a computer, heavy lifting and driving."
+          }
+        },
+        "c_8": {
+          "type": "condition",
+          "settings": {
+            "zone": "3",
+            "title": "Hyperkyphosis",
+            "text": "From sitting or driving with poor posture, we correct this by adjusting and strengthening the posture system through exercises, taping, and posture clothing."
+          }
+        },
+        "c_9": {
+          "type": "condition",
+          "settings": {
+            "zone": "3",
+            "title": "Shortness of Breath",
+            "text": "By strengthening posture patterns and learning to control proper breathing muscles, the body can effectively breathe with greater lung capacity."
+          }
+        },
+        "c_10": {
+          "type": "condition",
+          "settings": {
+            "zone": "3",
+            "title": "Thoracic Outlet Syndrome",
+            "text": "When we lose postural tone we tighten chest and neck muscles that pinch nerves, resulting in numbness, tingling, and pain."
+          }
+        },
+        "c_11": {
+          "type": "condition",
+          "settings": {
+            "zone": "3",
+            "title": "Digestive Dysfunction",
+            "text": "Problems to the nerves as they exit this area of the spine can result in digestive problems such as acid reflux and GERD."
+          }
+        },
+        "c_12": {
+          "type": "condition",
+          "settings": {
+            "zone": "4",
+            "title": "Neck pain",
+            "text": "We look for the cause and address the functional impairments associated with the pain."
+          }
+        },
+        "c_14": {
+          "type": "condition",
+          "settings": {
+            "zone": "4",
+            "title": "Whiplash",
+            "text": "From motor vehicle accidents or sporting injuries, we work on the muscle and fascial layers to heal properly and get rid of scar tissue."
+          }
+        },
+        "c_15": {
+          "type": "condition",
+          "settings": {
+            "zone": "4",
+            "title": "Tech Neck",
+            "text": "Symptoms include headache, neck pain, tingling in arms, neck and shoulder muscle tightness, and fatigue. All can be corrected."
+          }
+        },
+        "c_16": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Headaches & Migraines",
+            "text": "Occipital headaches and tension headaches stem from poor postural patterns or injuries."
+          }
+        },
+        "c_17": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Vertigo & Dizziness",
+            "text": "Can be affected by dysfunction of the cervical spine."
+          }
+        },
+        "c_18": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Ear Pressure",
+            "text": "By aligning the skull and top two vertebraes the body is able to drain the ear canals."
+          }
+        },
+        "c_19": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Jaw Pain",
+            "text": "Releasing the jaw muscles that are tight or in spasm we teach ways to relax the body."
+          }
+        },
+        "c_20": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Concussion",
+            "text": "Is trauma to the head such as whiplash from car or sport accident that we treat by decreasing stress on the brain and nervous system."
+          }
+        }
+      },
+      "block_order": [
+        "c_1",
+        "c_2",
+        "c_3",
+        "c_4",
+        "c_5",
+        "c_6",
+        "c_7",
+        "c_8",
+        "c_9",
+        "c_10",
+        "c_11",
+        "c_12",
+        "c_14",
+        "c_15",
+        "c_16",
+        "c_17",
+        "c_18",
+        "c_19",
+        "c_20"
+      ],
+      "settings": {
+        "heading": "Pinpoint your pain. Discover the cause.",
+        "instruction": "Hover over the spine to see common conditions",
+        "instruction_touch": "Tap a zone on the spine to see common conditions",
+        "initial_zone": "2",
+        "zone_1_label": "Hips & pelvis",
+        "zone_2_label": "Lower back",
+        "zone_3_label": "Mid back",
+        "zone_4_label": "Neck",
+        "zone_5_label": "Head & upper neck"
+      }
+    },
+    "virtual": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "No Problem!",
+        "button_label": "BOOK A FREE ASSESSMENT",
+        "show_phone": false,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": "ss-cta-posture-virtual-01",
+        "eyebrow": "Outside of Alberta?",
+        "text": "Our Posture Program is available Virtually too!",
+        "button_url": "https://www.yourpostureprogram.com/",
+        "anchor": "virtual"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "importance",
+    "stills",
+    "ready",
+    "stories",
+    "finder",
+    "virtual"
+  ]
+}

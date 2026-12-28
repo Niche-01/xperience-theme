@@ -1,0 +1,27 @@
+{%- comment -%}
+  404: "This page is out of alignment". A small line-art spine whose vertebrae start offset and
+  settle straight on enter (the figure aligns; the copy stays level). Home + Book buttons.
+{%- endcomment -%}
+{{ 'section-utility.css' | asset_url | stylesheet_tag }}
+<section class="section util util--404" aria-labelledby="NotFound-{{ section.id }}">
+  {% render 'ambient-bg', variant: 'aurora particles', count: 14 %}
+  <div class="container container--narrow util__inner">
+    <svg class="util__spine" viewBox="0 0 60 220" aria-hidden="true">
+      {%- for i in (0..9) -%}
+        {%- assign y = i | times: 21 | plus: 10 -%}
+        <rect class="util__bone" x="14" y="{{ y }}" width="32" height="15" rx="7" style="--i: {{ i }}; --dx: {% cycle '6px', '-8px', '5px', '-4px', '9px', '-6px', '4px', '-7px', '6px', '-3px' %};"/>
+      {%- endfor -%}
+    </svg>
+    <p class="eyebrow util__code" data-reveal="fade">404</p>
+    <h1 class="t-h1" id="NotFound-{{ section.id }}" data-split>{{ 'templates.404.title' | t }}</h1>
+    <p class="t-lead util__text" data-reveal="align">{{ 'templates.404.text' | t }}</p>
+    <div class="util__actions" data-reveal="align">
+      <a class="btn btn--primary" href="{{ routes.root_url }}" data-magnetic>{{ 'general.back_home' | t }} {% render 'icon', name: 'arrow-right', size: 18 %}</a>
+      <a class="btn btn--ghost" href="{{ settings.booking_url }}" target="_blank" rel="noopener">{{ settings.booking_label }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{ "name": "404", "tag": "div", "settings": [], "enabled_on": { "templates": ["404"] } }
+{% endschema %}

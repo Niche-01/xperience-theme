@@ -1,0 +1,5 @@
+{%- comment -%}
+  Old-site wave divider (white curl PNGs), laid along the top or bottom edge of a tinted section so
+  it melts into the white section next to it. Decorative CSS background. Params: file, edge ('top' | 'bottom').
+{%- endcomment -%}
+<span class="curl curl--{{ edge | default: 'bottom' }}" style="background-image: url('{{ file | asset_url }}');" aria-hidden="true"></span>

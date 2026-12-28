@@ -1,0 +1,194 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Rebalance Your Body, Renew Your Life",
+        "subheading": "",
+        "text": "Discover the healing power of Osteopathy—a natural approach to relieving pain and restoring harmony to your body.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "show_phone": true,
+        "asset": "osteopathy-treatment-for-a-child.jpg",
+        "image_alt": "Osteopath gently treating a child lying on a treatment table",
+        "focal": "50% 50%",
+        "slot": ""
+      }
+    },
+    "intro": {
+      "type": "media-text",
+      "settings": {
+        "heading": "<em>Understanding</em> Osteopathy",
+        "text": "<p>Osteopathy is a holistic, hands-on therapy designed to improve the body’s structure and function. By gently manipulating muscles, joints, and tissues, osteopathy addresses the root causes of pain and discomfort rather than just the symptoms. This approach supports the body’s natural healing processes, helping with conditions like back pain, headaches, and muscle tension while promoting overall well-being.</p>",
+        "list_heading": "We Treat:",
+        "button_label": "",
+        "button_url": "",
+        "asset": "",
+        "image_alt": "",
+        "media_position": "right",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": "ss-osteopathy-intro-3d-01"
+      },
+      "blocks": {
+        "m_1": {
+          "type": "chip",
+          "settings": {
+            "title": "Back Pain",
+            "icon": "body-scan",
+            "url": "/pages/neck-body-pain-clinic-calgary"
+          }
+        },
+        "m_2": {
+          "type": "chip",
+          "settings": {
+            "title": "Headaches",
+            "icon": "brain",
+            "url": "/pages/headache-and-migraine"
+          }
+        },
+        "m_3": {
+          "type": "chip",
+          "settings": {
+            "title": "Muscle Tension",
+            "icon": "stretching",
+            "url": ""
+          }
+        },
+        "m_4": {
+          "type": "chip",
+          "settings": {
+            "title": "Injury Recovery",
+            "icon": "bandage",
+            "url": "/pages/tendonitis-injury-clinic-calgary"
+          }
+        },
+        "m_5": {
+          "type": "chip",
+          "settings": {
+            "title": "Chronic Pain",
+            "icon": "activity-heartbeat",
+            "url": ""
+          }
+        },
+        "m_6": {
+          "type": "chip",
+          "settings": {
+            "title": "Posture",
+            "icon": "body-scan",
+            "url": "/pages/posture-balance-therapy"
+          }
+        },
+        "m_7": {
+          "type": "chip",
+          "settings": {
+            "title": "Digestive Issues",
+            "icon": "leaf",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4",
+        "m_5",
+        "m_6",
+        "m_7"
+      ]
+    },
+    "closing": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Enhance Your Health Naturally",
+        "text": "<p>Osteopathy is not just for managing pain—it’s a proactive choice for your health. It can improve mobility, enhance circulation, and reduce stress on your body’s systems. Whether recovering from an injury or seeking relief from chronic issues, Osteopathy offers a personalized approach tailored to your unique needs. It’s a safe, non-invasive treatment that aligns with your body’s natural rhythms, ensuring long-term wellness.</p>",
+        "list_heading": "",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "tint": true,
+        "asset": "cute-girl-eating-a-healthy-snack.jpg",
+        "image_alt": "Mother and young daughter sharing a healthy snack at home",
+        "media_position": "left",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": ""
+      }
+    },
+    "treatments": {
+      "type": "icon-grid",
+      "settings": {
+        "heading": "Osteopathy <em>Treatments</em>",
+        "layout": "cards",
+        "columns": 3,
+        "align": "center",
+        "tint": false,
+        "mobile_slider": false,
+        "button_label": "BOOK OSTEOPATHY",
+        "button_url": "https://xperience.janeapp.com/#/discipline/8"
+      },
+      "blocks": {
+        "i_1": {
+          "type": "item",
+          "settings": {
+            "title": "Initial Exam & Treatment",
+            "text": "A 75-minute first visit: a full evaluation followed by treatment tailored to you, using craniosacral, visceral manipulation, soft tissue and musculoskeletal techniques.",
+            "icon": "stethoscope",
+            "url": ""
+          }
+        },
+        "i_2": {
+          "type": "item",
+          "settings": {
+            "title": "Follow-up Treatment",
+            "text": "45- or 60-minute sessions that continue your personalized plan, helping your body’s natural mechanisms self-regulate and heal.",
+            "icon": "refresh",
+            "url": ""
+          }
+        },
+        "i_3": {
+          "type": "item",
+          "settings": {
+            "title": "Gentle, Hands-On Care",
+            "text": "Minimally invasive techniques for musculoskeletal pain, sports injuries, chronic headaches, digestive and respiratory concerns, and posture.",
+            "icon": "heart-handshake",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "i_1",
+        "i_2",
+        "i_3"
+      ]
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "intro",
+    "treatments",
+    "closing",
+    "cta"
+  ]
+}

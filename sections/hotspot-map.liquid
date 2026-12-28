@@ -1,0 +1,120 @@
+{%- comment -%}
+  Hotspot map: layered 2.5D model with glowing, pulsing hotspots (brief §9.2 body map, §9.5 head map).
+  Layers: base image (old site's default slide) + one overlay per zone (old site's zone slide), which
+  cross-fades in when that zone is picked, so every old image stays in use. Hotspot rings sit on each
+  zone (x/y in % of the image). Hover (fine pointer) or tap a hotspot, or use the zone tabs
+  (click, tap, arrow keys); the panel shows the zone's conditions (one per line) and/or description.
+  Selection logic is shared with the pain finder: [data-zones] in theme.js.
+  Motion: hotspot pulses are transform/opacity only and pause off screen; nothing tilts.
+{%- endcomment -%}
+{{ 'section-hotspot-map.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+-%}
+<section class="section hmap hmap--media-{{ s.media_position }}" aria-labelledby="Hmap-{{ section.id }}" style="--ratio: {{ s.ratio_w }} / {{ s.ratio_h }};">
+  {% render 'ambient-bg', variant: 'aurora particles', count: 14 %}
+  <div class="container">
+    {%- capture hid -%}Hmap-{{ section.id }}{%- endcapture -%}
+    <div class="hmap__ui" data-zones{% if s.hover %} data-zones-hover{% endif %} data-zone-initial="{{ s.initial_zone | default: '1' }}">
+      {%- comment -%} heading sits beside the model, above the tabs (fills the column, no empty area) {%- endcomment -%}
+      <div class="hmap__head">{% render 'section-head', heading: s.heading, text: s.text, id: hid, align: 'left' %}</div>
+      <div class="hmap__media" data-reveal="fade">
+        <div class="hmap__stage">
+          <div class="hmap__img hmap__img--base">
+            {% render 'image', image: s.image, asset: s.asset, alt: s.image_alt, sizes: '(min-width: 990px) 560px, 92vw' %}
+          </div>
+          {%- for block in section.blocks -%}
+            {%- if block.settings.overlay != blank or block.settings.overlay_asset != blank -%}
+              <div class="hmap__img hmap__img--zone" data-zone-img="{{ forloop.index }}" aria-hidden="true">
+                {% render 'image', image: block.settings.overlay, asset: block.settings.overlay_asset, alt: '', sizes: '(min-width: 990px) 560px, 92vw' %}
+              </div>
+            {%- endif -%}
+          {%- endfor -%}
+          <div class="hmap__spots" aria-hidden="true">
+            {%- for block in section.blocks -%}
+              <button type="button" class="hmap__spot" data-zone="{{ forloop.index }}" tabindex="-1" style="--x: {{ block.settings.x }}%; --y: {{ block.settings.y }}%; --i: {{ forloop.index0 }};">
+                <span class="hmap__ring"></span><span class="hmap__dot"></span>
+                <span class="hmap__tip">{{ block.settings.title }}</span>
+              </button>
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+
+      <div class="hmap__content">
+        {%- if s.instruction != blank -%}
+          <p class="hmap__hint" data-reveal="align">
+            {% render 'icon', name: 'focus-2', size: 18 %}
+            <span class="hmap__hint--fine">{{ s.instruction }}</span>
+            <span class="hmap__hint--touch">{{ s.instruction_touch | default: s.instruction }}</span>
+          </p>
+        {%- endif -%}
+        <div class="hmap__tabs" role="group" aria-label="{{ s.tabs_label | escape }}" data-reveal="align">
+          {%- for block in section.blocks -%}
+            <button type="button" class="hmap__tab" data-zone="{{ forloop.index }}" aria-pressed="false" aria-controls="HmapPanel-{{ section.id }}-{{ forloop.index }}" {{ block.shopify_attributes }}>{{ block.settings.title }}</button>
+          {%- endfor -%}
+        </div>
+        <div class="hmap__panels" aria-live="polite">
+          {%- for block in section.blocks -%}
+            {%- assign z = forloop.index | append: '' -%}
+            <div class="hmap__panel glass" id="HmapPanel-{{ section.id }}-{{ forloop.index }}" data-zone-panel="{{ forloop.index }}"{% unless z == s.initial_zone %} hidden{% endunless %}>
+              <h3 class="hmap__title t-h3">{{ block.settings.title }}</h3>
+              {%- if block.settings.text != blank -%}<p class="hmap__text">{{ block.settings.text }}</p>{%- endif -%}
+              {%- assign lines = block.settings.conditions | newline_to_br | split: '<br />' -%}
+              {%- if block.settings.conditions != blank -%}
+                <ul class="hmap__list" role="list">
+                  {%- for l in lines -%}{%- assign lt = l | strip -%}{%- if lt != blank -%}<li>{% render 'icon', name: 'check', size: 16 %}{{ lt }}</li>{%- endif -%}{%- endfor -%}
+                </ul>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+        {%- if s.button_label != blank -%}
+          <a class="btn btn--primary hmap__cta" href="{{ s.button_url | default: settings.booking_url }}" target="_blank" rel="noopener" data-magnetic data-reveal="align">{{ s.button_label }} {% render 'icon', name: 'arrow-up-right', size: 18 %}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hotspot map (body / head)",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The Common Areas of Pain" },
+    { "type": "textarea", "id": "text", "label": "Intro" },
+    { "type": "text", "id": "instruction", "label": "Instruction (mouse)", "default": "Mouse over the model to discover more" },
+    { "type": "text", "id": "instruction_touch", "label": "Instruction (touch)", "default": "Tap the model to discover more" },
+    { "type": "text", "id": "tabs_label", "label": "Zone list label (screen readers)", "default": "Choose an area" },
+    { "type": "checkbox", "id": "hover", "label": "Pick zones on hover (mouse)", "default": true },
+    { "type": "text", "id": "initial_zone", "label": "Zone shown first (number)", "default": "1" },
+    { "type": "select", "id": "media_position", "label": "Model position", "default": "left", "options": [ { "value": "left", "label": "Left" }, { "value": "right", "label": "Right" } ] },
+    { "type": "header", "content": "Model image" },
+    { "type": "image_picker", "id": "image", "label": "Base image" },
+    { "type": "text", "id": "asset", "label": "Base image file (theme asset)", "default": "tendonitis-slide-default.png" },
+    { "type": "text", "id": "image_alt", "label": "Alt text", "default": "Runner in mid-stride with the joints that commonly hurt highlighted" },
+    { "type": "number", "id": "ratio_w", "label": "Image width (for aspect ratio)", "default": 954 },
+    { "type": "number", "id": "ratio_h", "label": "Image height (for aspect ratio)", "default": 992 },
+    { "type": "header", "content": "Button" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "text", "id": "button_url", "label": "Button link (defaults to Jane)" }
+  ],
+  "blocks": [
+    {
+      "type": "zone",
+      "name": "Zone",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Name", "default": "Zone" },
+        { "type": "textarea", "id": "conditions", "label": "Conditions (one per line)" },
+        { "type": "textarea", "id": "text", "label": "Description" },
+        { "type": "range", "id": "x", "label": "Hotspot left (%)", "min": 0, "max": 100, "step": 1, "default": 50 },
+        { "type": "range", "id": "y", "label": "Hotspot top (%)", "min": 0, "max": 100, "step": 1, "default": 50 },
+        { "type": "image_picker", "id": "overlay", "label": "Highlight image (same size as the base)" },
+        { "type": "text", "id": "overlay_asset", "label": "Highlight image file (theme asset)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hotspot map (body / head)" }]
+}
+{% endschema %}

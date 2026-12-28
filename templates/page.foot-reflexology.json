@@ -1,0 +1,195 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Soothing Foot Reflexology",
+        "subheading": "",
+        "text": "Rebalance your body starting at the feet with our Foot Reflexology service. Relieve tension, improve circulation, and support whole-body wellness.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "show_phone": true,
+        "asset": "professional-foot-massage-reflexologist-applying-pressure-to-foot-with-thumbs-.jpg",
+        "image_alt": "Reflexologist applying thumb pressure to the sole of a foot",
+        "focal": "50% 50%",
+        "slot": ""
+      }
+    },
+    "intro": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Foot <em>Reflexology</em>",
+        "text": "<p><strong>What to expect:</strong> Your reflexologist will use their hands, thumbs, and fingers to work systematic pressure patterns across the soles, heels, and tops of your feet. Many clients feel waves of relaxation, gentle warmth, or tingling as tension melts away and energy flow is restored.</p>",
+        "list_heading": "We Treat:",
+        "button_label": "",
+        "button_url": "",
+        "asset": "",
+        "image_alt": "",
+        "media_position": "right",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": "ss-foot-intro-3d-01"
+      },
+      "blocks": {
+        "m_1": {
+          "type": "chip",
+          "settings": {
+            "title": "Headaches",
+            "icon": "brain",
+            "url": "/pages/headache-and-migraine"
+          }
+        },
+        "m_2": {
+          "type": "chip",
+          "settings": {
+            "title": "Back Pain",
+            "icon": "body-scan",
+            "url": "/pages/neck-body-pain-clinic-calgary"
+          }
+        },
+        "m_3": {
+          "type": "chip",
+          "settings": {
+            "title": "Stress & Anxiety",
+            "icon": "leaf",
+            "url": ""
+          }
+        },
+        "m_4": {
+          "type": "chip",
+          "settings": {
+            "title": "Fatigue",
+            "icon": "bolt",
+            "url": ""
+          }
+        },
+        "m_5": {
+          "type": "chip",
+          "settings": {
+            "title": "Poor Circulation",
+            "icon": "droplet",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4",
+        "m_5"
+      ]
+    },
+    "benefits": {
+      "type": "icon-grid",
+      "blocks": {
+        "i_1": {
+          "type": "item",
+          "settings": {
+            "title": "Improved circulation",
+            "text": "Enhances blood flow to promote faster recovery and detoxification.",
+            "icon": "droplet",
+            "url": ""
+          }
+        },
+        "i_2": {
+          "type": "item",
+          "settings": {
+            "title": "Tension relief",
+            "text": "Targets stress held in the feet to alleviate overall muscle tightness.",
+            "icon": "feather",
+            "url": ""
+          }
+        },
+        "i_3": {
+          "type": "item",
+          "settings": {
+            "title": "Pain management",
+            "text": "Supports reduction of headaches, back pain, and other chronic discomfort.",
+            "icon": "first-aid-kit",
+            "url": ""
+          }
+        },
+        "i_4": {
+          "type": "item",
+          "settings": {
+            "title": "Energy restoration",
+            "text": "Balances reflex zones to boost vitality and reduce fatigue.",
+            "icon": "bolt",
+            "url": ""
+          }
+        },
+        "i_5": {
+          "type": "item",
+          "settings": {
+            "title": "Emotional calm",
+            "text": "Encourages relaxation and resilience against anxiety.",
+            "icon": "leaf",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "i_1",
+        "i_2",
+        "i_3",
+        "i_4",
+        "i_5"
+      ],
+      "settings": {
+        "heading": "Key <em>Benefits</em>",
+        "align": "center",
+        "layout": "cards",
+        "columns": 3,
+        "tint": false,
+        "button_label": "BOOK FOOT REFLEXOLOGY",
+        "button_url": "https://xperience.janeapp.com/#/discipline/10"
+      }
+    },
+    "closing": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Foot Reflexology",
+        "text": "<p>Foot Reflexology is the perfect complement to chiropractic adjustments and osteopathic care at Xperience Life Chiropractic. Whether you’re looking to unwind after a long day, support recovery from injury, or enhance your overall health, this nurturing therapy offers targeted relief and a renewed sense of wellbeing.</p>",
+        "list_heading": "",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "tint": true,
+        "asset": "foot-reflexology-massage.jpg",
+        "image_alt": "Relaxing foot reflexology massage",
+        "media_position": "left",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": ""
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "intro",
+    "benefits",
+    "closing",
+    "cta"
+  ]
+}

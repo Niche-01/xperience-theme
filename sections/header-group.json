@@ -1,0 +1,89 @@
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "disabled": true,
+      "settings": {
+        "text": "",
+        "link_label": "",
+        "link": ""
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "conditions": {
+          "type": "link",
+          "settings": {
+            "label": "Common Conditions",
+            "url": "/pages/conditions"
+          }
+        },
+        "help": {
+          "type": "mega",
+          "settings": {
+            "label": "How We Help",
+            "fallback_asset": "Adjustments.jpg",
+            "image_alt": "Chiropractor adjusting a patient's spine at Xperience Life Chiropractic",
+            "feature_title": "Treating Pain At The Source",
+            "feature_link_label": "Common Conditions",
+            "feature_url": "/pages/conditions",
+            "link_1_label": "Chiropractic Care",
+            "link_1_url": "/pages/chiropractic-care",
+            "link_1_icon": "bone",
+            "link_2_label": "Posture Program",
+            "link_2_url": "/pages/posture-balance-therapy",
+            "link_2_icon": "body-scan",
+            "link_3_label": "Headaches & Migraines",
+            "link_3_url": "/pages/headache-and-migraine",
+            "link_3_icon": "brain",
+            "link_4_label": "Acupuncture",
+            "link_4_url": "/pages/acupuncture-calgary",
+            "link_4_icon": "needle",
+            "link_5_label": "Massage Therapy",
+            "link_5_url": "/pages/massage-therapy-se-calgary",
+            "link_5_icon": "massage",
+            "link_6_label": "Osteopathy",
+            "link_6_url": "/pages/osteopathy",
+            "link_6_icon": "stretching",
+            "link_7_label": "Physiotherapy",
+            "link_7_url": "/pages/physiotherapy",
+            "link_7_icon": "walk",
+            "link_8_label": "Foot Reflexology",
+            "link_8_url": "/pages/foot-reflexology",
+            "link_8_icon": "footsteps"
+          }
+        },
+        "team": {
+          "type": "link",
+          "settings": {
+            "label": "Meet The Team",
+            "url": "/pages/our-team"
+          }
+        },
+        "contact": {
+          "type": "link",
+          "settings": {
+            "label": "Contact Us",
+            "url": "/pages/contact"
+          }
+        }
+      },
+      "block_order": [
+        "conditions",
+        "help",
+        "team",
+        "contact"
+      ],
+      "settings": {
+        "transparent": true
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

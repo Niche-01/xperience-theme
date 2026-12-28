@@ -1,0 +1,37 @@
+/* Service cards: 1 / 2 / 4 across, compact 4:3 photos, calm type. */
+.svc__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--grid-gap); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .svc__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .svc__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.svc-card__link { position: relative; display: grid; grid-template-rows: auto 1fr; height: 100%; border-radius: var(--r-card); background: var(--c-white); border: var(--hairline); box-shadow: var(--shadow-soft); color: inherit; text-decoration: none; overflow: hidden; transition: box-shadow var(--dur-slow) var(--ease-lux), transform var(--dur-slow) var(--ease-lux); }
+.svc-card__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: var(--g-brand); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity var(--dur-base); pointer-events: none; }
+.svc-card__link:hover { box-shadow: var(--shadow-glow); transform: translateY(-4px); }
+.svc-card__link:hover::after { opacity: 1; }
+.svc-card__media { aspect-ratio: 4 / 3; border-radius: 0; }
+.svc-card__img { position: absolute; inset: -8% 0; display: block; }
+.svc-card__img img, .svc-card__img .placeholder-slot { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease-lux); }
+.svc-card__link:hover .svc-card__img img { transform: scale(1.05); }
+.svc-card__body { display: flex; flex-direction: column; gap: 14px; padding: 0 22px 22px; }
+.svc-card__head { display: flex; align-items: flex-start; gap: 12px; margin-top: -22px; }
+.svc-card__head .icon-orb { --orb: 44px !important; flex: none; box-shadow: 0 0 0 5px var(--c-white), var(--shadow-soft); background: var(--c-white); }
+.svc-card__head .t-h3 { font-size: clamp(1.35rem, 1.6vw, 1.55rem); line-height: 1.15; padding-top: 30px; }
+.svc-card__list { display: grid; gap: 6px; font-size: .9375rem; line-height: 1.5; color: var(--c-charcoal); }
+.svc-card__list > span { display: flex; gap: 8px; align-items: flex-start; }
+.svc-card__list .icon { flex: none; width: 16px; height: 16px; margin-top: 3px; color: var(--c-sky-ink); }
+.svc-card .link-arrow { margin-top: auto; padding-top: 4px; font-size: .9375rem; }
+.svc__cta { display: flex; justify-content: center; margin-top: var(--head-gap); }
+
+/* Joined to the section above: one continuous block under a small label */
+.svc--joined { padding-top: 0; }
+.shopify-section:has(+ .shopify-section .svc--joined) > .section { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
+/* the section above fades its moving background out at the bottom, so there is no seam */
+.shopify-section:has(+ .shopify-section .svc--joined) .ambient { -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent); mask-image: linear-gradient(180deg, #000 55%, transparent); }
+.svc__label { display: flex; align-items: center; gap: 16px; margin: 0 0 clamp(18px, 2.4vw, 28px); font-size: var(--fs-eyebrow); font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--c-charcoal); }
+.svc__label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(var(--c-sky-rgb), .5), rgba(var(--c-lime-rgb), 0)); }
+
+/* UX-05 phones: the four therapies sit in one swipeable row (next card peeks in) instead of a 2,000px stack */
+@media (max-width: 639px) {
+  .svc__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) 18px; scrollbar-width: none; }
+  .svc__grid::-webkit-scrollbar { display: none; }
+  .svc-card { scroll-snap-align: start; }
+  .svc-card__link:hover { transform: none; }
+}

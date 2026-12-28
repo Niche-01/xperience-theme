@@ -1,0 +1,9 @@
+.main-page { padding-top: calc(var(--hero-top) + var(--header-h)); margin-top: calc(var(--header-h) * -1); }
+.main-page__body { padding: clamp(24px, 5vw, 56px); max-width: none; }
+@media (min-width: 990px) { .main-page__body { max-width: var(--span-8); margin-inline: auto; } }
+.main-page__body.rte > * { max-width: 72ch; }
+/* long legal text: comfortable reading size and rhythm */
+.main-page__body--policy { font-size: 1rem; line-height: 1.75; color: var(--c-charcoal); }
+.main-page__body--policy h2, .main-page__body--policy h3 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
+.main-page__body--policy strong { color: var(--c-ink); }
+.main-page__policies { margin-top: 32px; list-style: none; }

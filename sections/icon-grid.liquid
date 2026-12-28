@@ -1,0 +1,68 @@
+{%- comment -%}
+  Icon grid. Two layouts:
+    cards  icon orb + title + description (e.g. Common Conditions, What's Included)
+    chips  compact icon chips in a row (e.g. "We Treat:" lists)
+  Icons self-draw on enter and loop gently; cards lift on hover. Items can link.
+{%- endcomment -%}
+{{ 'section-icon-grid.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section igrid igrid--{{ s.layout }}{% if s.mobile_slider and s.layout == 'cards' %} igrid--slide{% endif %}{% if s.tint %} section--ivory{% endif %}" aria-labelledby="Igrid-{{ section.id }}">
+  {% render 'ambient-bg', variant: 'lines particles', count: 10 %}
+  <div class="container">
+    {%- capture hid -%}Igrid-{{ section.id }}{%- endcapture -%}
+    {%- if s.heading != blank -%}
+      {% render 'section-head', heading: s.heading, text: s.text, id: hid, align: s.align %}
+    {%- endif -%}
+    <ul class="igrid__list" role="list" data-stagger="0.07" style="--cols: {{ s.columns }};">
+      {%- for block in section.blocks -%}
+        {%- assign tag = 'div' -%}{%- if block.settings.url != blank -%}{%- assign tag = 'a' -%}{%- endif -%}
+        <li class="igrid__item" {{ block.shopify_attributes }}>
+          <{{ tag }} class="igrid__card"{% if tag == 'a' %} href="{{ block.settings.url }}"{% endif %} data-icon-draw data-icon-redraw style="--i:{{ forloop.index0 }}">
+            <span class="icon-orb">{% render 'icon', name: block.settings.icon, size: 26, class: 'icon-loop icon-loop--breathe' %}</span>
+            <span class="igrid__body">
+              <span class="igrid__title">{{ block.settings.title }}</span>
+              {%- if block.settings.text != blank and s.layout == 'cards' -%}<span class="igrid__text">{{ block.settings.text }}</span>{%- endif -%}
+            </span>
+            {%- if tag == 'a' -%}<span class="igrid__arrow" aria-hidden="true">{% render 'icon', name: 'arrow-up-right', size: 18 %}</span>{%- endif -%}
+          </{{ tag }}>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if s.button_label != blank -%}
+      <div class="igrid__cta" data-reveal="align">
+        <a class="btn btn--primary" href="{{ s.button_url | default: settings.booking_url }}" target="_blank" rel="noopener" data-magnetic>{{ s.button_label }} {% render 'icon', name: 'arrow-up-right', size: 18 %}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Icon grid",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading" },
+    { "type": "textarea", "id": "text", "label": "Intro" },
+    { "type": "select", "id": "align", "label": "Heading alignment", "default": "center", "options": [ { "value": "center", "label": "Centre" }, { "value": "left", "label": "Left" } ] },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "cards", "options": [ { "value": "cards", "label": "Cards with description" }, { "value": "chips", "label": "Compact chips" } ] },
+    { "type": "range", "id": "columns", "label": "Columns (cards, desktop)", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "checkbox", "id": "mobile_slider", "label": "Phones: swipeable row of cards", "default": false, "info": "Cards layout only. Below 640px the cards sit in one row that scrolls sideways, with the next card peeking in." },
+    { "type": "checkbox", "id": "tint", "label": "Soft ivory background", "default": false },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "text", "id": "button_url", "label": "Button link (defaults to Jane)" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Item" },
+        { "type": "textarea", "id": "text", "label": "Description (cards layout)" },
+        { "type": "text", "id": "icon", "label": "Icon name (Tabler)", "default": "check" },
+        { "type": "text", "id": "url", "label": "Link (optional)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Icon grid" }]
+}
+{% endschema %}

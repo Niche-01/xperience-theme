@@ -1,0 +1,15 @@
+/* Image grid: clip-revealed photo tiles with a floating white label */
+.imgrid__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--grid-gap); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .imgrid__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 990px) { .imgrid__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* a lone last tile sits in the middle column */
+@media (min-width: 640px) and (max-width: 989.98px) { .imgrid__item:last-child:nth-child(2n + 1) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--grid-gap)) / 2); } }
+@media (min-width: 990px) { .imgrid__item:last-child:nth-child(3n + 1) { grid-column: 2; } }
+.imgrid__tile { position: relative; display: block; color: var(--c-ink); text-decoration: none; }
+.imgrid__media { display: block; aspect-ratio: 4 / 3; border-radius: var(--r-card); box-shadow: var(--shadow-soft); }
+.imgrid__media img, .imgrid__media .placeholder-slot { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease-lux); }
+.imgrid__tile:hover .imgrid__media img { transform: scale(1.07); }
+.imgrid__label { position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border-radius: var(--r-pill); background: var(--glass-bg); box-shadow: var(--shadow-soft); transition: transform var(--dur-base) var(--ease-lux); }
+.imgrid__tile:hover .imgrid__label { transform: translateY(-4px); }
+.imgrid__title { font-weight: 600; font-size: 1rem; }
+.imgrid__label .icon { flex: none; color: var(--c-sky-ink); }

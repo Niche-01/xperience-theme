@@ -1,0 +1,60 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Tendonitis Treatments",
+        "subheading": "",
+        "text": "Xperience Life Chiropractic is your comprehensive tendonitis injury clinic. We have the expertise needed to assess your condition and create a customized treatment plan.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "show_phone": true,
+        "asset": "chiropractor-calgary2.png",
+        "image_alt": "Chiropractor treating an athlete’s injured shoulder",
+        "focal": "50% 50%",
+        "slot": ""
+      }
+    },
+    "body": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Maximum Results in Minimal Time",
+        "text": "<p>Tendonitis can set in as a result of overuse, infection or some rheumatoid diseases. It comes with chronic inflammation and is often referred to in conjunction with the affected body part. For instance, you may seek tendonitis injury rehab for swimmer’s shoulder, golfer’s elbow or pitcher’s shoulder. Inflamed tendons can result from any sport or form of exercise that you perform on a routine basis, and you deserve comprehensive, timely attention from a doctor experienced in all forms of tendonitis injury treatment. In Calgary, that requires a consultation with Dr. Hill at Xperience Life Chiropractic.</p><p>Your active lifestyle keeps your body healthy and gives you a reason to jump out of bed full of excitement in the morning. If you want to maintain your activity level or even push a little further to accomplish bigger goals, you need a trustworthy SE Calgary chiropractor on standby. That is exactly why active Calgary residents keep Dr. Hill on speed dial.</p>",
+        "list_heading": "",
+        "button_label": "",
+        "button_url": "",
+        "asset": "physical-therapist-68.jpg",
+        "image_alt": "Physical therapist assessing a patient’s knee",
+        "media_position": "right",
+        "max_width": 520,
+        "focal": "50% 50%",
+        "ratio": "1 / 1",
+        "slot": ""
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": "ss-cta-tendonitis-01"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "body",
+    "cta"
+  ]
+}

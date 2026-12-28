@@ -1,0 +1,161 @@
+{%- comment -%}
+  Footer: brand + contact, Services / Company link columns (blocks), four hours blocks
+  (today highlighted live by theme.js in America/Edmonton time), Sun Life Top Rated badge,
+  styled Google Map with animated pin, copyright. Background: gradient wave + particle drift.
+{%- endcomment -%}
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+<footer class="site-footer" data-section-id="{{ section.id }}">
+  {% render 'ambient-bg', variant: 'wave particles', count: 16 %}
+  <div class="site-footer__wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" preserveAspectRatio="none"><path pathLength="1" data-draw d="M0 50 C 240 10, 480 80, 720 44 S 1200 0, 1440 40" /></svg>
+  </div>
+
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand" data-reveal="align">
+      <a href="{{ routes.root_url }}" class="site-footer__logo">{% render 'logo', class: 'site-footer__logo-img' %}</a>
+      {%- if section.settings.brand_line != blank -%}<p class="site-footer__line">{{ section.settings.brand_line }}</p>{%- endif -%}
+      <ul class="site-footer__contact" role="list" data-icon-draw>
+        <li><span class="icon-orb" style="--orb:38px">{% render 'icon', name: 'phone', size: 18 %}</span><a href="tel:{{ settings.phone_link }}">{{ settings.phone }}</a></li>
+        <li><span class="icon-orb" style="--orb:38px">{% render 'icon', name: 'mail', size: 18 %}</span><a href="{{ section.settings.contact_url }}">{{ section.settings.contact_label }}</a></li>
+        <li><span class="icon-orb" style="--orb:38px">{% render 'icon', name: 'printer', size: 18 %}</span><span>{{ settings.fax }} - FAX</span></li>
+        <li><span class="icon-orb" style="--orb:38px">{% render 'icon', name: 'map-pin', size: 18 %}</span><a href="{{ settings.maps_url }}" target="_blank" rel="noopener">{{ settings.address }}</a></li>
+      </ul>
+      <p class="site-footer__title">{{ 'footer.follow' | t }}</p>
+      <ul class="socials" role="list">
+        {%- if settings.social_facebook != blank -%}<li><a class="icon-btn" href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook">{% render 'icon', name: 'brand-facebook', size: 20 %}</a></li>{%- endif -%}
+        {%- if settings.social_instagram != blank -%}<li><a class="icon-btn" href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram">{% render 'icon', name: 'brand-instagram', size: 20 %}</a></li>{%- endif -%}
+        {%- if settings.social_tiktok != blank -%}<li><a class="icon-btn" href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok">{% render 'icon', name: 'brand-tiktok', size: 20 %}</a></li>{%- endif -%}
+        {%- if settings.social_linkedin != blank -%}<li><a class="icon-btn" href="{{ settings.social_linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn">{% render 'icon', name: 'brand-linkedin', size: 20 %}</a></li>{%- endif -%}
+      </ul>
+      {%- if section.settings.show_badge -%}
+        <a class="site-footer__badge" href="{{ settings.lumino_url }}" target="_blank" rel="noopener">
+          <img src="{{ 'Brett-Top-Rated-LIGHT.png' | asset_url }}" width="646" height="366" loading="lazy" alt="Sun Life Lumino Health Top Rated badge for Dr. Brett Hill, Chiropractor">
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="site-footer__cols">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'links' -%}
+          <div class="site-footer__col" data-reveal="align" {{ block.shopify_attributes }}>
+            <p class="site-footer__title">{{ block.settings.title }}</p>
+            <ul role="list" class="site-footer__links">
+              {%- for i in (1..7) -%}
+                {%- capture lk %}label_{{ i }}{% endcapture -%}{%- capture lu %}url_{{ i }}{% endcapture -%}
+                {%- if block.settings[lk] != blank -%}
+                  {%- assign ext = false -%}{%- if block.settings[lu] contains 'http' -%}{%- assign ext = true -%}{%- endif -%}
+                  <li><a href="{{ block.settings[lu] }}"{% if ext %} target="_blank" rel="noopener"{% endif %}>{{ block.settings[lk] }}</a></li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+    <div class="site-footer__hours" id="footer-hours" data-reveal="align">
+      <div class="hours-tabs" data-tabs>
+        <div class="hours-tabs__list" role="tablist" aria-label="{{ 'general.hours' | t }}">
+          {%- assign hi = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'hours' -%}
+              <button class="hours-tabs__tab" role="tab" type="button" id="HT-{{ block.id }}" aria-controls="HP-{{ block.id }}" aria-selected="{% if hi == 0 %}true{% else %}false{% endif %}" tabindex="{% if hi == 0 %}0{% else %}-1{% endif %}" {{ block.shopify_attributes }}>{{ block.settings.title }}</button>
+              {%- assign hi = hi | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- assign hi = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'hours' -%}
+            <div class="hours-tabs__panel" role="tabpanel" id="HP-{{ block.id }}" aria-labelledby="HT-{{ block.id }}" tabindex="0"{% if hi > 0 %} hidden{% endif %}>
+              <dl class="hours" data-hours>
+                {%- assign days = 'monday,tuesday,wednesday,thursday,friday,saturday,sunday' | split: ',' -%}
+                {%- for d in days -%}
+                  {%- if block.settings[d] != blank -%}
+                    <div class="hours__row" data-day="{{ forloop.index | modulo: 7 }}"><dt>{{ d | capitalize }}</dt><dd>{{ block.settings[d] }}</dd></div>
+                  {%- endif -%}
+                {%- endfor -%}
+              </dl>
+            </div>
+            {%- assign hi = hi | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.show_map -%}
+    <div class="container">
+      <div class="map-frame" data-reveal="clip">
+        {%- comment -%}
+          The Google Maps embed is ~2 MB of scripts: theme.js sets src when the map is ~1000px away.
+          Google's pin and place card are the only ones on the map; our address card is a placeholder
+          while it loads, then fades out (.is-loaded).
+        {%- endcomment -%}
+        <iframe title="{{ 'accessibility.map' | t }}" data-src="{{ settings.maps_embed }}" data-margin="1000px" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <noscript><iframe title="{{ 'accessibility.map' | t }}" src="{{ settings.maps_embed }}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></noscript>
+        <a class="map-frame__card glass" href="{{ settings.maps_url }}" target="_blank" rel="noopener">
+          <span class="t-h4">{{ settings.clinic_name }}</span>
+          <span>{{ settings.address }}</span>
+          <span class="link-arrow">{{ 'general.directions' | t }} {% render 'icon', name: 'arrow-up-right', size: 16 %}</span>
+        </a>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <div class="container site-footer__base">
+    {%- assign year = 'now' | date: '%Y' -%}
+    <p>© {{ year }} {{ section.settings.site_name | default: shop.name }}</p>
+    <p class="site-footer__credit">Website by <a href="{{ section.settings.credit_url }}" target="_blank" rel="noopener">{{ section.settings.credit_name }}</a></p>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "class": "section-footer",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "text", "id": "brand_line", "label": "Brand line", "default": "Get Back to Living Life to the Fullest!" },
+    { "type": "text", "id": "contact_label", "label": "Contact link label", "default": "Contact Us" },
+    { "type": "text", "id": "contact_url", "label": "Contact link", "default": "/pages/contact" },
+    { "type": "checkbox", "id": "show_badge", "label": "Show Sun Life Top Rated badge", "default": true },
+    { "type": "checkbox", "id": "show_map", "label": "Show map", "default": true },
+    { "type": "text", "id": "site_name", "label": "Copyright name (left)", "default": "Xperience Life Chiropractic", "info": "Shown as © <current year> <name>." },
+    { "type": "text", "id": "credit_name", "label": "Built-by credit name (right)", "default": "Photon Motion Inc." },
+    { "type": "text", "id": "credit_url", "label": "Built-by credit link", "default": "https://photonmotion.com" }
+  ],
+  "blocks": [
+    {
+      "type": "links",
+      "name": "Link column",
+      "limit": 3,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Links" },
+        { "type": "text", "id": "label_1", "label": "Link 1 label" }, { "type": "text", "id": "url_1", "label": "Link 1" },
+        { "type": "text", "id": "label_2", "label": "Link 2 label" }, { "type": "text", "id": "url_2", "label": "Link 2" },
+        { "type": "text", "id": "label_3", "label": "Link 3 label" }, { "type": "text", "id": "url_3", "label": "Link 3" },
+        { "type": "text", "id": "label_4", "label": "Link 4 label" }, { "type": "text", "id": "url_4", "label": "Link 4" },
+        { "type": "text", "id": "label_5", "label": "Link 5 label" }, { "type": "text", "id": "url_5", "label": "Link 5" },
+        { "type": "text", "id": "label_6", "label": "Link 6 label" }, { "type": "text", "id": "url_6", "label": "Link 6" },
+        { "type": "text", "id": "label_7", "label": "Link 7 label" }, { "type": "text", "id": "url_7", "label": "Link 7" }
+      ]
+    },
+    {
+      "type": "hours",
+      "name": "Opening hours",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Service Hours" },
+        { "type": "text", "id": "monday", "label": "Monday" },
+        { "type": "text", "id": "tuesday", "label": "Tuesday" },
+        { "type": "text", "id": "wednesday", "label": "Wednesday" },
+        { "type": "text", "id": "thursday", "label": "Thursday" },
+        { "type": "text", "id": "friday", "label": "Friday" },
+        { "type": "text", "id": "saturday", "label": "Saturday" },
+        { "type": "text", "id": "sunday", "label": "Sunday" }
+      ]
+    }
+  ]
+}
+{% endschema %}

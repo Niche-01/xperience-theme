@@ -1,0 +1,130 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Brain & Stress Therapy",
+        "subheading": "",
+        "text": "From simple resources like essential oils to technical processes like interactive metronome, our Calgary brain therapy services can help you experience life to the fullest.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "show_phone": true,
+        "asset": "photo-marketplace-02.jpg",
+        "image_alt": "Calm, focused woman in soft daylight",
+        "focal": "50% 50%",
+        "slot": ""
+      }
+    },
+    "body": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Feel Your Best With Our Calgary Brain Therapy",
+        "text": "<p>Are you looking for a SE Calgary chiropractor with the training and experience to treat your whole body in the most natural way possible? If you’re looking for comprehensive services that can help you heal quickly and approach each new day feeling your best mentally and physically, consider personalized Calgary brain therapy with Dr. Hill. Along with professional, certified staff members, he takes pride in delivering fast, effective services from food sensitivity training to chronic pain relief and everything in between.</p><p>Interactive metronome is an assessment and training procedure that can help with a wide variety of mental and physical conditions. This includes enhancing your memory, improving your brain’s processing speed, correcting poor motor coordination, and even helping with athletic and academic performance. Dr. Hill is also experienced in the use of holistic medicine, including treatment with essential oils. From serious medical conditions to lifestyle improvements, we help you live your best life.</p>",
+        "list_heading": "",
+        "button_label": "",
+        "button_url": "",
+        "asset": "BRAIN.png",
+        "image_alt": "Illustration of the human brain",
+        "media_position": "right",
+        "max_width": 520,
+        "focal": "50% 50%",
+        "match_height": false,
+        "ratio": "4 / 3",
+        "slot": ""
+      }
+    },
+    "head": {
+      "type": "hotspot-map",
+      "blocks": {
+        "z_1": {
+          "type": "zone",
+          "settings": {
+            "title": "Forehead",
+            "conditions": "",
+            "text": "Headache/migraine pain that is felt behind the eyes or the front of the forehead. Often from eye strain, weak eye muscles or sensitivity to smells and light. We help calm down the stress response system to decrease sensitivity to stimulus and strengthen weak eye muscles.",
+            "x": 13,
+            "y": 42,
+            "overlay_asset": "headache-slides-1.png"
+          }
+        },
+        "z_2": {
+          "type": "zone",
+          "settings": {
+            "title": "Across the Top",
+            "conditions": "",
+            "text": "If you get headaches that feel like a tight band around your head it is most likely a tension headache or cervicogenic. They can come on from stress and neck misalignments and associated with poor posture. Adjustments and muscle therapy to relax the body are treatments we do to effectively get rid of these headaches.",
+            "x": 49,
+            "y": 15,
+            "overlay_asset": "headache-slides-2.png"
+          }
+        },
+        "z_3": {
+          "type": "zone",
+          "settings": {
+            "title": "The Sides of the Head",
+            "conditions": "",
+            "text": "Headache pain felt on the side of the head can be caused by clenching of the jaw due to stress or sensitivity to sounds. We help decrease the stress response system and make sure the jaw is properly aligned to decrease tension in those muscles.",
+            "x": 42,
+            "y": 66,
+            "overlay_asset": "headache-slides-3.png"
+          }
+        },
+        "z_4": {
+          "type": "zone",
+          "settings": {
+            "title": "Back of the Head",
+            "conditions": "",
+            "text": "Pain in the back of the head can often be caused by tight muscles at the base of the skull caused by misalignment of the upper cervical spine, often due to poor posture. This is commonly caused from an occipital headache and is effectively treated with adjustments, muscle therapy, and posture correction.",
+            "x": 86,
+            "y": 58,
+            "overlay_asset": "headache-slides-4.png"
+          }
+        }
+      },
+      "block_order": [
+        "z_1",
+        "z_2",
+        "z_3",
+        "z_4"
+      ],
+      "settings": {
+        "heading": "Where is your headache?",
+        "text": "",
+        "instruction": "Mouse over the model to discover more",
+        "instruction_touch": "Tap the model to discover more",
+        "tabs_label": "Choose where your headache is",
+        "initial_zone": "1",
+        "media_position": "right",
+        "asset": "headache-slides-default.png",
+        "image_alt": "Side view of the human brain with the four common headache areas marked",
+        "ratio_w": 700,
+        "ratio_h": 550
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": "ss-cta-brain-01"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "body",
+    "head",
+    "cta"
+  ]
+}

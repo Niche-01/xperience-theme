@@ -1,0 +1,63 @@
+.hero { margin-top: calc(var(--header-h) * -1); padding: calc(var(--header-h) + var(--hero-top)) 0 var(--section-y); min-height: 100dvh; display: flex; align-items: center; }
+.hero__grid { display: grid; gap: clamp(1.5rem, 4vw, 3rem) var(--grid-gap); align-items: center; grid-template-columns: 1fr; }
+@media (min-width: 990px) { .hero__grid { grid-template-columns: var(--span-6) var(--span-6); } }
+/* Copy column rhythm (visual gaps, line-height leading accounted for):
+   title ─24─ intro ─20─ tagline ─32─ buttons ─24─ proof chips */
+.hero__copy { position: relative; z-index: 2; display: grid; gap: 0; justify-items: start; }
+.hero__title { max-width: 18ch; margin-bottom: 18px; }
+.hero__text { color: var(--c-charcoal); max-width: 52ch; margin-bottom: 14px; }
+.hero__text > :first-child { margin-top: 0; } .hero__text > :last-child { margin-bottom: 0; }
+.hero__sub { margin: 0 0 28px; font-family: var(--font-display); font-style: italic; font-size: clamp(1.25rem, 1.8vw, 1.5rem); color: var(--c-ink); line-height: 1.3; padding-bottom: .1em; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; margin-bottom: 24px; }
+.hero__phone { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--c-ink); font-weight: 600; text-decoration: none; }
+.hero__phone:hover { color: var(--c-sky-ink); }
+.hero__proof { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; }
+.hero__chip { animation: chip-float 7s var(--ease-soft) infinite; }
+.hero__chip:nth-child(2) { animation-delay: -3.5s; }
+@keyframes chip-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -6px, 0); } }
+.hero__chip { position: relative; }
+.hero__chip a { display: inline-flex; align-items: center; gap: 10px; color: var(--c-ink); text-decoration: none; }
+/* the whole chip is the tap target, not just its text */
+.hero__chip a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.hero__chip .stars .icon { width: 14px; height: 14px; }
+.hero__chip .stars .icon:nth-child(n) { animation: star-twinkle 3.6s var(--ease-soft) infinite; }
+.hero__chip .stars .icon:nth-child(2) { animation-delay: .25s; } .hero__chip .stars .icon:nth-child(3) { animation-delay: .5s; }
+.hero__chip .stars .icon:nth-child(4) { animation-delay: .75s; } .hero__chip .stars .icon:nth-child(5) { animation-delay: 1s; }
+@keyframes star-twinkle { 0%, 70%, 100% { transform: scale(1); filter: none; } 80% { transform: scale(1.3) rotate(15deg); filter: drop-shadow(0 0 6px rgba(var(--c-lime-rgb), .9)); } }
+.hero__chip--badge img { width: 54px; height: auto; border-radius: 6px; }
+
+/* Visual column: the photo deck, centred over a soft brand glow */
+.hero__visual { position: relative; display: flex; align-items: center; justify-content: center; min-height: clamp(420px, 66vh, 720px); }
+/* phones / tablets: the message comes first (headline, intro, booking), the photo follows */
+@media (max-width: 989px) { .hero__visual { min-height: 0; margin-top: 8px; } .hero { min-height: 0; } }
+/* phones / tablets: the copy is centred over the centred photo */
+@media (max-width: 989px) {
+  .hero__copy { justify-items: center; text-align: center; }
+  .hero__title { margin-inline: auto; }
+  .hero__text { margin-inline: auto; }
+  .hero__ctas, .hero__proof { justify-content: center; }
+}
+.hero__glow { position: absolute; left: 50%; top: 50%; width: min(110%, 640px); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(circle, rgba(var(--c-sky-rgb), .28) 0%, rgba(var(--c-lime-rgb), .14) 40%, rgba(var(--c-white-rgb), 0) 70%); filter: blur(20px); animation: glow-pulse 6s var(--ease-soft) infinite; }
+@keyframes glow-pulse { 0%, 100% { opacity: .75; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.08); } }
+
+/* Photo deck: stacked cards (two peek out behind, up and to the right); the front card cycles to the
+   back every 4.5s and the next one settles forward. Arrow on the right edge skips ahead. */
+.photo-deck { --peek: clamp(10px, 1.4vw, 18px); position: relative; z-index: 2; flex: none; width: min(76%, 460px, calc((100dvh - var(--header-h) - 120px) * .8)); margin-top: calc(var(--peek) * 2); }
+@media (max-width: 989px) { .photo-deck { width: min(72%, 320px); } }
+.photo-deck__frame { position: relative; width: 100%; aspect-ratio: 4 / 5; }
+.photo-deck__card { position: absolute; inset: 0; margin: 0; border-radius: 26px; overflow: hidden; background: var(--c-sky-tint); border: 5px solid var(--c-white); box-shadow: var(--shadow-long); transform: translate3d(calc(var(--o, 0) * var(--peek)), calc(var(--o, 0) * var(--peek) * -1), 0) scale(calc(1 - var(--o, 0) * .04)); opacity: 0; transition: transform 1.1s var(--ease-lux), opacity .8s var(--ease-lux); }
+.photo-deck__card img { width: 100%; height: 100%; object-fit: cover; }
+.photo-deck__card.is-front { --o: 0; opacity: 1; z-index: 3; }
+.photo-deck__card.is-behind-1 { --o: 1; opacity: 1; z-index: 2; }
+.photo-deck__card.is-behind-2 { --o: 2; opacity: 1; z-index: 1; }
+/* cards behind show a soft white wash instead of a dark photo edge */
+.photo-deck__card::after { content: ""; position: absolute; inset: 0; background: var(--c-white); opacity: calc(var(--o, 0) * .35); transition: opacity .8s var(--ease-lux); pointer-events: none; }
+.photo-deck__next { position: absolute; right: -24px; top: 50%; z-index: 4; margin-top: -24px; }
+@media (max-width: 989px) { .photo-deck__next { right: -18px; } }
+html:not(.js) .photo-deck__card:first-child { opacity: 1; }
+
+/* phones / tablets: the stack fans up-and-right by 2 peeks; shift it back by one so the whole stack is centred */
+@media (max-width: 989px) { .photo-deck__frame { transform: translateX(calc(var(--peek) * -1.5)); } }
+/* A11Y-03: the chip links themselves are the 46px tap target (chip keeps its 48px height) */
+.hero__chip { padding-block: 0; }
+.hero__chip a { min-height: 46px; }

@@ -1,0 +1,117 @@
+{%- comment -%}
+  Contact (brief §9.11): Shopify {% form 'contact' %} with Name, Phone, Email, "Is this an urgent
+  request?" (Yes/No), "How can we help?" and SUBMIT. Floating labels + inline validation
+  (theme.js initForms, honeypot + timing trap). After a successful post Shopify reloads with
+  form.posted_successfully?, and the animated thank-you panel replaces the form (this replaces
+  the old /thank-you/ page). Details card: phone, fax, address, Book Online, jump to the hours
+  (the footer carries the full hours and the map with its animated pin on every page).
+{%- endcomment -%}
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section contact" aria-labelledby="Contact-{{ section.id }}">
+  {% render 'ambient-bg', variant: 'aurora particles', count: 14 %}
+  <div class="container contact__grid">
+    <div class="contact__main">
+      <header class="contact__head">
+        {%- if s.eyebrow != blank -%}<p class="eyebrow contact__eyebrow" data-reveal="fade">{{ s.eyebrow }}</p>{%- endif -%}
+        <h1 class="t-h1" id="Contact-{{ section.id }}" data-split>{{ s.heading }}</h1>
+        {%- if s.text != blank -%}<p class="t-lead contact__lead" data-reveal="align">{{ s.text }}</p>{%- endif -%}
+      </header>
+
+      {%- liquid
+        assign m_req = 'contact.required' | t
+        assign m_email = 'contact.invalid_email' | t
+        assign m_phone = 'contact.invalid_phone' | t
+      -%}
+      {%- form 'contact', id: 'ContactForm', class: 'contact__form glass', data-validate: '', data-msg-required: m_req, data-msg-email: m_email, data-msg-phone: m_phone, novalidate: 'novalidate' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="contact__success" role="status" tabindex="-1" data-success>
+            <span class="contact__check" aria-hidden="true">
+              <svg viewBox="0 0 52 52" width="72" height="72"><circle cx="26" cy="26" r="24" fill="none" stroke-width="2" pathLength="1"/><path d="M15 27 l8 8 l15 -17" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg>
+            </span>
+            <p class="contact__success-title">{{ 'contact.success_title' | t }}</p>
+            <h2 class="t-h3">{{ 'contact.success_heading' | t }}</h2>
+            <p>{{ 'contact.success_text' | t }}</p>
+            <a class="btn btn--primary" href="{{ settings.booking_url }}" target="_blank" rel="noopener">{{ s.book_label }} {% render 'icon', name: 'arrow-up-right', size: 18 %}</a>
+          </div>
+        {%- else -%}
+          {%- if form.errors -%}
+            <p class="contact__summary" role="alert">{% render 'icon', name: 'alert-circle', size: 18 %}{{ 'contact.error' | t }}</p>
+          {%- endif -%}
+          <p class="contact__summary" role="alert" data-form-summary hidden>{% render 'icon', name: 'alert-circle', size: 18 %}{{ 'contact.error' | t }}</p>
+          <div class="contact__fields">
+            <label class="field" for="ContactName">
+              <input class="field__input" id="ContactName" type="text" name="contact[name]" autocomplete="name" placeholder=" " required value="{{ form.name }}">
+              <span class="field__label">{{ 'contact.name' | t }}</span>
+              <span class="field__error">{% render 'icon', name: 'alert-circle', size: 16 %}<span></span></span>
+            </label>
+            <label class="field" for="ContactPhone">
+              <input class="field__input" id="ContactPhone" type="tel" name="contact[phone]" autocomplete="tel" inputmode="tel" placeholder=" " required value="{{ form.phone }}">
+              <span class="field__label">{{ 'contact.phone' | t }}</span>
+              <span class="field__error">{% render 'icon', name: 'alert-circle', size: 16 %}<span></span></span>
+            </label>
+            <label class="field contact__wide" for="ContactEmail">
+              <input class="field__input" id="ContactEmail" type="email" name="contact[email]" autocomplete="email" spellcheck="false" placeholder=" " required value="{{ form.email }}">
+              <span class="field__label">{{ 'contact.email' | t }}</span>
+              <span class="field__error">{% render 'icon', name: 'alert-circle', size: 16 %}<span></span></span>
+            </label>
+            <fieldset class="choice-group contact__wide">
+              <legend>{{ 'contact.urgent' | t }}</legend>
+              <label class="choice"><input type="radio" name="contact[urgent]" value="{{ 'contact.yes' | t }}"> {{ 'contact.yes' | t }}</label>
+              <label class="choice"><input type="radio" name="contact[urgent]" value="{{ 'contact.no' | t }}" checked> {{ 'contact.no' | t }}</label>
+            </fieldset>
+            <label class="field contact__wide" for="ContactBody">
+              <textarea class="field__input" id="ContactBody" name="contact[body]" rows="5" placeholder=" " required>{{ form.body }}</textarea>
+              <span class="field__label">{{ 'contact.message' | t }}</span>
+              <span class="field__error">{% render 'icon', name: 'alert-circle', size: 16 %}<span></span></span>
+            </label>
+            <div class="hp-field" aria-hidden="true"><label>Leave empty <input type="text" name="contact[website]" tabindex="-1" autocomplete="off"></label></div>
+          </div>
+          <div class="contact__submit">
+            <button class="btn btn--primary" type="submit" data-magnetic><span>{{ 'contact.submit' | t }}</span> {% render 'icon', name: 'send', size: 18 %}</button>
+            <p class="contact__privacy">{% render 'icon', name: 'lock', size: 16 %}{{ 'contact.privacy' | t }}</p>
+          </div>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+
+    <aside class="contact__aside" aria-label="{{ s.details_label | escape }}">
+      <div class="contact__card" data-reveal="align">
+        {%- if s.image != blank or s.asset != blank -%}
+          <div class="contact__photo media">{% render 'image', image: s.image, asset: s.asset, alt: s.image_alt, sizes: '(min-width: 990px) 420px, 92vw' %}</div>
+        {%- endif -%}
+        <ul class="contact__list" role="list">
+          <li><span class="icon-orb" style="--orb:44px">{% render 'icon', name: 'phone-call', size: 20 %}</span><a href="tel:{{ settings.phone_link }}">{{ settings.phone }}</a></li>
+          {%- if settings.fax != blank -%}<li><span class="icon-orb" style="--orb:44px">{% render 'icon', name: 'printer', size: 20 %}</span><span>{{ settings.fax }} - FAX</span></li>{%- endif -%}
+          <li><span class="icon-orb" style="--orb:44px">{% render 'icon', name: 'map-pin', size: 20 %}</span><a href="{{ settings.maps_url }}" target="_blank" rel="noopener">{{ settings.address }}</a></li>
+        </ul>
+        <div class="contact__actions">
+          <a class="btn btn--primary" href="{{ settings.booking_url }}" target="_blank" rel="noopener" data-magnetic>{{ s.book_label }} {% render 'icon', name: 'calendar-event', size: 18 %}</a>
+          <a class="link-arrow" href="#footer-hours">{{ s.hours_label }} {% render 'icon', name: 'clock', size: 16 %}</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact form",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Contact Us" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get in Touch" },
+    { "type": "textarea", "id": "text", "label": "Intro", "default": "Take the first step, we’ll take care of the rest! Whether you’re looking to book an appointment or just looking to have a question answered, reach out and we’ll get back to you as soon as possible!" },
+    { "type": "text", "id": "book_label", "label": "Book button label", "default": "BOOK ONLINE" },
+    { "type": "text", "id": "hours_label", "label": "Hours link label", "default": "Opening hours" },
+    { "type": "text", "id": "details_label", "label": "Details label (screen readers)", "default": "Clinic contact details" },
+    { "type": "header", "content": "Details card image (optional)", "info": "Shutterstock slot ss-contact-01." },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "asset", "label": "Image file (theme asset)" },
+    { "type": "text", "id": "image_alt", "label": "Alt text" },
+    { "type": "text", "id": "slot", "label": "Shutterstock slot name (editor only)" }
+  ],
+  "presets": [{ "name": "Contact form" }],
+  "enabled_on": { "templates": ["page"] }
+}
+{% endschema %}

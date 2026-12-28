@@ -1,0 +1,61 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Neck And Back Pain Treatments",
+        "subheading": "",
+        "text": "Our goal is to create a personalized neck pain treatment plan for each client, so you can count on us to treat the unique needs of your body.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "show_phone": true,
+        "asset": "woman-suffering-from-neck-pain.jpg",
+        "image_alt": "Woman holding her neck in pain at her desk",
+        "focal": "50% 50%",
+        "slot": ""
+      }
+    },
+    "body": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Get Long-Lasting Relief",
+        "text": "<p>Is neck pain interfering with your quality of life? Dr. Hill specializes in body pain treatment and stays up to date with the latest technologies. This is why so many people now consider him the leading SE Calgary chiropractor for neck pain. While he can provide effective chiropractic adjustments, your treatment options also include advanced procedures and technologies. This includes Intelliskin posture-correction shirts. If you haven’t given these clinically-proven shirts a try, we welcome the chance to introduce you to a new option for pain management. Our goal is to provide individualized neck pain rehab services. We take the time to listen closely to your experiences, goals and desires. We perform thorough assessments that allow us to understand your pain, and then we create a plan that addresses your unique condition. We can’t wait to help you improve your quality of life through efficient pain relief.</p>",
+        "list_heading": "",
+        "button_label": "",
+        "button_url": "",
+        "asset": "neck-and-body-pain-solutions2.jpg",
+        "image_alt": "Man stretching on the grass, reaching for his shoes",
+        "media_position": "right",
+        "max_width": 600,
+        "focal": "70% 50%",
+        "ratio": "16 / 9",
+        "slot": ""
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "headache-migraine-therapy.jpg",
+        "alt": "Woman standing in warm sunlight, shading her eyes",
+        "slot": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "body",
+    "cta"
+  ]
+}

@@ -1,0 +1,80 @@
+{%- comment -%}
+  Search (pages and articles only; the site sells nothing). Search form, result count, result
+  cards with excerpt, pagination. No results: the message plus links to the service pages
+  (blocks, editable). Cards stagger in.
+{%- endcomment -%}
+{{ 'section-utility.css' | asset_url | stylesheet_tag }}
+<section class="section util util--search" aria-labelledby="Search-{{ section.id }}">
+  {% render 'ambient-bg', variant: 'aurora particles', count: 10 %}
+  <div class="container container--narrow util__inner util__inner--left">
+    <h1 class="t-h1" id="Search-{{ section.id }}" data-split>{{ 'search.title' | t }}</h1>
+    <form class="util__search" action="{{ routes.search_url }}" method="get" role="search">
+      <input type="hidden" name="type" value="page,article">
+      <input type="hidden" name="options[prefix]" value="last">
+      <label class="field util__field" for="SearchInput-{{ section.id }}">
+        <input class="field__input" id="SearchInput-{{ section.id }}" type="search" name="q" value="{{ search.terms | escape }}" placeholder=" " autocomplete="off">
+        <span class="field__label">{{ 'search.placeholder' | t }}</span>
+      </label>
+      <button class="btn btn--primary" type="submit">{% render 'icon', name: 'search', size: 18 %}{{ 'search.submit' | t }}</button>
+    </form>
+
+    {%- if search.performed -%}
+      {%- paginate search.results by 10 -%}
+        <p class="util__count" role="status">
+          {%- if search.results_count > 0 -%}
+            {{ 'search.results_for' | t: terms: search.terms }} · {{ 'search.count' | t: count: search.results_count }}
+          {%- else -%}
+            {{ 'search.no_results' | t: terms: search.terms }}
+          {%- endif -%}
+        </p>
+        {%- if search.results_count > 0 -%}
+          <ol class="util__results" role="list" data-stagger="0.06">
+            {%- for item in search.results -%}
+              <li>
+                <a class="util__result" href="{{ item.url }}">
+                  <span class="util__result-title">{{ item.title }}</span>
+                  {%- assign ex = item.content | default: item.excerpt_or_content | strip_html | strip_newlines | truncatewords: 26 -%}
+                  {%- if ex != blank -%}<span class="util__result-text">{{ ex }}</span>{%- endif -%}
+                  <span class="util__result-url">{{ item.url }}</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ol>
+          {%- if paginate.pages > 1 -%}
+            <nav class="util__pager" aria-label="{{ 'search.title' | t }}">
+              {%- if paginate.previous -%}<a class="btn btn--ghost btn--sm" href="{{ paginate.previous.url }}">{% render 'icon', name: 'arrow-left', size: 16 %}{{ 'general.previous' | t }}</a>{%- endif -%}
+              <span>{{ 'general.page' | t: page: paginate.current_page }} / {{ paginate.pages }}</span>
+              {%- if paginate.next -%}<a class="btn btn--ghost btn--sm" href="{{ paginate.next.url }}">{{ 'general.next' | t }}{% render 'icon', name: 'arrow-right', size: 16 %}</a>{%- endif -%}
+            </nav>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+
+    {%- if search.performed == false or search.results_count == 0 -%}
+      {%- if section.blocks.size > 0 -%}
+        <ul class="util__links" role="list" data-stagger="0.05">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }}><a class="chip" href="{{ block.settings.url }}"><span class="icon-orb">{% render 'icon', name: block.settings.icon, size: 18 %}</span>{{ block.settings.title }}</a></li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "tag": "div",
+  "settings": [],
+  "blocks": [
+    { "type": "link", "name": "Suggested link", "settings": [
+      { "type": "text", "id": "title", "label": "Text", "default": "Link" },
+      { "type": "text", "id": "url", "label": "Link", "default": "/" },
+      { "type": "text", "id": "icon", "label": "Icon name (Tabler)", "default": "arrow-right" }
+    ] }
+  ],
+  "enabled_on": { "templates": ["search"] }
+}
+{% endschema %}

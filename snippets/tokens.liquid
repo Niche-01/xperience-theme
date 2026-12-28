@@ -1,0 +1,85 @@
+{%- comment -%}
+  Design tokens (non-color), inlined in <head> so they do not cost a render-blocking request (audit PERF-03).
+  Colors come from theme settings (snippets/css-variables.liquid), rendered just before this.
+  Rule: if a value you need is not here, add it here first, then use it.
+{%- endcomment -%}
+<style>
+:root {
+  /* Type scale (fluid) */
+  --fs-hero: calc(clamp(2.4rem, 4.4vw, 4.4rem) * var(--type-scale, 1));
+  --fs-h1: calc(clamp(2.3rem, 4.8vw, 4.25rem) * var(--type-scale, 1));
+  --fs-h2: calc(clamp(1.95rem, 3.6vw, 3.25rem) * var(--type-scale, 1));
+  --fs-h3: calc(clamp(1.4rem, 2.1vw, 1.85rem) * var(--type-scale, 1));
+  --fs-h4: clamp(1.125rem, 1.4vw, 1.3rem);
+  --fs-lead: clamp(1.0625rem, 1.25vw, 1.25rem);
+  --fs-body: clamp(1rem, 1.02vw, 1.0625rem);
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8125rem; /* 13px uppercase + tracking: the smallest text on the site */
+  --lh-display: 1.06;
+  --lh-body: 1.7;
+  --measure: 66ch;
+
+  /* 8px spacing scale */
+  --s-1: 0.5rem;  --s-2: 1rem;   --s-3: 1.5rem;  --s-4: 2rem;
+  --s-6: 3rem;    --s-8: 4rem;   --s-12: 6rem;   --s-16: 8rem;  --s-20: 10rem;
+  /* one vertical rhythm for every section, above and below: 48px on phones, 80px on desktop */
+  --section-y: clamp(3rem, 6vw, 5rem);
+  --head-gap: clamp(2rem, 3.6vw, 3rem); /* section heading → its content */
+  --hero-top: clamp(4rem, 7vw, 6rem); /* navbar → the first heading of every page: 64px phones, 96px desktop */
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --container: 1320px;
+  --container-narrow: 880px;
+  /* 12-column grid. --span-N is N columns + the gaps between them, measured against the element's
+     containing block (use it inside a .container or a grid that spans the full container). */
+  --grid-gap: clamp(1rem, 2.2vw, 2rem);
+  --col: calc((100% - 11 * var(--grid-gap)) / 12);
+  --span-1: var(--col);
+  --span-2: calc(var(--col) * 2 + var(--grid-gap));
+  --span-3: calc(var(--col) * 3 + var(--grid-gap) * 2);
+  --span-4: calc(var(--col) * 4 + var(--grid-gap) * 3);
+  --span-5: calc(var(--col) * 5 + var(--grid-gap) * 4);
+  --span-6: calc(var(--col) * 6 + var(--grid-gap) * 5);
+  --span-7: calc(var(--col) * 7 + var(--grid-gap) * 6);
+  --span-8: calc(var(--col) * 8 + var(--grid-gap) * 7);
+  --span-9: calc(var(--col) * 9 + var(--grid-gap) * 8);
+  --span-10: calc(var(--col) * 10 + var(--grid-gap) * 9);
+
+  /* Shape: one documented system.
+     Cards/media 24px, inputs 14px, buttons + chips full pill, icons in circles. */
+  --r-card: 24px;
+  --r-media: 20px;
+  --r-input: 14px;
+  --r-pill: 999px;
+
+  /* Material */
+  --glass-bg: rgba(var(--c-white-rgb), 0.86);
+  --glass-border: rgba(var(--c-white-rgb), 0.85);
+  --glass-blur: 18px;
+  --hairline: 1px solid rgba(var(--c-ink-rgb), 0.08);
+  --shadow-soft: 0 1px 2px rgba(var(--c-ink-rgb), 0.04), 0 18px 48px -18px rgba(var(--c-ink-rgb), 0.16);
+  --shadow-long: 0 2px 4px rgba(var(--c-ink-rgb), 0.03), 0 40px 80px -32px rgba(var(--c-sky-rgb), 0.28);
+  --shadow-glow: 0 0 0 1px rgba(var(--c-sky-rgb), 0.18), 0 24px 60px -20px rgba(var(--c-sky-rgb), 0.45);
+
+  /* Motion: luxury is slow */
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-soft: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 350ms;
+  --dur-base: 650ms;
+  --dur-slow: 900ms;
+
+  /* Layers (the only z-index values used) */
+  --z-base: 1;
+  --z-sticky: 40;
+  --z-header: 50;
+  --z-drawer: 70;
+  --z-modal: 80;
+  --z-cursor: 90;
+  --z-curtain: 95;
+  --z-preloader: 100;
+  --z-grain: 60;
+
+  --header-h: 76px;
+}
+@media (max-width: 989px) { :root { --header-h: 64px; } }
+</style>

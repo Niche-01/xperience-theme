@@ -1,0 +1,92 @@
+{%- comment -%}
+  "460+ Five-Star Google Reviews" (count from Theme settings): number counts up, stars sparkle in, Google Reviews badge,
+  infinite marquee of review cards (slows on hover, stops on focus, static under reduced motion).
+  The page's only marquee.
+{%- endcomment -%}
+{%- comment -%}
+  Source "google": the live reviews synced by dev/sync-google-reviews.mjs (shop metafield
+  xperience.google_reviews .marquee). Falls back to the blocks below while that is empty.
+{%- endcomment -%}
+{%- liquid
+  assign live = blank
+  if section.settings.source == 'google'
+    assign live = shop.metafields.xperience.google_reviews.value.marquee
+    if live.size == 0
+      assign live = blank
+    endif
+  endif
+  capture count
+    if section.settings.count != blank
+      echo section.settings.count
+    else
+      render 'review-count'
+    endif
+  endcapture
+-%}
+{{ 'section-reviews-marquee.css' | asset_url | stylesheet_tag }}
+<section class="section section--ivory reviews" aria-labelledby="Reviews-{{ section.id }}">
+  {% render 'ambient-bg', variant: 'aurora particles', count: 14, tone: 'lime' %}
+  {% render 'curl', file: 'services-curl2.png', edge: 'bottom' %}
+  <div class="container reviews__head">
+    <div class="reviews__badge" data-reveal="align">
+      <span class="stars stars--sparkle" role="img" aria-label="{{ 'accessibility.star_rating' | t }}">{% for i in (1..5) %}{% render 'icon', name: 'star', size: 22 %}{% endfor %}</span>
+      <a class="reviews__google" href="{{ settings.google_reviews_url }}" target="_blank" rel="noopener">
+        <img src="{{ 'GoogleReviews.png' | asset_url }}" width="840" height="413" alt="Google Reviews, five stars" loading="lazy">
+      </a>
+    </div>
+    <h2 class="t-h2 reviews__title" id="Reviews-{{ section.id }}" data-reveal="align" data-delay="0.15">
+      {% if section.settings.before != blank %}{{ section.settings.before }} {% endif %}<span class="reviews__num"><span data-count-up="{{ count }}" data-suffix="+">{{ count }}+</span></span> {{ section.settings.after | replace: '5 Star', '5&nbsp;Star' | replace: 'Google Reviews', 'Google&nbsp;Reviews' }}
+    </h2>
+  </div>
+
+  <div class="marquee" data-marquee data-speed="{{ section.settings.speed }}" role="region" aria-label="{% if section.settings.before != blank %}{{ section.settings.before | escape }} {% endif %}{{ count }}+ {{ section.settings.after | escape }}">
+    <div class="marquee__track" data-marquee-track>
+      {%- for pass in (1..2) -%}
+        <ul class="marquee__group" role="list"{% if pass == 2 %} aria-hidden="true"{% endif %}>
+          {%- if live != blank -%}
+            {%- for r in live -%}
+              <li class="review glass">
+                <span class="stars" aria-hidden="true">{% for i in (1..5) %}{% render 'icon', name: 'star', size: 14 %}{% endfor %}</span>
+                <blockquote class="review__text"><p>{{ r.quote | escape }}</p></blockquote>
+                <p class="review__name">{% render 'icon', name: 'brand-google', size: 16 %}{{ r.name | escape }}</p>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for block in section.blocks -%}
+              <li class="review glass" {% if pass == 1 %}{{ block.shopify_attributes }}{% endif %}>
+                <span class="stars" aria-hidden="true">{% for i in (1..5) %}{% render 'icon', name: 'star', size: 14 %}{% endfor %}</span>
+                <blockquote class="review__text"><p>{{ block.settings.quote }}</p></blockquote>
+                <p class="review__name">{% render 'icon', name: 'brand-google', size: 16 %}{{ block.settings.name }}</p>
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Reviews marquee",
+  "tag": "div",
+  "settings": [
+    { "type": "select", "id": "source", "label": "Reviews source", "default": "google", "options": [ { "value": "google", "label": "Live Google reviews (synced daily)" }, { "value": "blocks", "label": "Reviews added below" } ], "info": "Live reviews come from the Google reviews sync. Until it has run, the reviews added below are shown." },
+    { "type": "text", "id": "before", "label": "Heading before number (optional)" },
+    { "type": "number", "id": "count", "label": "Number (leave empty for the live count)" },
+    { "type": "text", "id": "after", "label": "Heading after number", "default": "Five-Star Google Reviews" },
+    { "type": "range", "id": "speed", "label": "Marquee duration", "min": 30, "max": 120, "step": 5, "unit": "s", "default": 70 }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Review", "default": "Review text" },
+        { "type": "text", "id": "name", "label": "Name", "default": "Name" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Reviews marquee" }]
+}
+{% endschema %}

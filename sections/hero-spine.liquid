@@ -1,0 +1,94 @@
+{%- comment -%}
+  Homepage hero: copy on the left, the photo deck on the right (the old site's hero carousel
+  photos as stacked cards that cycle) over a soft brand glow.
+{%- endcomment -%}
+{{ 'section-hero-spine.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section hero" aria-labelledby="HeroTitle-{{ section.id }}" data-section-id="{{ section.id }}">
+  {% render 'ambient-bg', variant: 'aurora' %}
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow" data-reveal="fade" data-painted>{{ s.eyebrow }}</p>{%- endif -%}
+      <h1 class="t-hero hero__title" id="HeroTitle-{{ section.id }}" data-split data-split-on="ready">{{ s.heading }}</h1>
+      <div class="hero__text t-lead" data-reveal="align" data-painted data-delay="0.2">{{ s.text }}</div>
+      {%- if s.subtext != blank -%}<p class="hero__sub" data-reveal="align" data-painted data-delay="0.3">{{ s.subtext }}</p>{%- endif -%}
+      <div class="hero__ctas" data-reveal="align" data-painted data-delay="0.4">
+        <a class="btn btn--primary" href="{{ s.button_url | default: settings.booking_url }}" target="_blank" rel="noopener" data-magnetic>{{ s.button_label }} {% render 'icon', name: 'arrow-up-right', size: 18 %}</a>
+        <a class="hero__phone" href="tel:{{ settings.phone_link }}">{% render 'icon', name: 'phone-call', size: 18 %}{{ settings.phone }}</a>
+      </div>
+      <ul class="hero__proof" role="list">
+        <li class="chip hero__chip" data-reveal="align" data-painted data-delay="0.6">
+          <span class="stars" role="img" aria-label="{{ 'accessibility.star_rating' | t }}">{% for i in (1..5) %}{% render 'icon', name: 'star', size: 14 %}{% endfor %}</span>
+          <a href="{{ settings.google_reviews_url }}" target="_blank" rel="noopener">{% render 'review-count' %}+ {{ s.reviews_label }}</a>
+        </li>
+        <li class="chip hero__chip hero__chip--badge" data-reveal="align" data-painted data-delay="0.75">
+          <a href="{{ settings.lumino_url }}" target="_blank" rel="noopener">
+            <img src="{{ 'Brett-Top-Rated-LIGHT.png' | asset_url }}" width="646" height="366" alt="Sun Life Lumino Health Top Rated badge" loading="lazy">
+            <span>{{ s.badge_label }}</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__glow" aria-hidden="true"></div>
+      {%- assign photos = section.blocks | where: 'type', 'photo' -%}
+      {%- if photos.size > 0 -%}
+        <div class="photo-deck" data-photo-deck aria-roledescription="{{ 'accessibility.carousel' | t }}" aria-label="{{ s.photos_label | escape }}">
+          <div class="photo-deck__frame">
+            {%- for block in photos -%}
+              <figure class="photo-deck__card{% if forloop.first %} is-front{% endif %}" {{ block.shopify_attributes }}>
+                {%- comment -%}
+                  The 3 visible cards load at once (the first eagerly, high priority: it is the LCP image); the rest
+                  are filled in from a template when the page is idle (theme.js). steps: 360 / 540 / 700px AVIF + WebP
+                  (dev/build-hero-images.mjs). The deck is 460px wide on desktop, at most 320px on phones.
+                {%- endcomment -%}
+                {%- if forloop.index <= 3 -%}
+                  {% render 'image', image: block.settings.image, asset: block.settings.asset, alt: block.settings.alt, sizes: '(min-width: 990px) 460px, min(72vw, 320px)', eager: forloop.first, steps: true %}
+                {%- else -%}
+                  <template data-deferred-img>{% render 'image', image: block.settings.image, asset: block.settings.asset, alt: block.settings.alt, sizes: '(min-width: 990px) 460px, min(72vw, 320px)', steps: true %}</template>
+                {%- endif -%}
+              </figure>
+            {%- endfor -%}
+          </div>
+          {%- if photos.size > 1 -%}
+            <button class="photo-deck__next icon-btn glass" type="button" data-deck-next aria-label="{{ 'general.next' | t }}">{% render 'icon', name: 'arrow-right', size: 20 %}</button>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "div",
+  "class": "section-hero-spine",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow (optional)" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get Back to Living Life to the Fullest!" },
+    { "type": "textarea", "id": "text", "label": "Intro", "default": "At Xperience Life Chiropractic, we help you move without pain so you can truly experience life, whether that’s chasing a personal best, hitting the trail, or just getting through your day pain-free." },
+    { "type": "text", "id": "subtext", "label": "Sub line", "default": "Ready to start your journey to a fully active life?" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "BOOK AN APPOINTMENT" },
+    { "type": "text", "id": "button_url", "label": "Button link (defaults to Jane booking)" },
+    { "type": "text", "id": "reviews_label", "label": "Reviews chip (after the review count from Theme settings)", "default": "five-star Google reviews" },
+    { "type": "text", "id": "badge_label", "label": "Badge chip", "default": "Sun Life Top Rated" },
+    { "type": "text", "id": "photos_label", "label": "Photo deck label (screen readers)", "default": "Patients of Xperience Life Chiropractic living active lives" }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "limit": 12,
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "asset", "label": "Fallback image file (theme asset)" },
+        { "type": "text", "id": "alt", "label": "Alt text" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Hero" }],
+  "enabled_on": { "templates": ["index", "page"] }
+}
+{% endschema %}

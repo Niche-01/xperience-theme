@@ -1,0 +1,22 @@
+.values__track { position: relative; }
+.values__line { position: absolute; left: 12.5%; right: 12.5%; top: 52px; width: 75%; height: 40px; margin-top: -20px; overflow: visible; display: none; }
+@media (min-width: 990px) { .values__line { display: block; } }
+.values__wave { fill: none; stroke: rgba(var(--c-sky-rgb), .3); stroke-width: 1.5; stroke-dasharray: 4 8; animation: wave-relax 6s var(--ease-soft) infinite alternate; transform-origin: center; }
+@keyframes wave-relax { to { transform: scaleY(.35); opacity: .5; } }
+.values__straight { fill: none; stroke: var(--c-sky); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 6px rgba(var(--c-sky-rgb), .6)); }
+.values__list { list-style: none; position: relative; display: grid; gap: 40px var(--grid-gap); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .values__list { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 990px) { .values__list { grid-template-columns: repeat(4, 1fr); } }
+.value { display: grid; justify-items: center; align-content: start; gap: 14px; text-align: center; }
+/* every title gets the same two-line slot, so all four descriptions start on one line */
+@media (min-width: 640px) { .value > :nth-child(2) { min-height: 2.7em; display: flex; align-items: center; justify-content: center; margin: 0; } }
+.value__orb { --orb: 104px; background: var(--c-white); box-shadow: 0 0 0 10px var(--c-white), var(--shadow-soft); animation: icon-float 6s var(--ease-soft) infinite; animation-delay: calc(var(--i) * -1.5s); }
+.value__icon { width: 56%; height: 56%; object-fit: contain; animation: icon-breathe 5s var(--ease-soft) infinite; animation-delay: calc(var(--i) * -1.2s); }
+.value p { margin: 0; max-width: 32ch; }
+
+/* UX-05 phones: smaller icon orbs and tighter spacing in the single column */
+@media (max-width: 639px) {
+  .values__list { gap: 32px; }
+  .value { gap: 10px; }
+  .value__orb { --orb: 76px; box-shadow: 0 0 0 6px var(--c-white), var(--shadow-soft); }
+}

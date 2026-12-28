@@ -1,0 +1,52 @@
+/* Page hero: sits under the transparent sticky header, like the home hero */
+.phero { margin-top: calc(var(--header-h) * -1); padding: calc(var(--header-h) + var(--hero-top)) 0 var(--section-y); }
+.phero__grid { display: grid; gap: clamp(2rem, 5vw, 4rem) var(--grid-gap); align-items: center; }
+.phero__copy { position: relative; z-index: 2; display: grid; gap: 0; justify-items: start; }
+/* rhythm: eyebrow ─14─ title ─22─ sub/intro ─30─ buttons */
+.phero__eyebrow { margin-bottom: 14px; }
+.phero__title { margin-bottom: 22px; }
+.phero__sub { margin-bottom: 14px !important; }
+.phero__text > :first-child { margin-top: 0; } .phero__text > :last-child { margin-bottom: 0; }
+.phero__eyebrow { color: var(--c-sky-ink); }
+.phero__title { max-width: 18ch; }
+.phero__sub { margin: 0; font-family: var(--font-display); font-style: italic; font-size: clamp(1.35rem, 2.2vw, 1.9rem); line-height: 1.25; color: var(--c-ink); }
+.phero__text { color: var(--c-charcoal); max-width: 54ch; }
+.phero__ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 30px; }
+.phero__phone { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--c-ink); font-weight: 600; text-decoration: none; }
+.phero__phone:hover { color: var(--c-sky-ink); }
+.phero--center .phero__copy { justify-items: center; text-align: center; margin-inline: auto; }
+.phero--center .phero__title { max-width: 20ch; }
+/* Photo: a soft layered card peeks out behind it (up and right, like the home photo deck), a slow
+   settle-in zoom, and a glass reviews chip on the bottom-left corner. */
+.phero__media { --peek: clamp(12px, 1.4vw, 20px); position: relative; margin: var(--peek) var(--peek) 0 0; }
+.phero__media::before { content: ""; position: absolute; inset: 0; transform: translate(var(--peek), calc(var(--peek) * -1)); border-radius: calc(var(--r-media) + 12px); background: linear-gradient(135deg, rgba(var(--c-lime-rgb), .28), rgba(var(--c-sky-rgb), .3)); border: 5px solid var(--c-white); box-shadow: var(--shadow-soft); }
+.phero__frame { position: relative; aspect-ratio: 5 / 4.4; max-height: calc(100dvh - var(--header-h) - 150px); width: 100%; border-radius: calc(var(--r-media) + 12px); box-shadow: var(--shadow-long); border: 5px solid var(--c-white); }
+@media (max-width: 989px) { .phero__frame { aspect-ratio: 4 / 3.2; max-height: none; } }
+.phero__frame img, .phero__frame .placeholder-slot { width: 100%; height: 100%; object-fit: cover; object-position: var(--focal, 50% 50%); animation: phero-settle 2.4s var(--ease-lux) both; }
+@keyframes phero-settle { from { transform: scale(1.07); } to { transform: none; } }
+.phero__chip { position: absolute; left: clamp(-28px, -2vw, -12px); bottom: clamp(18px, 2.5vw, 32px); z-index: 2; text-decoration: none; padding-left: 16px; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+.phero__chip .stars .icon { width: 14px; height: 14px; }
+.phero__chip:hover { box-shadow: var(--shadow-glow); }
+@media (max-width: 989px) { .phero__chip { left: 12px; } }
+/* copy and photo 6 columns each, standard grid gap */
+@media (min-width: 990px) { .phero--split .phero__grid { grid-template-columns: var(--span-6) var(--span-6); } }
+@media (prefers-reduced-motion: reduce) { .phero__frame img { animation: none; } }
+
+/* Video hero media: poster + play button; the frame floats gently (vertical only) */
+.phero__frame--video { aspect-ratio: 16 / 9; background: var(--c-ink); animation: phero-float 7s var(--ease-soft) infinite; }
+.phero__frame--video video { width: 100%; height: 100%; object-fit: cover; display: block; }
+@keyframes phero-float { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -10px, 0); } }
+.phero__play { position: absolute; left: 50%; top: 50%; width: 84px; height: 84px; margin: -42px 0 0 -42px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--g-brand); color: var(--c-ink); cursor: pointer; box-shadow: 0 0 0 10px rgba(var(--c-white-rgb), .35), var(--shadow-glow); transition: transform var(--dur-base) var(--ease-lux); }
+.phero__play:hover { transform: scale(1.06); }
+.phero__play .icon { margin-left: 4px; }
+.phero__frame--video.is-playing { animation-play-state: paused; }
+.phero__frame--video.is-playing .phero__play { display: none; }
+@media (prefers-reduced-motion: reduce) { .phero__frame--video { animation: none; } }
+
+/* long headlines (over ~48 characters) step down so they stay within four lines */
+.phero__title--long { font-size: clamp(2rem, 3.6vw, 3.2rem); max-width: 20ch; }
+/* phones / tablets: the layered card peeks straight up, so the photo stays centred (no extra right margin) */
+@media (max-width: 989px) {
+  .phero__media { margin: var(--peek) 0 0; }
+  .phero__media::before { transform: translateY(calc(var(--peek) * -1)) scaleX(.94); }
+}

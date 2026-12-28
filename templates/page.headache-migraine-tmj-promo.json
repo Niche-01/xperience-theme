@@ -1,0 +1,213 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Headaches, Migraines or TMJ Issues?",
+        "subheading": "we are the solution you are looking for!",
+        "text": "Dr. Brett Hill and his experienced team will help you understand, control and find relief from Headaches, Migraines and TMJ.",
+        "button_label": "BOOK YOUR APPOINTMENT NOW",
+        "button_url": "",
+        "show_phone": true,
+        "asset": "a-young-woman-with-feeling-sad-and-stressed-sick-and-headache.jpg",
+        "image_alt": "Young woman pressing her temple during a painful headache",
+        "focal": "50% 50%",
+        "slot": "",
+        "eyebrow": "Do You Experience"
+      }
+    },
+    "exam": {
+      "type": "media-text",
+      "blocks": {
+        "m_1": {
+          "type": "chip",
+          "settings": {
+            "title": "full body chiropractic exam",
+            "icon": "body-scan",
+            "url": ""
+          }
+        },
+        "m_2": {
+          "type": "chip",
+          "settings": {
+            "title": "detailed health history consultation",
+            "icon": "clock-heart",
+            "url": ""
+          }
+        },
+        "m_3": {
+          "type": "chip",
+          "settings": {
+            "title": "spine & nerve system exam",
+            "icon": "bone",
+            "url": ""
+          }
+        },
+        "m_4": {
+          "type": "chip",
+          "settings": {
+            "title": "postural assessment",
+            "icon": "target",
+            "url": ""
+          }
+        },
+        "m_5": {
+          "type": "chip",
+          "settings": {
+            "title": "chiropractic treatment",
+            "icon": "heart-handshake",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4",
+        "m_5"
+      ],
+      "settings": {
+        "heading": "New Patient Exam & Treatment",
+        "text": "<p><a href=\"/pages/headache-and-migraine\">Click here to learn more about headache, migraine and TMJ treatment.</a></p>",
+        "list_heading": "Includes:",
+        "button_label": "BOOK YOUR APPOINTMENT NOW",
+        "button_url": "",
+        "ratio": "4 / 3",
+        "asset": "Adjustments.jpg",
+        "image_alt": "Chiropractor gently treating a patient’s jaw and neck",
+        "media_position": "left",
+        "max_width": 520,
+        "focal": "50% 50%",
+        "slot": "",
+        "tint": true,
+        "match_height": true
+      }
+    },
+    "reviews": {
+      "type": "reviews-marquee",
+      "blocks": {
+        "r_1": {
+          "type": "review",
+          "settings": {
+            "quote": "Dr. Hill and Dr. Morgan are fantastic! They always take great care of my boyfriend and I.",
+            "name": "Elaine M."
+          }
+        },
+        "r_2": {
+          "type": "review",
+          "settings": {
+            "quote": "Excellent treatment options. Very satisfied with Chiropractic, RMT and Osteopath services. Great customer service with flexible appointments.",
+            "name": "Nadeem S."
+          }
+        },
+        "r_3": {
+          "type": "review",
+          "settings": {
+            "quote": "What a great experience Dr Hill is diligent, consistent, and so knowledgeable. He is able to diagnose and very quickly fix any issues I have.",
+            "name": "Mallorie M."
+          }
+        },
+        "r_4": {
+          "type": "review",
+          "settings": {
+            "quote": "Dr. Pearman literally changed my world.",
+            "name": "Shane M."
+          }
+        },
+        "r_5": {
+          "type": "review",
+          "settings": {
+            "quote": "Best Chiropractor I’ve ever been to. Dr. Hill has helped remove all the back pain I used to struggle with.",
+            "name": "Marnus G."
+          }
+        },
+        "r_6": {
+          "type": "review",
+          "settings": {
+            "quote": "XperienceLife has excellent chiropractic care, massage services, and more. Has helped my neck and shoulder pain a ton!",
+            "name": "Sherry V."
+          }
+        },
+        "r_7": {
+          "type": "review",
+          "settings": {
+            "quote": "Alberto and Morgan have been helping me with my frozen shoulder and I find both of them very helpful and working hard about to relieve me of the pain.",
+            "name": "Atikilt T."
+          }
+        },
+        "r_8": {
+          "type": "review",
+          "settings": {
+            "quote": "I had a massage with Alberto, and it was the best massage I have ever received.",
+            "name": "Olesea V."
+          }
+        },
+        "r_9": {
+          "type": "review",
+          "settings": {
+            "quote": "Xperience Life Chiropractic is an excellent facility to support all your rehabilitative needs. Caring, knowledgeable and Xperienced!",
+            "name": "Chris H."
+          }
+        },
+        "r_10": {
+          "type": "review",
+          "settings": {
+            "quote": "Dr. Brett Hill is the best chiropractor I've ever had!",
+            "name": "Edward W."
+          }
+        },
+        "r_11": {
+          "type": "review",
+          "settings": {
+            "quote": "Dr. Hill is amazing with his knowledge and skill! Such a refreshing experience!",
+            "name": "Jared P."
+          }
+        },
+        "r_12": {
+          "type": "review",
+          "settings": {
+            "quote": "My husband and I both see Dr. Hill and he has helped us so much with our problems. Highly recommend!",
+            "name": "Karen D."
+          }
+        }
+      },
+      "block_order": [
+        "r_1",
+        "r_2",
+        "r_3",
+        "r_4",
+        "r_5",
+        "r_6",
+        "r_7",
+        "r_8",
+        "r_9",
+        "r_10",
+        "r_11",
+        "r_12"
+      ],
+      "settings": {
+        "before": "Over",
+        "after": "5 Star Reviews",
+        "speed": 70
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "migraine-headache-small.jpg",
+        "slot": "",
+        "alt": "Calm couple breathing deeply in soft light"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "exam",
+    "reviews",
+    "cta"
+  ]
+}

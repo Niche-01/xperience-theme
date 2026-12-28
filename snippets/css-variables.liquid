@@ -1,0 +1,55 @@
+{%- comment -%}
+  Brand color tokens + font faces, driven by theme settings so the theme can be re-skinned.
+  Non-color tokens (spacing, type scale, easing) live in snippets/tokens.liquid (inlined, rendered next).
+{%- endcomment -%}
+<style>
+  {%- if settings.font_source == 'shopify' -%}
+    {{ settings.font_heading | font_face: font_display: 'swap' }}
+    {{ settings.font_body | font_face: font_display: 'swap' }}
+    {%- assign body_bold = settings.font_body | font_modify: 'weight', 'bold' -%}
+    {{ body_bold | font_face: font_display: 'swap' }}
+  {%- else -%}
+    @font-face { font-family: 'Cormorant Garamond'; src: url('{{ 'cormorant-garamond-latin-500-normal.woff2' | asset_url }}') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Cormorant Garamond'; src: url('{{ 'cormorant-garamond-latin-600-normal.woff2' | asset_url }}') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Cormorant Garamond'; src: url('{{ 'cormorant-garamond-latin-500-italic.woff2' | asset_url }}') format('woff2'); font-weight: 500; font-style: italic; font-display: swap; }
+    @font-face { font-family: 'Manrope'; src: url('{{ 'manrope-latin-400-normal.woff2' | asset_url }}') format('woff2'); font-weight: 400; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Manrope'; src: url('{{ 'manrope-latin-500-normal.woff2' | asset_url }}') format('woff2'); font-weight: 500; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Manrope'; src: url('{{ 'manrope-latin-600-normal.woff2' | asset_url }}') format('woff2'); font-weight: 600; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Manrope'; src: url('{{ 'manrope-latin-700-normal.woff2' | asset_url }}') format('woff2'); font-weight: 700; font-style: normal; font-display: swap; }
+    {%- comment -%}
+      Metric-matched fallbacks: text painted before the web fonts arrive takes the same width and line
+      height, so the swap does not move anything (no layout shift). Measured in Chrome against the
+      bundled woff2 files (Cormorant 500 vs Times New Roman, Manrope 400 vs Arial).
+    {%- endcomment %}
+    @font-face { font-family: 'Cormorant Fallback'; src: local('Times New Roman'), local('TimesNewRomanPSMT'), local('Liberation Serif'); size-adjust: 96.59%; ascent-override: 95.25%; descent-override: 30.02%; line-gap-override: 0%; }
+    @font-face { font-family: 'Manrope Fallback'; src: local('Arial'), local('ArialMT'), local('Liberation Sans'); size-adjust: 102.35%; ascent-override: 104.54%; descent-override: 29.31%; line-gap-override: 0%; }
+  {%- endif -%}
+
+  :root {
+    --c-white: {{ settings.c_white }};
+    --c-ivory: {{ settings.c_ivory }};
+    --c-sky: {{ settings.c_sky }};
+    --c-lime: {{ settings.c_lime }};
+    --c-sky-ink: {{ settings.c_sky_ink }};
+    --c-lime-ink: #4A8219; /* brand green deepened to 4.7:1 on white: readable at any size */
+    --c-charcoal: {{ settings.c_charcoal }};
+    --c-ink: {{ settings.c_ink }};
+    --c-sky-tint: {{ settings.c_sky_tint }};
+    --c-lime-tint: {{ settings.c_lime_tint }};
+    --c-sky-rgb: {{ settings.c_sky.red }}, {{ settings.c_sky.green }}, {{ settings.c_sky.blue }};
+    --c-lime-rgb: {{ settings.c_lime.red }}, {{ settings.c_lime.green }}, {{ settings.c_lime.blue }};
+    --c-ink-rgb: {{ settings.c_ink.red }}, {{ settings.c_ink.green }}, {{ settings.c_ink.blue }};
+    --c-white-rgb: {{ settings.c_white.red }}, {{ settings.c_white.green }}, {{ settings.c_white.blue }};
+    --g-brand: linear-gradient(135deg, var(--c-lime) 0%, var(--c-sky) 100%);
+    --g-brand-v: linear-gradient(180deg, var(--c-lime) 0%, var(--c-sky) 100%);
+    {%- if settings.font_source == 'shopify' %}
+    --font-display: {{ settings.font_heading.family }}, {{ settings.font_heading.fallback_families }};
+    --font-body: {{ settings.font_body.family }}, {{ settings.font_body.fallback_families }};
+    {%- else %}
+    --font-display: 'Cormorant Garamond', 'Cormorant Fallback', Georgia, 'Times New Roman', serif;
+    --font-body: 'Manrope', 'Manrope Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    {%- endif %}
+    --type-scale: {{ settings.type_scale | divided_by: 100.0 }};
+    --logo-w: {{ settings.logo_width }}px;
+  }
+</style>

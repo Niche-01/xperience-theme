@@ -1,0 +1,96 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Relief for TMJ and Jaw Pain",
+        "subheading": "",
+        "text": "Clicking, locking or aching in your jaw? We find what is straining your jaw and treat it with a holistic plan, so you can eat, talk and sleep comfortably again.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "https://xperience.janeapp.com/#/discipline/2",
+        "show_phone": true,
+        "asset": "woman-suffering-from-neck-pain.jpg",
+        "image_alt": "Woman holding her neck and shoulder in pain",
+        "focal": "50% 40%",
+        "slot": ""
+      }
+    },
+    "intro": {
+      "type": "media-text",
+      "settings": {
+        "heading": "<em>Understanding</em> TMJ",
+        "text": "<p>Temporomandibular joint (TMJ) pain can be chronic and very troublesome. It often comes from clenching or grinding your teeth under stress, from head and neck posture, or from an old injury, and it can cause headaches on the sides of the head.</p><p>We’ll discover what causes excessive strain on your jaw and offer a holistic solution that treats the jaw, the neck and the stress behind them.</p>",
+        "list_heading": "We Treat:",
+        "button_label": "",
+        "button_url": "",
+        "asset": "",
+        "image_alt": "",
+        "media_position": "right",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": ""
+      },
+      "blocks": {
+        "m_1": { "type": "chip", "settings": { "title": "Jaw Pain & Clicking", "icon": "dental", "url": "" } },
+        "m_2": { "type": "chip", "settings": { "title": "Clenching & Grinding", "icon": "moon", "url": "" } },
+        "m_3": { "type": "chip", "settings": { "title": "Headaches on the Sides", "icon": "brain", "url": "/pages/headache-and-migraine" } },
+        "m_4": { "type": "chip", "settings": { "title": "Ear Pressure", "icon": "activity-heartbeat", "url": "" } },
+        "m_5": { "type": "chip", "settings": { "title": "Neck Tension", "icon": "body-scan", "url": "/pages/neck-body-pain-clinic-calgary" } },
+        "m_6": { "type": "chip", "settings": { "title": "Limited Jaw Opening", "icon": "hand-stop", "url": "" } }
+      },
+      "block_order": ["m_1", "m_2", "m_3", "m_4", "m_5", "m_6"]
+    },
+    "treatments": {
+      "type": "icon-grid",
+      "settings": {
+        "heading": "How We Treat <em>TMJ</em>",
+        "layout": "cards",
+        "columns": 3,
+        "align": "center",
+        "tint": false,
+        "mobile_slider": false,
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "https://xperience.janeapp.com/#/discipline/2"
+      },
+      "blocks": {
+        "i_1": { "type": "item", "settings": { "title": "TMJ Assessment", "text": "Your first visit includes a health history consultation, a full-body chiropractic exam, a spine and nerve exam and a postural assessment, so we find the source of the strain.", "icon": "stethoscope", "url": "" } },
+        "i_2": { "type": "item", "settings": { "title": "Chiropractic Adjustments", "text": "Aligning the skull and the top of the neck takes pressure off the jaw and helps relieve ear pressure.", "icon": "bone", "url": "/pages/chiropractic-care" } },
+        "i_3": { "type": "item", "settings": { "title": "Jaw Muscle Release", "text": "We release the jaw muscles that are tight or in spasm, and teach you ways to relax the body.", "icon": "hand-stop", "url": "" } },
+        "i_4": { "type": "item", "settings": { "title": "Massage Therapy", "text": "Alberto has more than 10 years of experience and treats TMJ by relaxing the jaw, neck and shoulder muscles.", "icon": "massage", "url": "/pages/massage-therapy-se-calgary" } },
+        "i_5": { "type": "item", "settings": { "title": "Stress Response Care", "text": "Clenching is often driven by stress or sensitivity to sound. We help calm the stress response system and make sure the jaw is properly aligned.", "icon": "heart", "url": "/pages/brain-therapy-treatments-calgary" } },
+        "i_6": { "type": "item", "settings": { "title": "Posture Correction", "text": "Correcting forward-head posture takes load off the jaw, so the relief lasts.", "icon": "yoga", "url": "/pages/posture-balance-therapy" } }
+      },
+      "block_order": ["i_1", "i_2", "i_3", "i_4", "i_5", "i_6"]
+    },
+    "closing": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Take the Pressure Off Your Jaw",
+        "text": "<p>TMJ pain rarely starts in the jaw alone. Stress, posture and neck tension all play a part, so our chiropractors and massage therapists work together on a plan made for you. We’ll also show you simple habits to use at home so the relief lasts.</p>",
+        "list_heading": "",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "https://xperience.janeapp.com/#/discipline/2",
+        "tint": true,
+        "asset": "",
+        "image_alt": "",
+        "media_position": "left",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": ""
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": ""
+      }
+    }
+  },
+  "order": ["hero", "intro", "treatments", "closing", "cta"]
+}

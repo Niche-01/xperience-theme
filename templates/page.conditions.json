@@ -1,0 +1,414 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Treating Pain At The Source",
+        "subheading": "",
+        "text": "We dive right into the source of your conditions.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "show_phone": true,
+        "asset": "chiro2.jpg",
+        "image_alt": "Chiropractor gently adjusting the neck of a relaxed patient lying on a treatment table",
+        "focal": "72% 50%",
+        "slot": ""
+      }
+    },
+    "body": {
+      "type": "hotspot-map",
+      "blocks": {
+        "z_1": {
+          "type": "zone",
+          "settings": {
+            "title": "Ankle",
+            "conditions": "Ankle Sprains\nAchilles Tendonitis",
+            "text": "",
+            "x": 77,
+            "y": 71,
+            "overlay_asset": "tendonitis-slide-ankle.png"
+          }
+        },
+        "z_2": {
+          "type": "zone",
+          "settings": {
+            "title": "Foot",
+            "conditions": "Plantar Fasciitis\nFlat feet / Dropped arches\nFoot Pain",
+            "text": "",
+            "x": 89,
+            "y": 75,
+            "overlay_asset": "tendonitis-slide-foot.png"
+          }
+        },
+        "z_3": {
+          "type": "zone",
+          "settings": {
+            "title": "Wrist",
+            "conditions": "Carpal Tunnel\nWrist Sprain / Strain\nTendonitis of the Wrist",
+            "text": "",
+            "x": 8,
+            "y": 31,
+            "overlay_asset": "tendonitis-slide-wrist.png"
+          }
+        },
+        "z_4": {
+          "type": "zone",
+          "settings": {
+            "title": "Knee",
+            "conditions": "Runners Knee\nIT Band Syndrome\nPatellar Tendonitis\nPatella Femoral Syndrome",
+            "text": "",
+            "x": 64,
+            "y": 50,
+            "overlay_asset": "tendonitis-slide-knee.png"
+          }
+        },
+        "z_5": {
+          "type": "zone",
+          "settings": {
+            "title": "Elbow",
+            "conditions": "Tennis Elbow\nLateral Epicondylitis\nGolfers Elbow\nMedial Epicondylitis",
+            "text": "",
+            "x": 14,
+            "y": 17,
+            "overlay_asset": "tendonitis-slides-elbow.png"
+          }
+        },
+        "z_6": {
+          "type": "zone",
+          "settings": {
+            "title": "Shoulder",
+            "conditions": "Impingement Syndrome\nRotator Cuff Syndrome\nRotator Cuff Tear\nFrozen Shoulder",
+            "text": "",
+            "x": 33,
+            "y": 17,
+            "overlay_asset": "tendonitis-slides-shoulder.png"
+          }
+        }
+      },
+      "block_order": [
+        "z_1",
+        "z_2",
+        "z_3",
+        "z_4",
+        "z_5",
+        "z_6"
+      ],
+      "settings": {
+        "heading": "The Common Areas of Pain",
+        "text": "We have an understanding of the most common areas of body pain and how to solve them. If you are experiencing discomfort in any regions below, we have the answer.",
+        "instruction": "Mouse over the model to discover more",
+        "instruction_touch": "Tap the model to discover more",
+        "asset": "tendonitis-slide-default.png",
+        "image_alt": "Runner in mid-stride with the joints that commonly hurt highlighted",
+        "ratio_w": 954,
+        "ratio_h": 992,
+        "initial_zone": "4",
+        "tabs_label": "Choose an area of the body",
+        "media_position": "left"
+      }
+    },
+    "common": {
+      "type": "icon-grid",
+      "blocks": {
+        "i_1": {
+          "type": "item",
+          "settings": {
+            "title": "Neck & Back Pain",
+            "text": "Neck and back pains are some of the most frequently highlighted issues in our bodies. Should you be experiencing any of these discomforts, a visit to our clinic will benefit you.",
+            "icon": "body-scan",
+            "url": "/pages/neck-body-pain-clinic-calgary"
+          }
+        },
+        "i_2": {
+          "type": "item",
+          "settings": {
+            "title": "Headaches & Migraines",
+            "text": "Not all headaches are created equal. We can help you understand what type of headache you have, your triggers and solutions you can count on.",
+            "icon": "brain",
+            "url": "/pages/headache-and-migraine"
+          }
+        },
+        "i_3": {
+          "type": "item",
+          "settings": {
+            "title": "Sport Injuries",
+            "text": "Sport injuries are the #1 reason why people stop training. Let us help you get back to your best exercise routine.",
+            "icon": "run",
+            "url": "/pages/tendonitis-injury-clinic-calgary"
+          }
+        },
+        "i_4": {
+          "type": "item",
+          "settings": {
+            "title": "TMJ",
+            "text": "Temporomandibular Joint (TMJ) pain can be chronic and very troublesome. We’ll discover what causes excessive strain on your jaw and offer a holistic solution.",
+            "icon": "dental",
+            "url": "/pages/tmj"
+          }
+        },
+        "i_5": {
+          "type": "item",
+          "settings": {
+            "title": "Vertigo",
+            "text": "If everything around you feels as if it’s spinning, you are likely suffering from vertigo. The issue may be temporary but can also prolong. We can investigate what is causing it and help end the problem.",
+            "icon": "rotate-360",
+            "url": ""
+          }
+        },
+        "i_6": {
+          "type": "item",
+          "settings": {
+            "title": "Concussion",
+            "text": "Have you recently had a concussion? There can be all sorts of head anomalies associated with the issue. Our professionals can help overcome any obstacles concussions cause.",
+            "icon": "first-aid-kit",
+            "url": "/pages/concussion-therapy"
+          }
+        },
+        "i_7": {
+          "type": "item",
+          "settings": {
+            "title": "Sciatic Pain and Carpal Tunnel",
+            "text": "Sciatic Pain and Carpal Tunnel stem from muscular or bone ailments. The knowledgeable team can help relieve any arm or legs pains you may carry.",
+            "icon": "hand-stop",
+            "url": ""
+          }
+        },
+        "i_8": {
+          "type": "item",
+          "settings": {
+            "title": "Posture Correction",
+            "text": "Poor posture affects how you move, work and feel every day. Our Posture Program corrects the cause, not just the symptoms, so you can stay active without pain.",
+            "icon": "yoga",
+            "url": "/pages/posture-balance-therapy"
+          }
+        }
+      },
+      "block_order": [
+        "i_8",
+        "i_1",
+        "i_2",
+        "i_3",
+        "i_4",
+        "i_5",
+        "i_6",
+        "i_7"
+      ],
+      "settings": {
+        "heading": "<em>Common</em> Conditions",
+        "layout": "cards",
+        "columns": 3,
+        "align": "center",
+        "tint": true,
+        "mobile_slider": true
+      }
+    },
+    "stories": {
+      "type": "video-stories",
+      "blocks": {
+        "v_1": {
+          "type": "story",
+          "settings": {
+            "title": "DENISE'S STORY",
+            "text": "Denise came to Xperience Life Chiropractic after suffering from pain in her knees, shins and ankles.",
+            "asset": "denise.png",
+            "alt": "Portrait of Denise, a patient",
+            "video": "https://www.youtube.com/watch?v=B0Y-iJk6z50",
+            "button_label": "WATCH VIDEO"
+          }
+        },
+        "v_2": {
+          "type": "story",
+          "settings": {
+            "title": "TOM'S STORY",
+            "text": "After an injury at the gym, Tom came to Dr. Hill with serious back pain unable to stand and desperately needed help.",
+            "asset": "tom.png",
+            "alt": "Portrait of Tom, a patient",
+            "video": "https://www.youtube.com/watch?v=EZhtyx-blUw",
+            "button_label": "WATCH VIDEO"
+          }
+        },
+        "v_3": {
+          "type": "story",
+          "settings": {
+            "title": "ESTER'S STORY",
+            "text": "Ester suffered from a very sore hand, sensitive to touch. She was pleasantly surprised with Xperience Life Chiropractic's care.",
+            "asset": "esther.png",
+            "alt": "Portrait of Ester, a patient",
+            "video": "https://www.youtube.com/watch?v=y4gE0369zOk",
+            "button_label": "WATCH VIDEO"
+          }
+        },
+        "v_4": {
+          "type": "story",
+          "settings": {
+            "title": "MATT'S STORY",
+            "text": "Matt came to Xperience Life after experiencing pain in his knees and ankles from a torn ligament.",
+            "asset": "matt.png",
+            "alt": "Portrait of Matt, a patient",
+            "video": "https://www.youtube.com/watch?v=S8-z2UuBnt4",
+            "button_label": "WATCH VIDEO"
+          }
+        },
+        "v_5": {
+          "type": "story",
+          "settings": {
+            "title": "NATALIE'S STORY",
+            "text": "After experiencing debilitating headaches for over 9 years, Natalie needed a different solution for pain relief.",
+            "asset": "natalie.png",
+            "alt": "Portrait of Natalie, a patient",
+            "video": "https://www.youtube.com/watch?v=fcHJ1f77Uv8",
+            "button_label": "WATCH VIDEO"
+          }
+        }
+      },
+      "block_order": [
+        "v_1",
+        "v_2",
+        "v_3",
+        "v_4",
+        "v_5"
+      ],
+      "settings": {
+        "heading": "<em>Success</em> Stories"
+      }
+    },
+    "therapies": {
+      "type": "image-grid",
+      "blocks": {
+        "t_1": {
+          "type": "tile",
+          "settings": {
+            "title": "Chiropractic Adjustments",
+            "asset": "Adjustments.jpg",
+            "alt": "Chiropractor performing a hands-on spinal adjustment",
+            "url": "/pages/chiropractic-care"
+          }
+        },
+        "t_2": {
+          "type": "tile",
+          "settings": {
+            "title": "Massage Therapy",
+            "asset": "Massage.jpg",
+            "alt": "Massage therapist working on a patient’s shoulders",
+            "url": "/pages/massage-therapy-se-calgary"
+          }
+        },
+        "t_3": {
+          "type": "tile",
+          "settings": {
+            "title": "Acupuncture",
+            "asset": "GettyImages-855137918.jpg",
+            "alt": "Acupuncture needles placed along a patient’s back",
+            "url": "/pages/acupuncture-calgary"
+          }
+        },
+        "t_4": {
+          "type": "tile",
+          "settings": {
+            "title": "Osteopathy",
+            "asset": "osteopathy-treatment-for-a-child-qx3ztwel4csqszs3zejzndd8dqo673obfvyn17h4aw.jpg",
+            "alt": "Osteopath gently treating a child",
+            "url": "/pages/osteopathy"
+          }
+        },
+        "t_5": {
+          "type": "tile",
+          "settings": {
+            "title": "Foot Reflexology",
+            "asset": "professional-foot-massage-reflexologist-applying-pressure-to-foot-with-thumbs-.jpg",
+            "alt": "Reflexologist applying thumb pressure to the sole of a foot",
+            "url": "/pages/foot-reflexology"
+          }
+        },
+        "t_6": {
+          "type": "tile",
+          "settings": {
+            "title": "Kinesiology Taping",
+            "asset": "Taping-1.jpg",
+            "alt": "Kinesiology tape being applied to a patient",
+            "url": ""
+          }
+        },
+        "t_7": {
+          "type": "tile",
+          "settings": {
+            "title": "Muscle Therapy",
+            "asset": "IASTM.jpg",
+            "alt": "Instrument-assisted soft tissue therapy on a patient’s muscle",
+            "url": ""
+          }
+        },
+        "t_8": {
+          "type": "tile",
+          "settings": {
+            "title": "Cupping",
+            "asset": "young-woman-with-traces-of-vacuum-cupping-massage-on-her-back-qclp4uf4rmh9fv6fzjvhncygdx0cz3rs3yz2wjdts8.jpg",
+            "alt": "Woman with round cupping marks on her back",
+            "url": ""
+          }
+        },
+        "t_9": {
+          "type": "tile",
+          "settings": {
+            "title": "Posture Correction Program",
+            "asset": "virtual2.png",
+            "alt": "Posture Correction Program session on screen",
+            "url": "/pages/posture-balance-therapy#virtual"
+          }
+        },
+        "t_10": {
+          "type": "tile",
+          "settings": {
+            "title": "Physiotherapy",
+            "asset": "physical-therapist-68.jpg",
+            "alt": "Physiotherapist assessing a patient’s knee",
+            "url": "/pages/physiotherapy"
+          }
+        }
+      },
+      "block_order": [
+        "t_1",
+        "t_2",
+        "t_3",
+        "t_4",
+        "t_10",
+        "t_5",
+        "t_6",
+        "t_7",
+        "t_8",
+        "t_9"
+      ],
+      "settings": {
+        "heading": "<em>Therapy</em> Services",
+        "tint": true
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "BEGIN YOUR SUCCESS STORY",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": "ss-cta-conditions-01"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "body",
+    "common",
+    "stories",
+    "therapies",
+    "cta"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "asset": "",
+        "image_alt": "Bright, welcoming clinic reception",
+        "slot": "ss-contact-01",
+        "eyebrow": "Contact Us",
+        "heading": "Get in Touch",
+        "text": "Take the first step, we’ll take care of the rest! Whether you’re looking to book an appointment or just looking to have a question answered, reach out and we’ll get back to you as soon as possible!"
+      }
+    }
+  },
+  "order": [
+    "form"
+  ]
+}

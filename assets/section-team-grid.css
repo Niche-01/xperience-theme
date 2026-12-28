@@ -1,0 +1,32 @@
+/* Team grid: portrait cards; the full bio slides up over the card (no rotation) */
+.team__grid { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--grid-gap); grid-template-columns: 1fr; }
+@media (min-width: 600px) { .team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { .team__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .team__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.tcard { position: relative; border-radius: var(--r-card); background: var(--c-white); border: var(--hairline); box-shadow: var(--shadow-soft); overflow: hidden; transition: box-shadow var(--dur-slow) var(--ease-lux), transform var(--dur-slow) var(--ease-lux); }
+.tcard:hover { box-shadow: var(--shadow-glow); transform: translateY(-4px); }
+.tcard__front { display: grid; grid-template-rows: auto 1fr; height: 100%; }
+.tcard__photo { position: relative; aspect-ratio: 570 / 600; background: linear-gradient(180deg, var(--c-sky-tint), var(--c-white)); overflow: hidden; }
+.tcard__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform 1.2s var(--ease-lux); }
+.tcard:hover .tcard__photo img { transform: scale(1.04); }
+.tcard__mono { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: clamp(3rem, 6vw, 4.5rem); color: var(--c-ink); background: var(--g-brand); }
+.tcard__body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; }
+.tcard__body > * { margin-block: 0; }
+.tcard__name { margin: 0; font-family: var(--font-display); font-weight: 500; font-size: clamp(1.35rem, 1.7vw, 1.6rem); line-height: 1.15; }
+.tcard__role { margin: 0; font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c-sky-ink); }
+.tcard__intro { margin: 4px 0 0; color: var(--c-charcoal); font-size: .9375rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+/* actions pinned to the bottom so buttons line up across a row */
+.tcard__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: auto !important; padding-top: 12px; }
+.tcard__more { display: inline-flex; align-items: center; min-height: 44px; border: 0; background: none; padding: 0; cursor: pointer; font: inherit; }
+.tcard__back { position: absolute; inset: 0; z-index: 2; display: grid; grid-template-rows: auto 1fr auto; gap: 12px; padding: 20px 22px 22px; background: var(--c-white); transform: translateY(102%); transition: transform var(--dur-slow) var(--ease-lux); visibility: hidden; }
+.tcard.is-flipped .tcard__back { transform: none; visibility: visible; }
+.tcard__back-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: var(--hairline); }
+.tcard__back-name { margin: 0; font-family: var(--font-display); font-size: 1.3rem; }
+.tcard__bio { overflow-y: auto; overscroll-behavior: contain; padding-right: 6px; color: var(--c-charcoal); font-size: .9375rem; line-height: 1.65; }
+.tcard__bio p { margin: 0 0 .8em; }
+.tcard__back-book { justify-self: start; }
+@media (prefers-reduced-motion: reduce) { .tcard__back { transition: none; } }
+
+/* optional soft background (Shutterstock slot ss-team-bg-01) */
+.team__bg { position: absolute; inset: 0; z-index: 0; opacity: .22; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 70%); mask-image: linear-gradient(180deg, #000 0%, transparent 70%); }
+.team__bg img { width: 100%; height: 100%; object-fit: cover; }

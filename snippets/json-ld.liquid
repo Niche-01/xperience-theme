@@ -1,0 +1,59 @@
+{%- comment -%}
+  Sitewide LocalBusiness (Chiropractor) structured data. Hours come from the footer's
+  "Service Hours" block when present; the fallback below is the old site's Service Hours.
+{%- endcomment -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["Chiropractor", "MedicalBusiness"],
+  "@id": {{ shop.url | append: '/#clinic' | json }},
+  "name": {{ settings.clinic_name | json }},
+  "url": {{ shop.url | json }},
+  "telephone": {{ settings.phone | json }},
+  "faxNumber": {{ settings.fax | json }},
+  "image": {{ 'og-image.jpg' | asset_url | prepend: 'https:' | json }},
+  "logo": {{ 'Xperience-logo.png' | asset_url | prepend: 'https:' | json }},
+  "priceRange": "$$",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "40 Sunpark Plaza SE Suite #304",
+    "addressLocality": "Calgary",
+    "addressRegion": "AB",
+    "postalCode": "T2X 3X7",
+    "addressCountry": "CA"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": {{ settings.geo_lat | json }}, "longitude": {{ settings.geo_lng | json }} },
+  "hasMap": {{ settings.maps_url | json }},
+  "areaServed": [
+    { "@type": "City", "name": "Calgary", "containedInPlace": { "@type": "AdministrativeArea", "name": "Alberta" } },
+    { "@type": "Place", "name": "Sundance, Calgary" },
+    { "@type": "Place", "name": "Midnapore, Calgary" },
+    { "@type": "Place", "name": "Lake Bonavista, Calgary" },
+    { "@type": "Place", "name": "Shawnessy, Calgary" },
+    { "@type": "Place", "name": "McKenzie Lake, Calgary" }
+  ],
+  "openingHoursSpecification": [
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "09:00", "closes": "18:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Tuesday", "opens": "07:30", "closes": "19:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Wednesday", "opens": "10:00", "closes": "19:30" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Thursday", "opens": "10:00", "closes": "18:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "18:00" },
+    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "14:00" }
+  ],
+  "sameAs": [
+    {{ settings.social_facebook | json }},
+    {{ settings.social_instagram | json }},
+    {{ settings.social_tiktok | json }},
+    {{ settings.social_linkedin | json }}
+  ],
+  "medicalSpecialty": ["Chiropractic", "Musculoskeletal"],
+  "availableService": [
+    { "@type": "MedicalTherapy", "name": "Chiropractic Care" },
+    { "@type": "MedicalTherapy", "name": "Posture Correction Program" },
+    { "@type": "MedicalTherapy", "name": "Acupuncture" },
+    { "@type": "MedicalTherapy", "name": "Massage Therapy" },
+    { "@type": "MedicalTherapy", "name": "Osteopathy" },
+    { "@type": "MedicalTherapy", "name": "Foot Reflexology" }
+  ]
+}
+</script>

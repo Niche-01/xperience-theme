@@ -1,0 +1,49 @@
+{%- comment -%}
+  CTA band (reusable on every page): shifting brand-gradient wash, Ken Burns image
+  (Shutterstock slot, old-site fallback), magnetic Book button + phone.
+{%- endcomment -%}
+{{ 'section-cta-band.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section section--tight cta"{% if s.anchor != blank %} id="{{ s.anchor | handle }}"{% endif %} aria-labelledby="Cta-{{ section.id }}">
+  {% render 'ambient-bg', variant: 'particles', count: 14 %}
+  <div class="container">
+    <div class="cta__card" data-reveal="clip">
+      <div class="cta__media" aria-hidden="{% if s.alt == blank %}true{% else %}false{% endif %}">
+        {% render 'image', image: s.image, asset: s.asset, alt: s.alt, sizes: '(min-width: 990px) 1200px, 100vw', class: 'cta__img', slot: s.slot %}
+      </div>
+      <div class="cta__wash" aria-hidden="true"></div>
+      <div class="cta__body">
+        <div class="cta__copy">
+          {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow }}</p>{%- endif -%}
+          <h2 class="t-h2 cta__title" id="Cta-{{ section.id }}" data-split>{{ s.heading }}</h2>
+          {%- if s.text != blank -%}<div class="t-lead cta__text" data-reveal="align">{{ s.text }}</div>{%- endif -%}
+        </div>
+        <div class="cta__actions" data-reveal="align" data-delay="0.15">
+          <a class="btn btn--primary" href="{{ s.button_url | default: settings.booking_url }}"{% if s.button_url == blank or s.button_url contains 'http' %} target="_blank" rel="noopener"{% endif %} data-magnetic>{{ s.button_label }} {% render 'icon', name: 'arrow-up-right', size: 18 %}</a>
+          {%- if s.show_phone -%}<a class="cta__phone" href="tel:{{ settings.phone_link }}"><span class="icon-orb" style="--orb:44px">{% render 'icon', name: 'phone-call', size: 20, class: 'icon-loop icon-loop--sway' %}</span>{{ settings.phone }}</a>{%- endif -%}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "CTA band",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow (optional)" },
+    { "type": "text", "id": "anchor", "label": "Anchor (optional)", "info": "Lets links jump here, e.g. virtual for /pages/posture-balance-therapy#virtual." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Ready to start your journey to a fully active life?" },
+    { "type": "textarea", "id": "text", "label": "Text (optional)" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "BOOK AN APPOINTMENT" },
+    { "type": "text", "id": "button_url", "label": "Button link (defaults to Jane)" },
+    { "type": "checkbox", "id": "show_phone", "label": "Show phone", "default": true },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Shutterstock slot" },
+    { "type": "text", "id": "asset", "label": "Fallback image file (theme asset)", "default": "blue-ocean-water-5412.jpg" },
+    { "type": "text", "id": "alt", "label": "Alt text (leave empty if decorative)" },
+    { "type": "text", "id": "slot", "label": "Shutterstock slot name", "default": "ss-cta-wellness-01" }
+  ],
+  "presets": [{ "name": "CTA band" }]
+}
+{% endschema %}

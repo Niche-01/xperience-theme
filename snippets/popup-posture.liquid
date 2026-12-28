@@ -1,0 +1,24 @@
+{%- comment -%}
+  Posture assessment popup (rebuilt from the old site). Once per session, after
+  settings.popup_delay seconds or settings.popup_scroll % scroll (theme.js). Toggle in theme settings.
+{%- endcomment -%}
+{%- if settings.popup_enabled and request.design_mode == false -%}
+  <div class="overlay overlay--modal popup" id="PosturePopup" data-popup aria-hidden="true">
+    <div class="overlay__scrim" data-popup-close></div>
+    <div class="modal popup__card glass" role="dialog" aria-modal="true" aria-labelledby="PopupTitle" tabindex="-1">
+      {% render 'ambient-bg', variant: 'aurora particles', count: 12 %}
+      <button class="close-btn popup__close" type="button" data-popup-close aria-label="{{ 'popup.close' | t }}">{% render 'icon', name: 'x', size: 20 %}</button>
+      <div class="popup__body">
+        <div class="popup__figure" aria-hidden="true">
+          <svg viewBox="0 0 120 160" class="posture-fig">
+            <path class="posture-fig__spine" pathLength="1" d="M60 18 C 52 50, 70 80, 58 110 S 62 140, 60 150" />
+            <circle class="posture-fig__head" cx="60" cy="12" r="9" />
+          </svg>
+        </div>
+        <h2 class="t-h2" id="PopupTitle">{{ settings.popup_heading }}</h2>
+        <p>{{ settings.popup_text }}</p>
+        <a class="btn btn--primary" href="{{ settings.popup_url }}" target="_blank" rel="noopener" data-magnetic>{{ settings.popup_button }} {% render 'icon', name: 'arrow-up-right', size: 18 %}</a>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

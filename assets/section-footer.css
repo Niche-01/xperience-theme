@@ -1,0 +1,73 @@
+.site-footer { position: relative; isolation: isolate; overflow: clip; padding: var(--section-y) 0 28px; background: linear-gradient(180deg, var(--c-white) 0%, var(--c-ivory) 30%, var(--c-sky-tint) 140%); }
+.site-footer > :not(.ambient) { position: relative; z-index: 1; }
+.site-footer__wave { position: absolute !important; top: 0; left: 0; right: 0; height: 80px; }
+.site-footer__wave svg { width: 100%; height: 100%; }
+.site-footer__wave path { fill: none; stroke: url(#xg-top); stroke: var(--c-sky); stroke-opacity: .45; stroke-width: 1.5; }
+.site-footer__grid { display: grid; gap: 48px; grid-template-columns: 1fr; }
+/* desktop: the original proportions (the hours card needs the wider third column); not on the 12-col grid by decision */
+@media (min-width: 990px) { .site-footer__grid { grid-template-columns: 1.15fr 1.25fr 1fr; gap: 56px; } }
+.site-footer__logo-img { width: 200px; }
+.site-footer__line { margin: 16px 0 24px; font-family: var(--font-display); font-size: 1.5rem; line-height: 1.2; color: var(--c-ink); max-width: 22ch; }
+.site-footer__contact { list-style: none; display: grid; gap: 12px; margin-bottom: 28px; }
+.site-footer__contact li { display: flex; align-items: center; gap: 14px; }
+.site-footer__contact a, .site-footer__contact span:not(.icon-orb) { color: var(--c-ink); text-decoration: none; }
+
+.site-footer__contact a:hover { color: var(--c-sky-ink); text-decoration: underline; }
+.site-footer__contact .icon-orb .icon { animation: icon-breathe 5s var(--ease-soft) infinite; }
+.site-footer__contact li:nth-child(2) .icon { animation-delay: -1.2s; }
+.site-footer__contact li:nth-child(3) .icon { animation-delay: -2.4s; }
+.site-footer__contact li:nth-child(4) .icon { animation-delay: -3.6s; }
+.site-footer__title { margin: 0 0 14px; font-size: var(--fs-eyebrow); font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--c-ink); }
+.socials { list-style: none; display: flex; gap: 6px; margin-bottom: 24px; }
+.socials .icon-btn { box-shadow: inset 0 0 0 1px rgba(var(--c-ink-rgb), .12); }
+.socials .icon-btn:hover { transform: translateY(-3px); box-shadow: inset 0 0 0 1px rgba(var(--c-sky-rgb), .8), var(--shadow-glow); }
+.site-footer__badge { display: inline-block; width: 160px; border-radius: 12px; overflow: hidden; transition: transform var(--dur-base) var(--ease-lux), box-shadow var(--dur-base); }
+.site-footer__badge:hover { transform: translateY(-3px); box-shadow: var(--shadow-long); }
+.site-footer__cols { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-content: start; }
+.site-footer__links { list-style: none; display: grid; gap: 2px; }
+.site-footer__links a { position: relative; display: inline-flex; min-height: 40px; align-items: center; color: var(--c-charcoal); text-decoration: none; transition: color var(--dur-fast), transform var(--dur-base) var(--ease-lux); }
+.site-footer__links a:hover { color: var(--c-ink); transform: translateX(4px); }
+.site-footer__links a::before { content: ""; position: absolute; left: -14px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--g-brand); transform: scale(0); transition: transform var(--dur-base) var(--ease-lux); }
+.site-footer__links a:hover::before { transform: scale(1); }
+
+/* Hours tabs */
+.hours-tabs { border-radius: var(--r-card); padding: 18px; background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-soft); }
+.hours-tabs__list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+@media (max-width: 599px) { .hours-tabs__list { display: grid; grid-template-columns: 1fr 1fr; } .hours-tabs__tab { padding: 0 8px; } }
+.hours-tabs__tab { min-height: 40px; padding: 0 14px; border-radius: var(--r-pill); font-size: .8125rem; font-weight: 600; color: var(--c-charcoal); transition: background var(--dur-fast), color var(--dur-fast); }
+.hours-tabs__tab[aria-selected="true"] { background: var(--g-brand); color: var(--c-ink); }
+.hours { margin: 0; display: grid; }
+.hours__row { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; border-radius: 10px; font-size: .9375rem; }
+.hours__row dt { color: var(--c-ink); font-weight: 600; }
+.hours__row dd { margin: 0; text-align: right; }
+.hours__row.is-today { background: var(--c-lime-tint); }
+.hours__row.is-today::before { content: ""; position: absolute; left: -2px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--c-lime); box-shadow: 0 0 0 0 rgba(var(--c-lime-rgb), .6); animation: today-pulse 2.4s var(--ease-soft) infinite; }
+@keyframes today-pulse { 0% { box-shadow: 0 0 0 0 rgba(var(--c-lime-rgb), .6); } 70% { box-shadow: 0 0 0 10px rgba(var(--c-lime-rgb), 0); } 100% { box-shadow: 0 0 0 0 rgba(var(--c-lime-rgb), 0); } }
+
+/* Map */
+.map-frame { position: relative; margin-top: clamp(3rem, 6vw, 5rem); height: clamp(280px, 34vw, 420px); border-radius: var(--r-card); overflow: hidden; box-shadow: var(--shadow-long); background: var(--c-sky-tint); }
+.map-frame iframe { width: 100%; height: 100%; border: 0; filter: saturate(.75) contrast(1.02); }
+.map-frame__card { position: absolute; left: 16px; bottom: 16px; display: grid; gap: 4px; max-width: min(340px, calc(100% - 32px)); padding: 16px 18px; color: var(--c-charcoal); text-decoration: none; font-size: var(--fs-small); }
+.map-frame__card .t-h4 { font-size: 1rem; }
+/* placeholder only: once Google's map (with its own pin and place card) has loaded, our card steps aside */
+.map-frame__card { transition: opacity .6s var(--ease-lux), visibility 0s linear 0s; }
+.map-frame.is-loaded .map-frame__card { opacity: 0; visibility: hidden; transition: opacity .6s var(--ease-lux), visibility 0s linear .6s; }
+html.no-js .map-frame__card { display: none; }
+
+.site-footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 32px; padding-top: 22px; border-top: var(--hairline); font-size: var(--fs-small); }
+.site-footer__base p { margin: 0; }
+.site-footer__base a { color: var(--c-charcoal); }
+.site-footer__credit { text-align: right; }
+.site-footer__credit a { color: var(--c-ink); font-weight: 600; text-decoration-color: rgba(var(--c-sky-rgb), .6); text-underline-offset: 3px; }
+.site-footer__credit a:hover { color: var(--c-sky-ink); }
+@media (max-width: 749px) { .site-footer__base { flex-direction: column; } .site-footer__credit { text-align: left; } }
+
+/* touch screens: larger tap targets for footer links, contact rows and hours tabs */
+@media (max-width: 989px) {
+  .site-footer__links a, .hours-tabs__tab { min-height: 44px; }
+  .hours-tabs__tab { font-size: .875rem; }
+  .site-footer__contact a { display: inline-flex; align-items: center; min-height: 44px; }
+}
+/* A11Y-03: small footer links get a 44px tap height */
+.site-footer__logo { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer__credit a { display: inline-block; padding-block: 12px; margin-block: -12px; }

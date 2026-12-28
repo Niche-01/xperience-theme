@@ -1,0 +1,17 @@
+/* Posture scrub: copy + scroll-scrubbed spine figure */
+.pscrub__grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem) var(--grid-gap); align-items: center; }
+@media (min-width: 990px) { .pscrub__grid { grid-template-columns: var(--span-6) var(--span-6); } }
+.pscrub__copy { display: grid; gap: 18px; align-content: center; }
+.pscrub__text { color: var(--c-charcoal); font-size: var(--fs-lead); line-height: 1.7; max-width: 60ch; }
+.pscrub__text p { margin: 0 0 .9em; } .pscrub__text p:last-child { margin-bottom: 0; }
+.pscrub__figure { margin: 0; display: grid; justify-items: center; gap: 10px; }
+.pscrub__svg { width: min(100%, 360px); height: auto; overflow: visible; }
+.pscrub__plumb { stroke: rgba(var(--c-sky-rgb), .55); stroke-width: 1.5; stroke-dasharray: 4 7; }
+.pscrub__floor { stroke: rgba(var(--c-ink-rgb), .14); stroke-width: 1.5; stroke-linecap: round; }
+.pscrub__cord { fill: none; stroke-width: 3; stroke-linecap: round; opacity: .8; }
+.pscrub__bone { fill: var(--c-white); stroke: rgba(var(--c-sky-rgb), .75); stroke-width: 1.6; }
+.pscrub__head { fill: var(--c-white); stroke: rgba(var(--c-sky-rgb), .75); stroke-width: 2; }
+.pscrub__figure.is-aligned .pscrub__bone, .pscrub__figure.is-aligned .pscrub__head { stroke: var(--c-lime); }
+.pscrub__figure.is-aligned .pscrub__plumb { stroke: rgba(var(--c-lime-rgb), .9); }
+.pscrub__bone, .pscrub__head, .pscrub__plumb { transition: stroke .6s var(--ease-lux); }
+.pscrub__caption { font-size: var(--fs-small); color: var(--c-charcoal); }

@@ -1,0 +1,32 @@
+.heal__grid { display: grid; gap: clamp(2.5rem, 5vw, 5rem) var(--grid-gap); }
+@media (min-width: 990px) { .heal__grid { grid-template-columns: var(--span-5) var(--span-7); align-items: start; } .heal__intro { position: sticky; top: calc(var(--header-h) + 48px); } }
+.heal__intro { display: grid; gap: 8px; justify-items: start; }
+.heal__intro .section__head { margin-bottom: 28px; }
+.heal__items { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--grid-gap); }
+@media (max-width: 559px) { .heal__items { grid-template-columns: 1fr; } }
+.heal__item--feature { grid-column: 1 / -1; }
+.heal-card { position: relative; display: flex; align-items: center; gap: 18px; height: 100%; min-height: 112px; padding: 22px 56px 22px 22px; border-radius: var(--r-card); background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-soft); color: var(--c-ink); text-decoration: none; overflow: hidden; transition: box-shadow var(--dur-base) var(--ease-lux); }
+.heal-card:hover { box-shadow: var(--shadow-glow); }
+.heal-card__glow { position: absolute; inset: 0; background: radial-gradient(260px circle at var(--gx, 50%) var(--gy, 50%), rgba(var(--c-sky-rgb), .18), transparent 60%); opacity: 0; transition: opacity var(--dur-base); pointer-events: none; }
+.heal-card:hover .heal-card__glow { opacity: 1; }
+.heal-card__arrow { position: absolute; right: 20px; top: 20px; color: var(--c-sky-ink); transition: transform var(--dur-base) var(--ease-lux); }
+.heal-card:hover .heal-card__arrow { transform: translate(3px, -3px); }
+.heal__item--feature .heal-card { min-height: 150px; background: linear-gradient(120deg, var(--c-lime-tint), rgba(var(--c-white-rgb), .8) 45%, var(--c-sky-tint)); }
+.heal__item--feature .icon-orb { --orb: 78px; }
+.heal__item--feature .heal-card__title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h3); }
+.heal-card .icon-loop { --loop-d: 5.5s; }
+/* the flowing lines stay out from behind the intro copy (they read as a strikethrough there):
+   they start below the paragraph and, on desktop, fade out before the left (text) column */
+.heal .ambient--lines svg { top: 52%; height: 55%; }
+@media (min-width: 990px) { .heal .ambient--lines svg { top: 40%; height: 70%; -webkit-mask-image: linear-gradient(90deg, transparent 38%, #000 55%); mask-image: linear-gradient(90deg, transparent 38%, #000 55%); } }
+
+/* UX-05 phones: two compact columns (icon over title) instead of seven full-width rows */
+@media (max-width: 559px) {
+  .heal__items { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .heal-card { flex-direction: column; justify-content: center; gap: 10px; min-height: 0; padding: 20px 12px 18px; text-align: center; }
+  .heal-card .icon-orb { --orb: 54px; }
+  .heal-card__title { font-size: 1rem; line-height: 1.25; }
+  .heal-card__arrow { right: 12px; top: 12px; }
+  .heal__item--feature .heal-card { min-height: 0; flex-direction: row; text-align: left; padding: 20px 48px 20px 18px; }
+  .heal__item--feature .icon-orb { --orb: 62px; }
+}

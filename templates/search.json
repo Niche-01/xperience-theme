@@ -1,0 +1,114 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-search",
+      "blocks": {
+        "l_1": {
+          "type": "link",
+          "settings": {
+            "title": "Common Conditions",
+            "url": "/pages/conditions",
+            "icon": "body-scan"
+          }
+        },
+        "l_2": {
+          "type": "link",
+          "settings": {
+            "title": "Chiropractic Care",
+            "url": "/pages/chiropractic-care",
+            "icon": "bone"
+          }
+        },
+        "l_3": {
+          "type": "link",
+          "settings": {
+            "title": "Posture Program",
+            "url": "/pages/posture-balance-therapy",
+            "icon": "target"
+          }
+        },
+        "l_4": {
+          "type": "link",
+          "settings": {
+            "title": "Headaches & Migraines",
+            "url": "/pages/headache-and-migraine",
+            "icon": "brain"
+          }
+        },
+        "l_5": {
+          "type": "link",
+          "settings": {
+            "title": "Acupuncture",
+            "url": "/pages/acupuncture-calgary",
+            "icon": "needle"
+          }
+        },
+        "l_6": {
+          "type": "link",
+          "settings": {
+            "title": "Massage Therapy",
+            "url": "/pages/massage-therapy-se-calgary",
+            "icon": "massage"
+          }
+        },
+        "l_7": {
+          "type": "link",
+          "settings": {
+            "title": "Osteopathy",
+            "url": "/pages/osteopathy",
+            "icon": "stretching"
+          }
+        },
+        "l_8": {
+          "type": "link",
+          "settings": {
+            "title": "Foot Reflexology",
+            "url": "/pages/foot-reflexology",
+            "icon": "footsteps"
+          }
+        },
+        "l_9": {
+          "type": "link",
+          "settings": {
+            "title": "Meet The Team",
+            "url": "/pages/our-team",
+            "icon": "users"
+          }
+        },
+        "l_10": {
+          "type": "link",
+          "settings": {
+            "title": "Contact Us",
+            "url": "/pages/contact",
+            "icon": "mail"
+          }
+        },
+        "l_11": {
+          "type": "link",
+          "settings": {
+            "title": "Physiotherapy",
+            "url": "/pages/physiotherapy",
+            "icon": "walk"
+          }
+        }
+      },
+      "block_order": [
+        "l_1",
+        "l_2",
+        "l_3",
+        "l_4",
+        "l_5",
+        "l_6",
+        "l_7",
+        "l_11",
+        "l_8",
+        "l_9",
+        "l_10"
+      ],
+      "settings": {}
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

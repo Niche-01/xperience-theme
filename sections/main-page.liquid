@@ -1,0 +1,41 @@
+{%- comment -%}
+  Generic page body: admin page title + content, on a soft moving background.
+  "Show the store privacy policy" renders Settings › Policies › Privacy policy right here when the
+  page itself has no content (used by Privacy Policy, Terms & Disclaimer).
+{%- endcomment -%}
+{{ 'section-main-page.css' | asset_url | stylesheet_tag }}
+<section class="section main-page" aria-labelledby="PageTitle-{{ section.id }}">
+  {% render 'ambient-bg', variant: 'aurora lines' %}
+  <div class="container container--narrow">
+    <header class="section__head">
+      <h1 class="t-h1" id="PageTitle-{{ section.id }}" data-split>{{ page.title }}</h1>
+    </header>
+    {%- if page.content != blank -%}
+      <div class="rte main-page__body glass" data-reveal="align">{{ page.content }}</div>
+    {%- elsif section.settings.inline_privacy -%}
+      {%- for policy in shop.policies -%}
+        {%- if policy.url contains 'privacy-policy' and policy.body != blank -%}
+          <div class="rte main-page__body main-page__body--policy glass" data-reveal="align">{{ policy.body }}</div>
+        {%- endif -%}
+      {%- endfor -%}
+    {%- endif -%}
+    {%- if section.settings.show_policy_links -%}
+      <ul class="main-page__policies cluster" role="list" data-stagger>
+        {%- for policy in shop.policies -%}
+          <li><a class="btn btn--ghost btn--sm" href="{{ policy.url }}">{{ policy.title }}</a></li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Page content",
+  "tag": "div",
+  "settings": [
+    { "type": "checkbox", "id": "inline_privacy", "label": "Show the store privacy policy on this page", "default": false, "info": "Used when the page has no content of its own. Edit the text in Settings › Policies." },
+    { "type": "checkbox", "id": "show_policy_links", "label": "Show links to store policies", "default": false }
+  ],
+  "enabled_on": { "templates": ["page"] }
+}
+{% endschema %}

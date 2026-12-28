@@ -1,0 +1,87 @@
+{%- comment -%}
+  Service cards with bullet lists; each card links to its own service page. Four across on desktop.
+  "Continue the section above" joins it to the previous section (same background, no curls or gap)
+  under a small label, so the cards read as part of that section.
+{%- endcomment -%}
+{{ 'section-service-cards.css' | asset_url | stylesheet_tag }}
+{%- assign joined = section.settings.joined -%}
+<section class="section svc{% if joined %} svc--joined{% else %} section--ivory{% endif %}" aria-labelledby="Svc-{{ section.id }}">
+  {%- unless joined -%}
+    {% render 'ambient-bg', variant: 'shapes particles', count: 14 %}
+    {% render 'curl', file: 'services-curl2flip.png', edge: 'top' %}
+    {% render 'curl', file: 'services-curl-1.png', edge: 'bottom' %}
+  {%- endunless -%}
+  <div class="container">
+    {%- if section.settings.heading != blank -%}
+      {%- capture hid -%}Svc-{{ section.id }}{%- endcapture -%}
+      {% render 'section-head', heading: section.settings.heading, text: section.settings.text, id: hid, align: 'center' %}
+    {%- else -%}
+      <h2 class="visually-hidden" id="Svc-{{ section.id }}">{{ section.settings.hidden_heading }}</h2>
+      {%- if section.settings.label != blank -%}<p class="svc__label" data-reveal="fade" aria-hidden="true">{{ section.settings.label }}</p>{%- endif -%}
+    {%- endif -%}
+    <ul class="svc__grid" role="list" data-stagger="0.12">
+      {%- for block in section.blocks -%}
+        {%- assign bullets = block.settings.bullets | newline_to_br | split: '<br />' -%}
+        <li class="svc-card" {{ block.shopify_attributes }} style="--i:{{ forloop.index0 }}">
+          <a class="svc-card__link" href="{{ block.settings.url }}" aria-labelledby="SvcL-{{ block.id }}">
+            <span class="svc-card__media media">
+              <span class="svc-card__img" data-parallax="0.08">
+                {% render 'image', image: block.settings.image, asset: block.settings.asset, alt: block.settings.alt, sizes: '(min-width: 1100px) 300px, (min-width: 640px) 46vw, 92vw', slot: block.settings.slot %}
+              </span>
+            </span>
+            <span class="svc-card__body">
+              <span class="svc-card__head">
+                <span class="icon-orb" data-icon-draw style="--orb:52px">{% render 'icon', name: block.settings.icon, size: 26, class: 'icon-loop icon-loop--breathe' %}</span>
+                <span class="t-h3" id="SvcT-{{ block.id }}">{{ block.settings.title }}</span>
+              </span>
+              <span class="svc-card__list" role="list">
+                {%- for b in bullets -%}{%- assign bt = b | strip -%}{%- if bt != blank -%}<span role="listitem">{% render 'icon', name: 'check', size: 18 %}{{ bt }}</span>{%- endif -%}{%- endfor -%}
+              </span>
+              <span class="link-arrow" id="SvcL-{{ block.id }}">{{ block.settings.link_label }}<span class="visually-hidden"> {{ 'accessibility.about' | t }} {{ block.settings.title }}</span> {% render 'icon', name: 'arrow-right', size: 16 %}</span>
+            </span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.button_label != blank -%}
+      <div class="svc__cta" data-reveal="align">
+        <a class="btn btn--primary" href="{{ section.settings.button_url | default: settings.booking_url }}" target="_blank" rel="noopener" data-magnetic>{{ section.settings.button_label }} {% render 'icon', name: 'arrow-up-right', size: 18 %}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Service cards",
+  "tag": "div",
+  "settings": [
+    { "type": "checkbox", "id": "joined", "label": "Continue the section above", "default": false, "info": "Same background as the previous section, no curls, no gap between them." },
+    { "type": "text", "id": "label", "label": "Small label above the cards (optional)" },
+    { "type": "text", "id": "heading", "label": "Heading (optional)" },
+    { "type": "textarea", "id": "text", "label": "Text (optional)" },
+    { "type": "text", "id": "hidden_heading", "label": "Screen-reader heading (when no heading)", "default": "Our services" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "BOOK AN APPOINTMENT" },
+    { "type": "text", "id": "button_url", "label": "Button link (defaults to Jane)" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Service card",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Service" },
+        { "type": "textarea", "id": "bullets", "label": "Bullet points (one per line)" },
+        { "type": "text", "id": "url", "label": "Link", "default": "/pages/chiropractic-care" },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Learn more" },
+        { "type": "text", "id": "icon", "label": "Icon name (Tabler)", "default": "bone" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "asset", "label": "Fallback image file (theme asset)" },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+        { "type": "text", "id": "slot", "label": "Shutterstock slot name" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Service cards" }]
+}
+{% endschema %}

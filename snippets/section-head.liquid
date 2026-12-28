@@ -1,0 +1,10 @@
+{%- comment -%}
+  Shared section heading. Params: heading (may contain <em> for gradient italic emphasis),
+  text, eyebrow (rationed: max 1 per 3 sections), tag (h2 default), align ('center'|'left'), id
+{%- endcomment -%}
+{%- assign t = tag | default: 'h2' -%}
+<header class="section__head{% if align == 'center' %} center{% endif %}">
+  {%- if eyebrow != blank -%}<p class="eyebrow" data-reveal="fade">{{ eyebrow }}</p>{%- endif -%}
+  {%- if heading != blank -%}<{{ t }} class="{% if t == 'h1' %}t-h1{% else %}t-h2{% endif %}"{% if id %} id="{{ id }}"{% endif %} data-split>{{ heading }}</{{ t }}>{%- endif -%}
+  {%- if text != blank -%}<div class="t-lead" data-reveal="align">{{ text }}</div>{%- endif -%}
+</header>

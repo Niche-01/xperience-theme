@@ -1,0 +1,307 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Chiropractic Care That Gets You Moving Again",
+        "subheading": "",
+        "text": "Pain shouldn’t decide what your day looks like. Our chiropractic care finds the source of your discomfort and treats it, so you can get back to the life you love.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "show_phone": true,
+        "asset": "chiropractor-calgary-e1629255861402.png",
+        "image_alt": "Chiropractor assessing a patient’s back during a treatment session",
+        "focal": "50% 50%",
+        "slot": ""
+      }
+    },
+    "expertise": {
+      "type": "media-text",
+      "blocks": {
+        "m_1": {
+          "type": "chip",
+          "settings": {
+            "title": "Prenatal & Pediatric",
+            "icon": "baby-carriage",
+            "url": ""
+          }
+        },
+        "m_2": {
+          "type": "chip",
+          "settings": {
+            "title": "Sports Injury",
+            "icon": "run",
+            "url": ""
+          }
+        },
+        "m_3": {
+          "type": "chip",
+          "settings": {
+            "title": "Postural Restoration",
+            "icon": "body-scan",
+            "url": ""
+          }
+        },
+        "m_4": {
+          "type": "chip",
+          "settings": {
+            "title": "Headaches & Migraines",
+            "icon": "brain",
+            "url": "/pages/headache-and-migraine"
+          }
+        },
+        "m_5": {
+          "type": "chip",
+          "settings": {
+            "title": "Concussions",
+            "icon": "first-aid-kit",
+            "url": "/pages/concussion-therapy"
+          }
+        }
+      },
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4",
+        "m_5"
+      ],
+      "settings": {
+        "heading": "Chiropractic Expertise That Gets to <em>the Source</em> of Your Pain",
+        "text": "<p>We believe better pain solutions start with finding the source, not just masking the symptoms. Our team of experienced chiropractors takes a thorough, hands on approach to every treatment, tailored to how you move and live. If you’re dealing with any of the following, we can help:</p>",
+        "list_heading": "We Treat:",
+        "button_label": "",
+        "button_url": "",
+        "asset": "",
+        "image_alt": "",
+        "media_position": "right",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": "ss-chiro-intro-3d-01"
+      }
+    },
+    "finder": {
+      "type": "pain-finder",
+      "blocks": {
+        "c_1": {
+          "type": "condition",
+          "settings": {
+            "zone": "1",
+            "title": "Hip Pain",
+            "text": "We help the body strengthen the posture system and move in a more functional manner to alleviate stress in the hips and change the poor postural patterns."
+          }
+        },
+        "c_2": {
+          "type": "condition",
+          "settings": {
+            "zone": "1",
+            "title": "IT band syndrome",
+            "text": "We treat this by aligning the pelvis and releasing the overactive muscles associated with the IT band and strengthening the stabilizing muscles."
+          }
+        },
+        "c_3": {
+          "type": "condition",
+          "settings": {
+            "zone": "1",
+            "title": "Tilted Pelvis",
+            "text": "We help the body strengthen by aligning the body with it’s centre of gravity."
+          }
+        },
+        "c_4": {
+          "type": "condition",
+          "settings": {
+            "zone": "1",
+            "title": "Coccyx pain",
+            "text": "We help align this bone with adjustments and strengthen the pelvic floor muscles to support this area and ensure proper recovery."
+          }
+        },
+        "c_5": {
+          "type": "condition",
+          "settings": {
+            "zone": "2",
+            "title": "Sciatica",
+            "text": "Commonly from improper sitting, sitting with legs crossed or an injury during exercise or heavy lifting."
+          }
+        },
+        "c_6": {
+          "type": "condition",
+          "settings": {
+            "zone": "2",
+            "title": "Anterior Pelvic Tilt",
+            "text": "From sitting with your hips forward, uneven weight distribution over both hips. Also from driving with poor posture."
+          }
+        },
+        "c_7": {
+          "type": "condition",
+          "settings": {
+            "zone": "2",
+            "title": "Lower Back Pain",
+            "text": "A chronic problem that can come and go over years. It can be from sitting with hips forward, uneven weight distribution, sitting slouched, typing on a computer, heavy lifting and driving."
+          }
+        },
+        "c_8": {
+          "type": "condition",
+          "settings": {
+            "zone": "3",
+            "title": "Hyperkyphosis",
+            "text": "From sitting or driving with poor posture, we correct this by adjusting and strengthening the posture system through exercises, taping, and posture clothing."
+          }
+        },
+        "c_9": {
+          "type": "condition",
+          "settings": {
+            "zone": "3",
+            "title": "Shortness of Breath",
+            "text": "By strengthening posture patterns and learning to control proper breathing muscles, the body can effectively breathe with greater lung capacity."
+          }
+        },
+        "c_10": {
+          "type": "condition",
+          "settings": {
+            "zone": "3",
+            "title": "Thoracic Outlet Syndrome",
+            "text": "When we lose postural tone we tighten chest and neck muscles that pinch nerves, resulting in numbness, tingling, and pain."
+          }
+        },
+        "c_11": {
+          "type": "condition",
+          "settings": {
+            "zone": "3",
+            "title": "Digestive Dysfunction",
+            "text": "Problems to the nerves as they exit this area of the spine can result in digestive problems such as acid reflux and GERD."
+          }
+        },
+        "c_12": {
+          "type": "condition",
+          "settings": {
+            "zone": "4",
+            "title": "Neck pain",
+            "text": "We look for the cause and address the functional impairments associated with the pain."
+          }
+        },
+        "c_14": {
+          "type": "condition",
+          "settings": {
+            "zone": "4",
+            "title": "Whiplash",
+            "text": "From motor vehicle accidents or sporting injuries, we work on the muscle and fascial layers to heal properly and get rid of scar tissue."
+          }
+        },
+        "c_15": {
+          "type": "condition",
+          "settings": {
+            "zone": "4",
+            "title": "Tech Neck",
+            "text": "Symptoms include headache, neck pain, tingling in arms, neck and shoulder muscle tightness, and fatigue. All can be corrected."
+          }
+        },
+        "c_16": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Headaches & Migraines",
+            "text": "Occipital headaches and tension headaches stem from poor postural patterns or injuries."
+          }
+        },
+        "c_17": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Vertigo & Dizziness",
+            "text": "Can be affected by dysfunction of the cervical spine."
+          }
+        },
+        "c_18": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Ear Pressure",
+            "text": "By aligning the skull and top two vertebraes the body is able to drain the ear canals."
+          }
+        },
+        "c_19": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Jaw Pain",
+            "text": "Releasing the jaw muscles that are tight or in spasm we teach ways to relax the body."
+          }
+        },
+        "c_20": {
+          "type": "condition",
+          "settings": {
+            "zone": "5",
+            "title": "Concussion",
+            "text": "Is trauma to the head such as whiplash from car or sport accident that we treat by decreasing stress on the brain and nervous system."
+          }
+        }
+      },
+      "block_order": [
+        "c_1",
+        "c_2",
+        "c_3",
+        "c_4",
+        "c_5",
+        "c_6",
+        "c_7",
+        "c_8",
+        "c_9",
+        "c_10",
+        "c_11",
+        "c_12",
+        "c_14",
+        "c_15",
+        "c_16",
+        "c_17",
+        "c_18",
+        "c_19",
+        "c_20"
+      ],
+      "settings": {
+        "heading": "Pinpoint your pain. Discover the cause.",
+        "instruction": "Hover over the spine to see common conditions",
+        "instruction_touch": "Tap a zone on the spine to see common conditions",
+        "initial_zone": "2",
+        "zone_1_label": "Hips & pelvis",
+        "zone_2_label": "Lower back",
+        "zone_3_label": "Mid back",
+        "zone_4_label": "Neck",
+        "zone_5_label": "Head & upper neck"
+      }
+    },
+    "bring": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Don’t Let Pain Bring You Down",
+        "text": "<p>Injuries happen. Living with the pain from them doesn’t have to.</p><p>Our team of experienced chiropractors takes a hands on, patient centered approach, tailoring every treatment to your specific needs. Whether it’s a nagging old injury or something new, we’ll help you find the source of your pain and set you on a clear path to relief.</p><p><em>Start to enjoy every day again!</em></p>",
+        "list_heading": "",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "tint": true,
+        "asset": "pain-in-lower-back-sciatica-nerve-pain-.jpg",
+        "image_alt": "Person holding their lower back in pain",
+        "media_position": "left",
+        "max_width": 480,
+        "focal": "50% 40%",
+        "ratio": "4 / 3",
+        "slot": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "expertise",
+    "finder",
+    "bring"
+  ]
+}

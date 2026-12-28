@@ -1,0 +1,152 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="{{ settings.c_white }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- else -%}
+      <link rel="icon" type="image/png" href="{{ 'favicon-xp.png' | asset_url }}">
+      <link rel="apple-touch-icon" href="{{ 'apple-touch-icon-xp.png' | asset_url }}">
+    {%- endif -%}
+
+    {%- liquid
+      # homepage SEO: the shop-level search listing (global.title_tag / description_tag, set by dev/set-seo-home.mjs)
+      assign seo_title = page_title
+      assign seo_desc = page_description
+      if request.page_type == 'index'
+        if shop.metafields.global.title_tag != blank
+          assign seo_title = shop.metafields.global.title_tag.value | default: shop.metafields.global.title_tag
+        endif
+        if seo_desc == blank and shop.metafields.global.description_tag != blank
+          assign seo_desc = shop.metafields.global.description_tag.value | default: shop.metafields.global.description_tag
+        endif
+      endif
+    -%}
+    <title>
+      {{- seo_title -}}
+      {%- if current_tags %}{% assign tag_list = current_tags | join: ', ' %} &ndash; {{ 'general.tagged_with' | t: tags: tag_list }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif -%}
+      {%- unless seo_title contains 'Xperience Life' %} &ndash; {{ shop.name }}{% endunless -%}</title>
+    {%- if seo_desc != blank -%}
+      {%- comment -%} search engines show ~155 characters: trim long descriptions at a word boundary {%- endcomment -%}
+      <meta name="description" content="{{ seo_desc | strip_html | strip_newlines | truncatewords: 26, '' | truncate: 158, '…' | escape }}">
+    {%- endif -%}
+    {% render 'meta-tags', seo_title: seo_title, seo_desc: seo_desc %}
+
+    {%- comment -%} Motion flag first: hides reveal targets only when motion is allowed; failsafe un-hides after 4s if motion.js never runs. {%- endcomment -%}
+    <script>
+      (function (d) {
+        var h = d.documentElement; h.className = h.className.replace('no-js', 'js');
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          h.classList.add('motion');
+          // lite motion (touch screens / phones, same test as motion.js), decided before first paint:
+          // no preloader and the hero copy paints in place, so the first screen is not held back
+          if (window.matchMedia('(max-width: 768px)').matches || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) h.classList.add('motion-lite');
+          setTimeout(function () { if (!window.XP_MOTION_READY) h.classList.remove('motion', 'is-arriving'); }, 4000);
+        }
+        // decided before first paint, so neither overlay flashes: return visits never show the loader,
+        // and a page reached through the transition curtain starts covered by it
+        try {
+          if (sessionStorage.getItem('xp-loaded')) h.classList.add('is-return');
+          if (sessionStorage.getItem('xp-curtain') === '1') h.classList.add('is-arriving');
+        } catch (e) {}
+      })(document);
+    </script>
+
+    {%- unless settings.font_source == 'shopify' -%}
+      {{ 'cormorant-garamond-latin-500-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+      {{ 'manrope-latin-400-normal.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }}
+    {%- endunless -%}
+    {%- if template.name == 'index' -%}
+      {%- comment -%} phones show the pre-rendered hero spine; its poster is the LCP image {%- endcomment -%}
+    {%- endif -%}
+    {%- comment -%} one render-blocking stylesheet: tokens are inline, header / menu chrome is part of base.css {%- endcomment -%}
+    {% render 'css-variables' %}
+    {% render 'tokens' %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    <script>
+      window.XP = {
+        routes: { root: {{ routes.root_url | json }} },
+        settings: {
+          smooth: {{ settings.smooth_scroll | json }}, cursor: {{ settings.custom_cursor | json }}, preloader: {{ settings.preloader | json }},
+          transitions: {{ settings.page_transitions | json }},
+          popup: {{ settings.popup_enabled | json }}, popupDelay: {{ settings.popup_delay | json }}, popupScroll: {{ settings.popup_scroll | json }},
+          booking: {{ settings.booking_url | json }}
+        },
+        designMode: {{ request.design_mode | json }}
+      };
+    </script>
+    {%- comment -%}
+      Audit PERF-01: scripts are injected in order (async=false keeps their order) instead of static
+      defer tags, so lite motion (phones / touch screens) never downloads SplitText or Lenis, and
+      ScrollTrigger only on the page whose posture scrub needs it. Reduced motion loads neither.
+      motion.js and theme.js wait for DOMContentLoaded themselves.
+    {%- endcomment -%}
+    <script>
+      (function (d) {
+        var h = d.documentElement, full = h.classList.contains('motion') && !h.classList.contains('motion-lite');
+        var src = [{{ 'gsap.min.js' | asset_url | json }}];
+        if (full || {% if template.suffix == 'posture-balance-therapy' %}h.classList.contains('motion'){% else %}false{% endif %}) src.push({{ 'ScrollTrigger.min.js' | asset_url | json }});
+        if (full) src.push({{ 'SplitText.min.js' | asset_url | json }});
+        {%- if settings.smooth_scroll %}
+        if (full) src.push({{ 'lenis.min.js' | asset_url | json }});
+        {%- endif %}
+        src.push({{ 'motion.js' | asset_url | json }}, {{ 'theme.js' | asset_url | json }});
+        src.forEach(function (u) { var s = d.createElement('script'); s.src = u; s.async = false; d.head.appendChild(s); });
+      })(document);
+    </script>
+
+    {% render 'json-ld' %}
+    {% render 'json-ld-page' %}
+    {{ content_for_header }}
+  </head>
+
+  <body class="template-{{ template.name | handle }}{% if template.suffix %} template-{{ template.suffix | handle }}{% endif %}{% if request.design_mode %} shopify-design-mode{% endif %}">
+    <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {%- if settings.preloader and request.design_mode == false -%}
+      <div class="preloader" data-preloader aria-hidden="true">
+        {% render 'x-mark', id: 'xg-pre', size: 96 %}
+        <div class="preloader__bar"><span></span></div>
+      </div>
+    {%- endif -%}
+    {%- if settings.page_transitions -%}
+      <div class="curtain" data-curtain aria-hidden="true"><div class="curtain__mark">{% render 'x-mark', id: 'xg-cur', size: 72 %}</div></div>
+    {%- endif -%}
+    {%- if settings.custom_cursor -%}
+      <div class="cursor" data-cursor aria-hidden="true"><span class="cursor__disc"></span><span class="cursor__v"></span><span class="cursor__v"></span><span class="cursor__v"></span><span class="cursor__v"></span><span class="cursor__v"></span></div>
+    {%- endif -%}
+    {%- if settings.film_grain -%}<div class="grain" aria-hidden="true"></div>{%- endif -%}
+    {%- if settings.spine_progress -%}
+      <div class="spine-progress" data-spine-progress aria-hidden="true">{% for i in (1..22) %}<i></i>{% endfor %}</div>
+    {%- endif -%}
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" class="main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {% render 'popup-posture' %}
+    {% render 'video-modal' %}
+
+    <button class="to-top glass" type="button" data-to-top aria-label="{{ 'accessibility.back_to_top' | t }}">
+      <svg class="to-top__ring" viewBox="0 0 54 54" aria-hidden="true" focusable="false"><defs><linearGradient id="to-top-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--c-lime)"/><stop offset="1" stop-color="var(--c-sky)"/></linearGradient></defs><circle cx="27" cy="27" r="25" pathLength="1"/></svg>
+      {% render 'icon', name: 'arrow-up', size: 22 %}
+    </button>
+
+    <nav class="mobile-bar glass" data-mobile-bar aria-label="{{ 'accessibility.quick_actions' | t }}">
+      <a href="tel:{{ settings.phone_link }}">{% render 'icon', name: 'phone', size: 18 %}{{ 'general.call' | t }}</a>
+      <a class="is-primary" href="{{ settings.booking_url }}" target="_blank" rel="noopener">{% render 'icon', name: 'calendar-event', size: 18 %}{{ settings.booking_label | capitalize }}</a>
+      <a href="{{ settings.maps_url }}" target="_blank" rel="noopener">{% render 'icon', name: 'map-pin', size: 18 %}{{ 'general.directions' | t }}</a>
+    </nav>
+  </body>
+</html>

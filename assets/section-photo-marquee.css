@@ -1,0 +1,10 @@
+/* Photo marquee */
+.pmarq { padding-block: var(--section-y); overflow: hidden; }
+.pmarq__marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.pmarq__track { display: flex; width: max-content; will-change: transform; }
+.pmarq__list { list-style: none; margin: 0; padding: 0 clamp(8px, 1vw, 12px) 0 0; display: flex; gap: clamp(16px, 2vw, 24px); }
+.pmarq__item { flex: none; width: clamp(260px, 30vw, 440px); aspect-ratio: 2 / 1; border-radius: var(--r-media); overflow: hidden; box-shadow: var(--shadow-soft); background: var(--c-sky-tint); }
+.pmarq__item img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-lux); }
+.pmarq__item:hover img { transform: scale(1.05); }
+.pmarq__marquee.is-static { overflow-x: auto; }
+@media (prefers-reduced-motion: reduce) { .pmarq__marquee { overflow-x: auto; } }

@@ -1,0 +1,166 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Spring your senses into healing action with our acupuncture treatments",
+        "subheading": "",
+        "text": "Pins and needles can be the solution to your continued discomfort. Cleanse the blockages causing your pain and stimulate your body into a state of self-healing.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "show_phone": true,
+        "asset": "GettyImages-855137918-e1629233748926.jpg",
+        "image_alt": "Acupuncturist placing fine needles along a patient’s back",
+        "focal": "50% 50%",
+        "slot": ""
+      }
+    },
+    "intro": {
+      "type": "media-text",
+      "blocks": {
+        "m_1": {
+          "type": "chip",
+          "settings": {
+            "title": "Women's Health",
+            "icon": "heart",
+            "url": ""
+          }
+        },
+        "m_2": {
+          "type": "chip",
+          "settings": {
+            "title": "Fatigue & Sleep",
+            "icon": "moon",
+            "url": ""
+          }
+        },
+        "m_3": {
+          "type": "chip",
+          "settings": {
+            "title": "Hormonal Disorders",
+            "icon": "droplet",
+            "url": ""
+          }
+        },
+        "m_4": {
+          "type": "chip",
+          "settings": {
+            "title": "Anxiety & Depression",
+            "icon": "mood-smile",
+            "url": ""
+          }
+        },
+        "m_5": {
+          "type": "chip",
+          "settings": {
+            "title": "Pain Management",
+            "icon": "activity-heartbeat",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "m_1",
+        "m_2",
+        "m_3",
+        "m_4",
+        "m_5"
+      ],
+      "settings": {
+        "heading": "Let Your Body <em>Discover</em> How to Heal Itself",
+        "text": "<p>When your body learns how to cope with the ailment that plagues you, it can be the start of a path to better well-being. Acupuncture treatments help stimulate and guide the body’s energy ways to get your body in a position to heal naturally. Our experts will assist in teaching your body to combat chronic pain.</p>",
+        "list_heading": "We Treat:",
+        "button_label": "",
+        "button_url": "",
+        "asset": "",
+        "image_alt": "",
+        "media_position": "right",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": "ss-acupuncture-intro-3d-01"
+      }
+    },
+    "closing": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Let Our Acupuncture Treatments Forge the Path to Natural Wellness",
+        "text": "<p>Acupuncture treatments equip your body with the tools they need to transcend to a state of natural wellness. The body features a vast network of energy pathways that perceive pain when they are blocked. The treatments seek to cleanse these channels to conjure a sense of pain relief and let the body put itself in a state of wellness.</p><p>Our acupuncture specialists will apply treatments in all the right nodes to help with any chronic pain that’s debilitating you. Their knowledgeable application gives patients a refreshing sense of relaxation, a core value in promoting bodily pain relief. We’ll help set you on the path to natural wellness.</p>",
+        "list_heading": "",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "",
+        "tint": true,
+        "asset": "acupuncture-needles.jpg",
+        "image_alt": "Fine acupuncture needles placed along a patient’s back",
+        "media_position": "left",
+        "max_width": 510,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": ""
+      }
+    },
+    "treatments": {
+      "type": "icon-grid",
+      "settings": {
+        "heading": "Acupuncture <em>Treatments</em>",
+        "layout": "cards",
+        "columns": 3,
+        "align": "center",
+        "tint": false,
+        "mobile_slider": false,
+        "button_label": "BOOK ACUPUNCTURE",
+        "button_url": "https://xperience.janeapp.com/#/discipline/7"
+      },
+      "blocks": {
+        "i_1": {
+          "type": "item",
+          "settings": {
+            "title": "New Patient Exam & Treatment",
+            "text": "A 65-minute first visit with Dr. Tatiana: a full assessment followed by your first acupuncture treatment.",
+            "icon": "stethoscope",
+            "url": ""
+          }
+        },
+        "i_2": {
+          "type": "item",
+          "settings": {
+            "title": "Acupuncture Treatment",
+            "text": "50-minute treatments for pain management, hormonal and women’s health, fatigue, memory, sleep, anxiety and depression.",
+            "icon": "needle",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "i_1",
+        "i_2"
+      ]
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": ""
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "intro",
+    "treatments",
+    "closing",
+    "cta"
+  ]
+}

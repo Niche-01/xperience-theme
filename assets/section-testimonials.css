@@ -1,0 +1,59 @@
+.avatar { position: relative; flex: none; display: inline-grid; place-items: center; width: var(--av, 52px); height: var(--av, 52px); border-radius: 50%; overflow: hidden; background: var(--c-sky-tint); box-shadow: 0 0 0 3px var(--c-white), 0 0 0 4px rgba(var(--c-sky-rgb), .35); }
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar--mono { background: var(--g-brand); }
+.avatar--mono span { font-family: var(--font-display); font-size: calc(var(--av, 52px) * .4); font-weight: 600; color: var(--c-ink); letter-spacing: .02em; }
+
+/* Spotlight */
+.spot { position: relative; max-width: none; margin-inline: auto; padding: clamp(28px, 5vw, 64px); border-radius: calc(var(--r-card) + 8px); background: var(--glass-bg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-long); }
+.spot__mark { position: absolute; top: -32px; left: clamp(20px, 5vw, 56px); display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--g-brand); color: var(--c-ink); box-shadow: var(--shadow-glow); animation: icon-sway 7s var(--ease-soft) infinite; }
+.spot__mark .icon { width: 34px; height: 34px; }
+/* the card fits the quote on show: inactive slides are out of flow; theme.js glides the height
+   from one quote to the next */
+.spot__slides { position: relative; transition: height .6s var(--ease-lux); }
+.spot__slide { position: absolute; top: 0; left: 0; right: 0; margin: 0; display: grid; gap: 28px; align-content: center; opacity: 0; transform: translateY(18px); transition: opacity .8s var(--ease-lux), transform 1.1s var(--ease-lux); visibility: hidden; }
+.spot__slide.is-active { position: relative; opacity: 1; transform: none; visibility: visible; }
+.spot__quote { margin: 0; font-family: var(--font-display); font-size: clamp(1.5rem, 2.8vw, 2.25rem); line-height: 1.3; color: var(--c-ink); }
+.spot__quote p::before { content: "\201C"; } .spot__quote p::after { content: "\201D"; }
+.spot__by, .masonry__by { display: flex; align-items: center; gap: 14px; margin: 0; }
+.spot__by > span, .masonry__by > span { display: grid; }
+.spot__by strong, .masonry__by strong { color: var(--c-ink); }
+.spot__controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 32px; }
+.spot__controls .icon-btn { flex: none; }
+@media (min-width: 990px) { .spot { max-width: var(--span-8); } }
+.spot__dots { display: flex; gap: 2px; flex-wrap: wrap; justify-content: center; }
+.spot__dot { display: grid; place-items: center; width: 28px; height: 44px; }
+.spot__dot span { display: block; width: 8px; height: 8px; border-radius: 99px; background: rgba(var(--c-ink-rgb), .2); transition: width var(--dur-base) var(--ease-lux), background var(--dur-base); }
+.spot__dot[aria-current="true"] span { width: 22px; background: var(--g-brand); }
+
+/* Masonry */
+.masonry { list-style: none; columns: 1; column-gap: 22px; }
+@media (min-width: 750px) { .masonry { columns: 2; } }
+@media (min-width: 1200px) { .masonry { columns: 3; } }
+.masonry__item { break-inside: avoid; display: grid; gap: 14px; margin-bottom: 22px; padding: 26px; }
+.masonry__quote { margin: 0; color: var(--c-charcoal); }
+
+/* long quotes (Posture Program): smaller display size so the card stays within one screen */
+.spot__quote--long { font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.5; }
+
+/* Centred card: quote badge sits on the top edge, stars, quote, author, then one balanced control row */
+.spot { text-align: center; padding-top: clamp(48px, 6vw, 72px); padding-bottom: clamp(24px, 3.5vw, 44px); margin-top: 20px; }
+.spot__mark { left: 50%; margin-left: -36px; }
+.spot__slide { justify-items: center; gap: 22px; }
+.spot__stars { display: inline-flex; gap: 4px; }
+.spot__stars .icon { width: 16px; height: 16px; }
+.spot__quote { max-width: 34ch; text-wrap: balance; }
+.spot__quote--long { max-width: 60ch; }
+.spot__by { justify-content: center; text-align: left; }
+.spot__controls { justify-content: center; gap: 14px; margin-top: clamp(24px, 3vw, 32px); }
+.spot__count { display: none; margin: 0; min-width: 4.5ch; font-size: .9375rem; font-weight: 600; color: var(--c-charcoal); font-variant-numeric: tabular-nums; }
+@media (min-width: 600px) and (max-width: 989px) { .spot__dot { width: 44px; } }
+/* phones: a counter (2 / 11) between the arrows instead of 8-11 dots (kept last: overrides) */
+@media (max-width: 599px) {
+  .spot__dots { display: none; }
+  .spot__count { display: block; }
+  .spot { padding-inline: 22px; }
+  .spot__mark { width: 60px; height: 60px; top: -30px; margin-left: -30px; }
+  .spot__mark .icon { width: 28px; height: 28px; }
+  .spot__quote { font-size: 1.45rem; }
+  .spot__quote--long { font-size: 1.1rem; }
+}

@@ -1,0 +1,57 @@
+{%- comment -%}
+  Image grid (e.g. Therapy Services). Photo tiles unveil with a clip reveal on enter and zoom
+  gently on hover; title sits on a soft white label. Tiles link when a URL is set.
+{%- endcomment -%}
+{{ 'section-image-grid.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section imgrid{% if s.tint %} section--ivory{% endif %}" aria-labelledby="Imgrid-{{ section.id }}">
+  {% render 'ambient-bg', variant: 'shapes particles', count: 10 %}
+  <div class="container">
+    {%- capture hid -%}Imgrid-{{ section.id }}{%- endcapture -%}
+    {% render 'section-head', heading: s.heading, text: s.text, id: hid, align: 'center' %}
+    <ul class="imgrid__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- assign b = block.settings -%}
+        {%- assign tag = 'div' -%}{%- if b.url != blank -%}{%- assign tag = 'a' -%}{%- endif -%}
+        <li class="imgrid__item" {{ block.shopify_attributes }}>
+          <{{ tag }} class="imgrid__tile"{% if tag == 'a' %} href="{{ b.url }}"{% endif %}>
+            <span class="imgrid__media media" data-reveal="clip" data-delay="{{ forloop.index0 | modulo: 3 | times: 0.12 }}">
+              {% render 'image', image: b.image, asset: b.asset, alt: b.alt, sizes: '(min-width: 990px) 400px, (min-width: 600px) 46vw, 92vw', slot: b.slot %}
+            </span>
+            <span class="imgrid__label">
+              <span class="imgrid__title">{{ b.title }}</span>
+              {%- if tag == 'a' -%}{% render 'icon', name: 'arrow-up-right', size: 18 %}{%- endif -%}
+            </span>
+          </{{ tag }}>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Image grid",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Therapy Services" },
+    { "type": "textarea", "id": "text", "label": "Intro" },
+    { "type": "checkbox", "id": "tint", "label": "Soft ivory background", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Tile",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Service" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "asset", "label": "Fallback image file (theme asset)" },
+        { "type": "text", "id": "alt", "label": "Alt text" },
+        { "type": "text", "id": "url", "label": "Link (optional)" },
+        { "type": "text", "id": "slot", "label": "Shutterstock slot name (editor only)" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Image grid" }]
+}
+{% endschema %}

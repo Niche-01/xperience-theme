@@ -1,0 +1,10 @@
+{%- comment -%} Portrait or monogram avatar (brand gradient, never a stock face). Params: image, asset, name, size {%- endcomment -%}
+{%- if image != blank -%}
+  <span class="avatar" style="--av:{{ size | default: 52 }}px">{{ image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', widths: '80, 160' }}</span>
+{%- elsif asset != blank -%}
+  <span class="avatar" style="--av:{{ size | default: 52 }}px"><img src="{{ asset | asset_url }}" alt="" loading="lazy" width="122" height="122"></span>
+{%- else -%}
+  {%- assign parts = name | remove: 'Dr. ' | split: ' ' -%}
+  {%- capture mono -%}{{ parts.first | slice: 0 }}{% if parts.size > 1 %}{{ parts.last | slice: 0 }}{% endif %}{%- endcapture -%}
+  <span class="avatar avatar--mono" style="--av:{{ size | default: 52 }}px" aria-hidden="true"><span>{{ mono | upcase }}</span></span>
+{%- endif -%}

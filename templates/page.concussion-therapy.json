@@ -1,0 +1,96 @@
+{
+  "sections": {
+    "hero": {
+      "type": "page-hero",
+      "settings": {
+        "heading": "Concussion Care to Help You Feel Like Yourself Again",
+        "subheading": "",
+        "text": "Headaches, dizziness or brain fog after a fall, a sports hit or a car accident? We treat concussion by decreasing the stress on your brain and nervous system, so you can get back to work, school and sport.",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "https://xperience.janeapp.com/#/discipline/2",
+        "show_phone": true,
+        "asset": "a-young-woman-with-feeling-sad-and-stressed-sick-and-headache.jpg",
+        "image_alt": "Young woman holding her head with a headache",
+        "focal": "50% 40%",
+        "slot": ""
+      }
+    },
+    "intro": {
+      "type": "media-text",
+      "settings": {
+        "heading": "<em>Understanding</em> Concussions",
+        "text": "<p>A concussion is trauma to the head, such as whiplash from a car or sport accident. Symptoms can linger for weeks or months: headaches, dizziness, sensitivity to light and noise, poor focus and trouble sleeping.</p><p>We start by assessing how your brain, neck and nervous system are working together. Then we build a plan that calms your stress response, restores healthy neck movement and retrains the brain, one step at a time.</p>",
+        "list_heading": "We Treat:",
+        "button_label": "",
+        "button_url": "",
+        "asset": "",
+        "image_alt": "",
+        "media_position": "right",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": ""
+      },
+      "blocks": {
+        "m_1": { "type": "chip", "settings": { "title": "Post-Concussion Headaches", "icon": "brain", "url": "/pages/headache-and-migraine" } },
+        "m_2": { "type": "chip", "settings": { "title": "Whiplash", "icon": "bandage", "url": "/pages/neck-body-pain-clinic-calgary" } },
+        "m_3": { "type": "chip", "settings": { "title": "Vertigo & Dizziness", "icon": "rotate-360", "url": "" } },
+        "m_4": { "type": "chip", "settings": { "title": "Light & Noise Sensitivity", "icon": "bolt", "url": "" } },
+        "m_5": { "type": "chip", "settings": { "title": "Brain Fog & Poor Focus", "icon": "target", "url": "/pages/brain-therapy-treatments-calgary" } },
+        "m_6": { "type": "chip", "settings": { "title": "Sports Head Injuries", "icon": "run", "url": "" } }
+      },
+      "block_order": ["m_1", "m_2", "m_3", "m_4", "m_5", "m_6"]
+    },
+    "treatments": {
+      "type": "icon-grid",
+      "settings": {
+        "heading": "How We Treat <em>Concussions</em>",
+        "layout": "cards",
+        "columns": 3,
+        "align": "center",
+        "tint": false,
+        "mobile_slider": false,
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "https://xperience.janeapp.com/#/discipline/2"
+      },
+      "blocks": {
+        "i_1": { "type": "item", "settings": { "title": "Concussion Assessment", "text": "Your first visit includes a health history consultation, a spine and nerve exam and a postural assessment, so we find what is driving your symptoms.", "icon": "stethoscope", "url": "" } },
+        "i_2": { "type": "item", "settings": { "title": "Chiropractic Neurology", "text": "Dr. Hill and Dr. Pearman have a special interest in clinical neurology. Gentle adjustments and brain-based exercises help your nervous system recover.", "icon": "brain", "url": "/pages/chiropractic-care" } },
+        "i_3": { "type": "item", "settings": { "title": "Interactive Metronome", "text": "Assessment and training that improves memory, processing speed and motor coordination.", "icon": "target", "url": "/pages/brain-therapy-treatments-calgary" } },
+        "i_4": { "type": "item", "settings": { "title": "Neck & Whiplash Care", "text": "Adjustments and muscle therapy release the neck strain that often comes with a head injury.", "icon": "body-scan", "url": "/pages/neck-body-pain-clinic-calgary" } },
+        "i_5": { "type": "item", "settings": { "title": "Physiotherapy", "text": "Paola brings neurological rehab experience and supports concussion recovery with exercise and manual therapy.", "icon": "walk", "url": "/pages/physiotherapy" } },
+        "i_6": { "type": "item", "settings": { "title": "Massage Therapy", "text": "Relaxes the tight neck and shoulder muscles that keep headaches going.", "icon": "massage", "url": "/pages/massage-therapy-se-calgary" } }
+      },
+      "block_order": ["i_1", "i_2", "i_3", "i_4", "i_5", "i_6"]
+    },
+    "closing": {
+      "type": "media-text",
+      "settings": {
+        "heading": "Recover at Your Own Pace",
+        "text": "<p>Every concussion is different. We start gently, check your symptoms at every visit and adjust your plan as you improve, so you can return to work, school and sport with confidence.</p><p>If you have just hit your head and your symptoms are getting worse, such as repeated vomiting, confusion or a severe headache, please seek emergency care first.</p>",
+        "list_heading": "",
+        "button_label": "BOOK AN APPOINTMENT",
+        "button_url": "https://xperience.janeapp.com/#/discipline/2",
+        "tint": true,
+        "asset": "",
+        "image_alt": "",
+        "media_position": "left",
+        "max_width": 560,
+        "focal": "50% 50%",
+        "ratio": "4 / 3",
+        "slot": ""
+      }
+    },
+    "cta": {
+      "type": "cta-band",
+      "settings": {
+        "heading": "Ready to start your journey to a fully active life?",
+        "button_label": "BOOK AN APPOINTMENT",
+        "show_phone": true,
+        "asset": "blue-ocean-water-5412.jpg",
+        "slot": ""
+      }
+    }
+  },
+  "order": ["hero", "intro", "treatments", "closing", "cta"]
+}

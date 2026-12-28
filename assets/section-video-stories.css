@@ -1,0 +1,20 @@
+/* Video stories: round portraits with a pulsing play ring */
+.vstories__list { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(28px, 4vw, 44px) clamp(18px, 3vw, 32px); grid-template-columns: repeat(auto-fit, var(--span-4)); justify-content: center; column-gap: var(--grid-gap); }
+@media (min-width: 990px) { .vstories__list { grid-template-columns: repeat(auto-fit, var(--span-2)); } }
+@media (max-width: 599px) { .vstories__list { grid-template-columns: var(--span-6) var(--span-6); } .vstory:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: var(--span-6); } .vstory__text { font-size: .9375rem; } }
+.vstory { display: grid; justify-items: center; text-align: center; gap: 12px; align-content: start; }
+/* old-site portraits are 122px: shown at native size, never upscaled */
+.vstory__portrait { position: relative; width: 132px; aspect-ratio: 1; margin-bottom: 4px; }
+.vstory__img { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--c-sky-tint); border: 5px solid var(--c-white); box-shadow: var(--shadow-long); }
+.vstory__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-lux); }
+.vstory:hover .vstory__img img { transform: scale(1.06); }
+.vstory__ring { position: absolute; inset: -10px; border-radius: 50%; border: 1px solid rgba(var(--c-sky-rgb), .35); animation: vring 3.2s var(--ease-out) infinite; }
+.vstory:nth-child(2n) .vstory__ring { animation-delay: -1.6s; }
+@keyframes vring { 0% { transform: scale(.92); opacity: .9; } 100% { transform: scale(1.14); opacity: 0; } }
+.vstory__play { position: absolute; right: -10px; bottom: -4px; z-index: 2; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; border: 3px solid var(--c-white); background: var(--g-brand); color: var(--c-ink); cursor: pointer; box-shadow: var(--shadow-glow); transition: transform var(--dur-base) var(--ease-lux); }
+.vstory__play:hover { transform: scale(1.08); }
+.vstory__play .icon { margin-left: 2px; }
+.vstory__title { margin: 6px 0 0; font-family: var(--font-body); font-weight: 700; font-size: .9375rem; letter-spacing: .12em; text-transform: uppercase; color: var(--c-ink); }
+.vstory__text { margin: 0; color: var(--c-charcoal); font-size: var(--fs-body); max-width: 30ch; }
+.vstory__link { border: 0; background: none; padding: 8px 0; cursor: pointer; font: inherit; }
+@media (prefers-reduced-motion: reduce) { .vstory__ring { animation: none; opacity: .5; } }

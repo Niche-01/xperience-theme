@@ -1,0 +1,38 @@
+/* Icon grid: cards (icon + title + text) or compact chips */
+.igrid__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--grid-gap); grid-template-columns: 1fr; }
+@media (min-width: 640px) { .igrid__list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 990px) { .igrid__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 990px) {
+  .igrid--cards .igrid__list { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+  /* 3 cols: six half-tracks, each card spans two, so a lone last card or a trailing pair sits centred.
+     2 or 4 cols: a lone last card spans the row. */
+  .igrid--cards .igrid__list[style*="--cols: 3"] { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .igrid--cards .igrid__list[style*="--cols: 3"] > .igrid__item { grid-column: span 2; }
+  .igrid--cards .igrid__list[style*="--cols: 3"] > .igrid__item:last-child:nth-child(3n + 1) { grid-column: 3 / span 2; }
+  .igrid--cards .igrid__list[style*="--cols: 3"] > .igrid__item:nth-last-child(2):nth-child(3n + 1) { grid-column: 2 / span 2; }
+  .igrid--cards .igrid__list[style*="--cols: 2"] > .igrid__item:last-child:nth-child(2n + 1),
+  .igrid--cards .igrid__list[style*="--cols: 4"] > .igrid__item:last-child:nth-child(4n + 1) { grid-column: 1 / -1; }
+}
+.igrid__card { position: relative; height: 100%; display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: start; padding: clamp(22px, 2.6vw, 30px); border-radius: var(--r-card); background: var(--c-white); border: var(--hairline); box-shadow: var(--shadow-soft); color: var(--c-ink); text-decoration: none; transition: transform var(--dur-slow) var(--ease-lux), box-shadow var(--dur-slow) var(--ease-lux); }
+a.igrid__card:hover, .igrid__card:hover { transform: translateY(-4px); box-shadow: var(--shadow-glow); }
+.igrid__card .icon-orb { --orb: 56px; }
+.igrid__body { display: grid; gap: 8px; min-width: 0; }
+.igrid__title { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-h4); line-height: 1.2; font-size: clamp(1.25rem, 1.6vw, 1.45rem); }
+.igrid__text { color: var(--c-charcoal); font-size: var(--fs-body); line-height: 1.65; }
+.igrid__arrow { position: absolute; right: 18px; top: 18px; color: var(--c-sky-ink); transition: transform var(--dur-base) var(--ease-lux); }
+.igrid__card:hover .igrid__arrow { transform: translate(3px, -3px); }
+.igrid__cta { display: flex; justify-content: center; margin-top: var(--head-gap); }
+/* phones: optional swipeable row (scroll-snap), the next card peeks in from the right */
+@media (max-width: 639.98px) {
+  .igrid--slide .igrid__list { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 84%; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); margin-inline: calc(var(--gutter) * -1); padding: 6px var(--gutter) 18px; scrollbar-width: none; }
+  .igrid--slide .igrid__list::-webkit-scrollbar { display: none; }
+  .igrid--slide .igrid__item { scroll-snap-align: start; }
+}
+/* chips */
+.igrid--chips .igrid__list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.igrid--chips .section__head + .igrid__list { margin-top: 0; }
+.igrid--chips .igrid__card { grid-template-columns: auto auto; align-items: center; gap: 12px; padding: 8px 22px 8px 8px; border-radius: var(--r-pill); }
+.igrid--chips .icon-orb { --orb: 44px; }
+.igrid--chips .igrid__title { font-family: var(--font-body); font-weight: 600; font-size: 1rem; }
+.igrid--chips .igrid__arrow { position: static; }
+.igrid--chips.igrid { padding-block: var(--section-y); }

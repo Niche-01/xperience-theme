@@ -1,0 +1,70 @@
+{%- comment -%}
+  Video stories (Success Stories). Portrait cards; WATCH VIDEO opens the shared YouTube modal
+  (snippets/video-modal.liquid, theme.js initVideo): nothing loads from YouTube until a click.
+  Video setting takes a full YouTube URL (watch?v=…, youtu.be/…, shorts/…) or a bare video ID.
+{%- endcomment -%}
+{{ 'section-video-stories.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="section vstories" aria-labelledby="Vst-{{ section.id }}">
+  {% render 'ambient-bg', variant: 'aurora particles', count: 12 %}
+  <div class="container">
+    {%- capture hid -%}Vst-{{ section.id }}{%- endcapture -%}
+    {% render 'section-head', heading: s.heading, text: s.text, id: hid, align: 'center' %}
+    <ul class="vstories__list" role="list" data-stagger="0.1">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign vid = b.video | strip
+          if vid contains 'v='
+            assign vid = vid | split: 'v=' | last | split: '&' | first
+          elsif vid contains 'youtu.be/'
+            assign vid = vid | split: 'youtu.be/' | last | split: '?' | first
+          elsif vid contains 'shorts/'
+            assign vid = vid | split: 'shorts/' | last | split: '?' | first
+          endif
+        -%}
+        <li class="vstory" {{ block.shopify_attributes }}>
+          <div class="vstory__portrait">
+            <span class="vstory__ring" aria-hidden="true"></span>
+            <span class="vstory__img">{% render 'image', image: b.image, asset: b.asset, alt: b.alt, sizes: '220px' %}</span>
+            {%- if vid != blank -%}
+              <button type="button" class="vstory__play" data-video-open="{{ vid | escape }}" data-video-title="{{ b.title | escape }}" aria-label="{{ b.button_label | default: 'Watch video' }}: {{ b.title | escape }}">{% render 'icon', name: 'player-play', size: 22 %}</button>
+            {%- endif -%}
+          </div>
+          <h3 class="vstory__title">{{ b.title }}</h3>
+          {%- if b.text != blank -%}<p class="vstory__text">{{ b.text }}</p>{%- endif -%}
+          {%- if vid != blank -%}
+            <button type="button" class="link-arrow vstory__link" data-video-open="{{ vid | escape }}" data-video-title="{{ b.title | escape }}">{{ b.button_label | default: 'WATCH VIDEO' }} {% render 'icon', name: 'arrow-right', size: 16 %}</button>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Video stories",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Success Stories" },
+    { "type": "textarea", "id": "text", "label": "Intro" }
+  ],
+  "blocks": [
+    {
+      "type": "story",
+      "name": "Story",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Story" },
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "image_picker", "id": "image", "label": "Portrait" },
+        { "type": "text", "id": "asset", "label": "Portrait file (theme asset)" },
+        { "type": "text", "id": "alt", "label": "Portrait alt text" },
+        { "type": "text", "id": "video", "label": "YouTube URL or ID" },
+        { "type": "text", "id": "button_label", "label": "Button label", "default": "WATCH VIDEO" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Video stories" }]
+}
+{% endschema %}
